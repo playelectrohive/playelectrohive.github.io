@@ -391,7 +391,7 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height:
   #overlay { overflow-y: auto; } .vitrina #overlay { background: linear-gradient(0deg, #050c0bfa 0, #050c0bd9 46%, #050c0b00 66%); } .vitrina #overlay:not([data-v=home]) { background: #050c0be0; }
   .lado { position: static; width: auto; padding: 18px 20px 26px; min-height: 100%; overflow: visible; } .tabs.nav { margin-bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } .marca { margin-bottom: 0; } .vitrina [data-v=home] .cta { margin-top: auto; } .cta button { font-size: 27px; padding-block: 6px; } .cta :is(#start, #resumeBtn) { font-size: 36px; }
   .ficha { display: none !important; } .panel, :is([data-v=cup], [data-v=end], [data-v=controls]) .panel { position: static; width: auto; padding: 0 18px 30px; animation: none; overflow: visible; } .panel > header { margin: 0 -18px 12px; padding: 16px 18px 12px; }
-  #overlay:is([data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen]) .lado { display: none; } :is([data-v=net], [data-v=cup], [data-v=end]) .lado { min-height: 0; } #bindMsg { top: 66px; }
+  #overlay:is([data-v=team], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen]) .lado { display: none; } :is([data-v=net], [data-v=cup], [data-v=end]) .lado { min-height: 0; } #bindMsg { top: 66px; }
   .final .team .n { font-size: 58px; } #panelT { font-size: 34px; } .cuptabs button { font-size: 16px; padding: 8px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel, #cortina.on { animation: none; } .cta button, .tabs.nav button, .cta button::before, .tabs.nav button::before, .dcard .shot canvas { transition: none; } }
@@ -499,8 +499,8 @@ html.suelta { height: 100vh; } body.tel { position: fixed; inset: 0; overscroll-
 /* iPhone: ni la pausa ni la ficha del robot quedan debajo de la isla; en teléfonos anchos la ficha se encimaba con el menú */
 @media (orientation: landscape) and (max-height: 560px) {
   .tel .ficha { display: none !important; } .tel #overlay:is([data-v=end], [data-v=cup]) .tibu { display: none; }
-  .tel #overlay:is([data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .lado { display: none; }
-  .tel #overlay:is([data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .panel { left: 0; width: 100%; box-sizing: border-box; }
+  .tel #overlay:is([data-v=team], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .lado { display: none; }
+  .tel #overlay:is([data-v=team], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .panel { left: 0; width: 100%; box-sizing: border-box; }
   .tel:not(.vitrina) #overlay[data-v=home] .lado { box-sizing: border-box; padding: calc(12px + var(--st)) calc(12px + var(--sr)) calc(10px + var(--sb)) calc(22px + var(--sl)); }
 }
 @media (orientation: landscape) and (max-height: 560px) and (min-width: 901px) { .tel:not(.vitrina) #overlay[data-v=home] .lado { width: calc(330px + var(--sl)); padding-right: 12px; } }
@@ -652,6 +652,14 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
   .tel .lado:has(#resumeBtn:not([style*="none"])) .cta > button:not(#resumeBtn) { font-size: 17px !important; padding: 11px 4px 11px 18px !important; white-space: nowrap; } .tel .lado:has(#resumeBtn:not([style*="none"])) .tabs.nav { margin-top: 10px !important; } .tel .lado:has(#resumeBtn:not([style*="none"])) .tabs.nav button { min-height: 36px !important; padding-block: 8px !important; }
   .tel .lado:has(#resumeBtn:not([style*="none"])) :is(#yo, #subtitle) { display: none; } .tel .lado:has(#resumeBtn:not([style*="none"])) #title { font-size: 26px; margin: 2px 0 0; }
 }
+/* tu equipo */
+[data-v=team] #yo { background: var(--ink); color: #0b1a18; } [data-v=team] #yo small { color: #33413e; }
+[data-page=team].on { display: grid; grid-template-columns: 168px 1fr; gap: 0 26px; align-items: center; } [data-page=team] > :is(.group, .big) { grid-column: 1 / -1; } [data-page=team] .group { margin-top: 26px; } #eqListo { margin-top: 22px; }
+#eqVer { width: 168px; height: 168px; display: grid; place-items: center; background: #ffffff12; } #eqVer img { width: 136px; height: 136px; object-fit: contain; } #eqVer i { width: 120px; height: 104px; background: linear-gradient(150deg, var(--p) 50%, var(--q) 51%); clip-path: var(--hex); }
+.eqNum label { display: block; font-size: 16px; color: var(--ink2); } .eqNum #teamNum { display: block; width: 100%; max-width: 260px; box-sizing: border-box; margin: 6px 0 10px; padding: 4px 14px; font: 800 58px/1.1 var(--disp); } .eqNum #teamName { margin: 0; min-height: 24px; text-align: left; font-size: 18px; }
+@media (max-width: 520px) { [data-page=team].on { grid-template-columns: 112px 1fr; gap: 0 16px; } #eqVer { width: 112px; height: 112px; } #eqVer img { width: 92px; height: 92px; } #eqVer i { width: 82px; height: 71px; } .eqNum #teamNum { font-size: 46px; } }
+.tel .eqNum #teamNum { font-size: 44px !important; min-height: 60px; }
+@media (max-width: 900px) and (orientation: portrait) { #overlay[data-v=team] .panel { min-height: 100%; box-sizing: border-box; } }
 /* código Java de la ruta */
 #ruJava { width: 100%; min-height: 48px; margin: 10px 0 0; padding: 0 16px; background: #ffffff1a; color: var(--ink); border-radius: 4px; font: 600 17px var(--disp); } #ruJava:hover { background: #ffffff2b; }
 #pe { width: min(940px, calc(100vw - 24px)); height: min(760px, calc(100dvh - 24px)); box-sizing: border-box; padding: 20px 22px; border: 0; background: #0b1a18; color: var(--ink); overflow: hidden; } #pe[open] { display: flex; flex-direction: column; gap: 12px; } #pe::backdrop { background: #000a; }
@@ -753,7 +761,7 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
     <p id="sinGpu">Este navegador no está usando la tarjeta gráfica, por eso va lento. En Chrome o Edge: Configuración, Sistema, activa la aceleración gráfica y reinicia el navegador.</p>
     <p id="pista"></p>
     <p id="dice" aria-hidden="true"></p>
-    <button type="button" id="yo" aria-label="Cambiar tu equipo y tu robot"></button>
+    <button type="button" id="yo" aria-label="Cambiar tu equipo" data-d="Pon tu número de equipo y sus colores."></button>
     <div id="idioma" role="group" aria-label="Idioma"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button></div>
   </div>
   <div class="ficha">
@@ -806,14 +814,6 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
           <div class="designs" id="designCards"></div>
           <select id="design" hidden></select>
           <div class="group" id="shopBox" hidden><button type="button" class="big" id="shopAbre">Cambiar sus piezas</button></div>
-          <div class="group">
-            <h3>Tu equipo</h3>
-            <div class="field"><label for="teamNum">Número en la placa</label><input type="text" id="teamNum" inputmode="numeric" maxlength="5" autocomplete="off"></div>
-            <p id="teamName" role="status" aria-live="polite"></p>
-            <div class="field"><label for="teamA">Color de los paneles</label><input type="color" id="teamA"></div>
-            <div class="field"><label for="teamB">Color de las piezas impresas</label><input type="color" id="teamB"></div>
-            <p class="note">La placa y las franjas van en rojo o azul, según tu alianza.</p>
-          </div>
           <div class="group solo">
             <h3>Qué tan bueno es tu robot</h3>
             <div class="seg" id="presetSeg">
@@ -835,6 +835,18 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
             <label class="check"><input type="checkbox" id="waitReady"> Esperar al volante y a la puntería antes de lanzar (apágalo para tirar en cualquier momento)</label>
             <label class="check"><input type="checkbox" id="aimAssist"> Lanzador fijo: el robot gira a la colmena mientras mantienes lanzar</label>
           </div>
+        </section>
+
+        <section class="page" data-page="team">
+          <div id="eqVer" aria-hidden="true"></div>
+          <div class="eqNum"><label for="teamNum">Número de equipo</label><input type="text" id="teamNum" inputmode="numeric" enterkeyhint="done" maxlength="5" autocomplete="off"><p id="teamName" role="status" aria-live="polite"></p></div>
+          <div class="group">
+            <h3>Colores de tu robot</h3>
+            <div class="field"><label for="teamA">Color de los paneles</label><input type="color" id="teamA"></div>
+            <div class="field"><label for="teamB">Color de las piezas impresas</label><input type="color" id="teamB"></div>
+            <p class="note">La placa y las franjas van en rojo o azul, según tu alianza.</p>
+          </div>
+          <button type="button" class="big" id="eqListo">Listo</button>
         </section>
 
         <section class="page" data-page="crear"><div id="cr">
@@ -6511,7 +6523,7 @@ const heroe = { g: null, root: null, m: null, key: '', giro: 0.62, vel: 0, t: 0,
 function ir(v) {
   if (v !== 'home' && v !== 'jugar') demoFin(); if (v === 'jugar') cartasTexto();
                                                // abre una sección: home, robot, match, controls, screen, net, cup o end
-  overlay.dataset.v = v; $('panelT').textContent = { robot: 'Mi robot', crear: 'Crear robot', ruta: 'Rutas de AUTO', parts: 'Piezas', match: 'Jugadores y reglas', controls: 'Controles', screen: 'Ajustes', net: 'En línea', cup: 'Copa', end: 'Resultado' }[v] || '';
+  overlay.dataset.v = v; $('panelT').textContent = { team: 'Tu equipo', robot: 'Mi robot', crear: 'Crear robot', ruta: 'Rutas de AUTO', parts: 'Piezas', match: 'Jugadores y reglas', controls: 'Controles', screen: 'Ajustes', net: 'En línea', cup: 'Copa', end: 'Resultado' }[v] || '';
   document.querySelectorAll('.tabs.nav button, #onlineBtn').forEach(b => { const on = v === (b.dataset.tab || 'net'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
   $('panel').scrollTop = 0; if (v === 'parts') catAbre(); if (v === 'crear') crAbre(); if (v === 'ruta') ruAbre(); clearTimeout(thumbT); thumbT = setTimeout(nextThumb, 30);
 }
@@ -6675,7 +6687,7 @@ function menuPad() {
   else { const L = enMenu(); if (v !== 'home' && L[focoI]) foco(L[focoI]); else focoInicial(); }           // la lista se volvió a dibujar
 }
 overlay.addEventListener('click', e => { if (cfg.sound && e.target.closest('button')) { try { audio(); tone(520, 0.05, 'triangle', 0.05, 120); } catch {} } });
-$('panelX').addEventListener('click', () => { const v = overlay.dataset.v; sinDos(); if (volverA === 'jugar' && !net.on && resumeBtn.style.display === 'none') { volverA = 'home'; ir('jugar'); document.querySelector('.carta').focus({ preventScroll: true }); return; } ir('home'); (document.querySelector(`.tabs.nav [data-tab=${v}]`) || $('onlineBtn')).focus(); });
+$('panelX').addEventListener('click', () => { const v = overlay.dataset.v; sinDos(); if (volverA === 'jugar' && !net.on && resumeBtn.style.display === 'none') { volverA = 'home'; ir('jugar'); document.querySelector('.carta').focus({ preventScroll: true }); return; } ir('home'); (v === 'team' ? $('yo') : document.querySelector(`.tabs.nav [data-tab=${v}]`) || $('onlineBtn')).focus(); });
 $('fCambiar').addEventListener('click', () => document.querySelector('.tabs.nav [data-tab=robot]').click());
 // =====================================================================
 // Inicio: un partido Élite de fondo, la lista a la izquierda y, al darle a Jugar, las tarjetas de modos
@@ -6725,6 +6737,9 @@ function yoPinta() {
   const T = cleanTeam(cfg.team), n = String(T.n), d = designFor(cfg.design) || DESIGNS.turret, u = logoDe(n);
   if (scout[n] === undefined && demo.pide !== n && fieldReady) { demo.pide = n; showTeamName(); }
   poner('yo', `${u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">` : `<i style="--p:${esc(T.a)};--q:${esc(T.b)}"></i>`}<span><b>${esc(n)}${scout[n]?.name ? ' ' + esc(scout[n].name) : ''}</b><small>${esc(crNombre(d.key, d))}</small></span>`);
+  if (overlay.dataset.v !== 'team' || performance.now() - eqT < 450) return;                 // en su página, el avatar del número que estás escribiendo
+  const m = $('teamNum').value.replace(/\D/g, ''), v = m && logoDe(m);
+  poner('eqVer', v ? `<img src="${esc(v)}" alt="" referrerpolicy="no-referrer">` : `<i style="--p:${esc(T.a)};--q:${esc(T.b)}"></i>`);
 }
 // ---- tarjetas ----
 let volverA = 'home', dosDe = false;
@@ -6738,7 +6753,9 @@ $('modosX').addEventListener('click', () => { ir('home'); $('jugarBtn').focus({ 
 document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { CARTAS[b.dataset.c](); if (overlay.dataset.v !== 'jugar') volverA = 'jugar'; }));
 document.querySelectorAll('.tabs.nav button').forEach(b => b.addEventListener('click', () => { volverA = 'home'; }));
 $('jugarYa').addEventListener('click', () => { dosDe = false; startBtn.click(); });
-$('yo').addEventListener('click', () => pestana('robot'));
+$('yo').addEventListener('click', () => { document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === 'team')); volverA = 'home'; ir('team'); yoPinta(); });
+let eqT = 0; $('teamNum').addEventListener('input', () => { eqT = performance.now(); }); $('teamNum').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+$('eqListo').addEventListener('click', () => $('panelX').click());
 function cartasTexto() { $('cPartido').textContent = cfg.players === 'one' ? '2 contra 2, con las reglas de la temporada' : cfg.players === 'crew' ? '2 jugadores en un robot' : '2 jugadores en alianza'; }
 function sinDos() { if (!dosDe) return; dosDe = false; document.querySelector('#playersSeg [data-v=one]').click(); }   // miró «Dos jugadores» y se fue sin jugar
 for (const ev of ['pointerover', 'focusin']) overlay.addEventListener(ev, e => { const b = e.target.closest?.('[data-d]'); if (b) $('dice').textContent = b.dataset.d; });
@@ -7471,7 +7488,7 @@ function frame(t, hidden = false) {
     if (hidden) return;
     cuidaRitmo(RUNNING.includes(st.phase) && !paused);
     syncVisuals(dt); ponManchas(); luzPartido(dt);
-    updateHud(dt); if (dm) demoSale(dt); if (enInicio() && t - demo.yo > 400) { demo.yo = t; yoPinta(); }
+    updateHud(dt); if (dm) demoSale(dt); if ((enInicio() || overlay.dataset.v === 'team') && t - demo.yo > 400) { demo.yo = t; yoPinta(); }
   } else if (!hidden) controls.update();
 }
 
