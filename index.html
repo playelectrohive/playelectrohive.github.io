@@ -670,6 +670,15 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
 .prC b, #prBox .prC input { font: 700 24px/1.1 var(--disp) !important; } .prC b { display: block; padding: 0 1px; } #prBox .prC input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 4px 10px; background: #0b2024; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; } #prBox .prC input::placeholder { color: #8fa39d; font-size: 18px; }
 .prC small { display: block; margin-top: 4px; min-height: 18px; font-size: 14px; line-height: 1.3; color: var(--ink2); overflow-wrap: anywhere; } .prC em { display: block; font-style: normal; color: var(--pollen); }
 @media (max-width: 520px) { .prV { gap: 8px; } .prL { padding-inline: 8px; } .prC { grid-template-columns: 34px 1fr; gap: 0 8px; } .prC img { width: 34px; height: 34px; } .prC i { width: 34px; height: 30px; } .prC small { font-size: 13px; } }
+/* celular: en pausa, la cámara y el menú no tapan el logo; la orden dice a quién va */
+#orders small { display: none; } .tel #orders:not(.ab) small { display: block; font-size: 10.5px; line-height: 1.1; color: #ffe3e0; } .tel #orders button span { white-space: nowrap; line-height: 1.2; }
+.tel:not(.vitrina):has(#overlay[data-v=home]:not([style*="display: none"])) #topbtns :is(#camBtn, #menuBtn) { display: none; }
+.tel [data-v=end] .cta #start { font-size: 25px; line-height: 1.1; padding-block: 13px 14px; }
+@media (orientation: portrait) {
+  .tel:has(#overlay[data-v=home]:not([style*="display: none"])) #topbtns { top: calc(84px + var(--st)); }
+  .tel.vitrina #overlay[data-v=home] { background: linear-gradient(0deg, #050c0bf2 0, #050c0bc2 46%, #050c0b00 72%), linear-gradient(180deg, #050c0bf2 0, #050c0be0 80px, #050c0b00 150px) !important; }
+  .tel #overlay[data-v=home] .tabs.nav button:last-child { grid-column: 1 / -1; }
+}
 /* código Java de la ruta */
 #ruJava { width: 100%; min-height: 48px; margin: 10px 0 0; padding: 0 16px; background: #ffffff1a; color: var(--ink); border-radius: 4px; font: 600 17px var(--disp); } #ruJava:hover { background: #ffffff2b; }
 #pe { width: min(940px, calc(100vw - 24px)); height: min(760px, calc(100dvh - 24px)); box-sizing: border-box; padding: 20px 22px; border: 0; background: #0b1a18; color: var(--ink); overflow: hidden; } #pe[open] { display: flex; flex-direction: column; gap: 12px; } #pe::backdrop { background: #000a; }
@@ -1001,6 +1010,7 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
             <h3>Sonido</h3>
             <label class="check"><input type="checkbox" id="sound"> Sonido del partido</label>
           </div>
+          <p class="note" id="version">ElectroHive 1.0.1</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="endBox"></div>
@@ -4343,7 +4353,7 @@ function addBody(e, x, y, z, v = [0, 0, 0], w = null) {
   e.sale = v[1] > 40 && y > 5 ? 0.25 : 0;
   e.state = 'field'; e.vis = null; e.from = null; e.freshH = net.step;
 }
-function removeBody(e) { if (e.body) { world.removeRigidBody(e.body); e.body = null; } }
+function removeBody(e) { e.tiro = null; if (e.body) { world.removeRigidBody(e.body); e.body = null; } }
 function posOf(e) { const t = e.body.translation(); return { x: t.x / IN, y: t.y / IN, z: t.z / IN }; }
 
 // =====================================================================
@@ -4502,7 +4512,7 @@ const ACTIONS = [   // [id, nombre, teclas por defecto (2), botón del control, 
   ['pollen', 'Soltar POLLEN en la flor', ['KeyE', null], 0, 'Pelotas'],
   ['nectar', 'Soltar NECTAR en la flor', ['KeyF', null], 1, 'Pelotas'],
   ['retrieve', 'Sacar POLLEN de la flor', ['KeyQ', null], 2, 'Pelotas'],
-  ['o_auto', 'R2: decide solo', ['Digit1', null], 8, 'Equipo y pantalla'],
+  ['o_auto', 'R2: por su cuenta', ['Digit1', null], 8, 'Equipo y pantalla'],
   ['o_hive', 'R2: colmena', ['Digit2', null], 12, 'Equipo y pantalla'],
   ['o_flowers', 'R2: flores', ['Digit3', null], 14, 'Equipo y pantalla'],
   ['o_defend', 'R2: defender', ['Digit4', null], 15, 'Equipo y pantalla'],
@@ -5104,7 +5114,7 @@ function launch(r, pollenOnly = false) {
   const i = nextShotType(r, pollenOnly);
   if (i < 0) return false;
   if (!r.plan) r.plan = shotPlan(r);
-  const e = r.held.splice(i, 1)[0], p = poseOf(r); r.nT = (r.nT || 0) + 1;
+  const e = r.held.splice(i, 1)[0], p = poseOf(r), desde = e.vis && [...e.vis]; r.nT = (r.nT || 0) + 1;
   // sale con la velocidad real del volante, hacia donde apunta de verdad el lanzador, más la velocidad del robot
   const lv = r.body.linvel(), sigma = shotSigma(r, Math.hypot(lv.x, lv.z) / IN);
   const v = rpmToV(r, r.rpm) * (1 + gauss() * sigma * 0.4) * (e.type === 'pollen' ? 1 : NECTAR_EFF);
@@ -5114,6 +5124,7 @@ function launch(r, pollenOnly = false) {
   const w = spinFor(dx, dz, v, e.r);
   addBody(e, o.x, o.y, o.z, vel, { x: w[0], y: w[1], z: w[2] });
   e.fromHive = false; e.flying = true;
+  e.tiro = desde && !r.design.bicho ? { r, a: 0, T: pwMete(r), I: desde, h: [[o.x, o.y, o.z]], lv: [lv.x / IN, lv.z / IN] } : null;
   r.rpm *= 1 - r.stats.rpmDrop;                            // la pelota le quita energía al volante
   if (r.human || r.id === 'r2' || net.on) SFX.launch();
   return true;
@@ -5617,14 +5628,14 @@ function aiControl(r, p) {
 // =====================================================================
 // Órdenes a R2
 // =====================================================================
-const ORDERS = [['auto', '1 · Decide solo'], ['hive', '2 · Colmena'], ['flowers', '3 · Flores'], ['defend', '4 · Defender'], ['park', '5 · Estacionarse']];
+const ORDERS = [['auto', '1 · Por su cuenta'], ['hive', '2 · Colmena'], ['flowers', '3 · Flores'], ['defend', '4 · Defender'], ['park', '5 · Estacionarse']];
 function buildOrders() {
   const box = document.getElementById('orders');
   const mate = mateOf(), has = st && !['idle', 'end'].includes(st.phase) && mate && !coop() && !net.on;
   box.innerHTML = '';
   if (!has) return;
   box.innerHTML = `<div class="ttl">Órdenes a ${esc(mate.label)}</div>` + ORDERS.map(([k, label]) =>
-    `<button data-o="${k}" class="${st.order === k ? 'on' : ''}"><kbd>${label[0]}</kbd>${label.slice(4)}</button>`).join('');
+    `<button data-o="${k}" class="${st.order === k ? 'on' : ''}"><kbd>${label[0]}</kbd><span><small>Compañero</small>${label.slice(4)}</span></button>`).join('');
   box.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); setOrder(b.dataset.o); }));
 }
 function setOrder(k) {
@@ -5845,7 +5856,7 @@ function simStep(inp) {
   net.who = null;
   hiveDampers();
   ballForces();
-  world.step();
+  world.step(); pwPaso();
   for (const r of active()) keepFlat(r);
   for (const h of Object.values(hives)) hiveUpdate(h);
 
@@ -6139,6 +6150,42 @@ function playbackCmd(r, p) {
 // =====================================================================
 // Dibujo
 // =====================================================================
+// ---- la pelota pasa entre las ruedas del lanzador ----
+// Solo es dibujo: la física suelta la pelota en el mismo punto, a la misma velocidad y en el mismo momento de siempre.
+// El dibujo va unas centésimas atrás: sube del cargador, la agarra la rueda, acelera por el arco y alcanza a la pelota real en el aire.
+const PWR = { arco: 46 * Math.PI / 180, alcanza: 0.45, radio: 1.3 }, pwGira = new THREE.Quaternion(), pwEje = new THREE.Vector3();
+const pwMete = r => Math.min(0.1, 0.8 / r.stats.rate), pwAtras = (a, T) => a < PWR.alcanza ? T * (1 - a / PWR.alcanza) ** 2 : 0;
+function pwArco(r) {                                         // el arco entre la rueda y el hood, en el marco de la torreta (mismas medidas que el modelo)
+  const ro = r.design.wheelD / 50.8 + PWR.radio, a1 = Math.PI * 5 / 6;
+  return { ro, a0: a1 + PWR.arco, x: 3 + ro * Math.sin(Math.PI / 3), y: 16 - ro * Math.cos(Math.PI / 3) };
+}
+function pwEspera(r) {                                       // con el botón de lanzar presionado, la próxima espera tocando la rueda
+  const A = pwArco(r), g = r.turret.rotation.y, x = A.x + A.ro * Math.cos(A.a0) - Math.sin(A.a0) * 0.9, y = A.y + A.ro * Math.sin(A.a0) + Math.cos(A.a0) * 0.9;
+  return [x * Math.cos(g) - 1, y, -x * Math.sin(g)];
+}
+function pwDentro(r, I, u) {                                 // u: 0 en el cargador, 1 en la salida. Devuelve la posición respecto al robot
+  const g = wrap(r.shotYaw - r.pv.yaw), cg = Math.cos(g), sg = Math.sin(g), F = 0.5, K = r.design.kit;
+  let P1, t;                                                 // fin de la subida y hacia dónde va ahí
+  if (K) {                                                   // kits: directo a su salida, entrando en la dirección del tiro
+    const th = r.hood * Math.PI / 180, l = K.sz || 0; t = [Math.cos(th) * cg, Math.sin(th), -Math.cos(th) * sg]; P1 = [cg * K.sx - sg * l, K.sy, -sg * K.sx - cg * l];
+    const C = P1.map((v, k) => v - t[k] * 3), w = u * u * (3 - u) / 2; return P1.map((v, k) => (1 - w) ** 2 * I[k] + 2 * w * (1 - w) * C[k] + w * w * v);
+  }
+  const A = pwArco(r), en = a => { const x = A.x + A.ro * Math.cos(a), y = A.y + A.ro * Math.sin(a); return [x * cg - 1, y, -x * sg]; };
+  if (u >= F) { const q = (u - F) / (1 - F); return en(A.a0 - PWR.arco * q * (0.45 + 0.55 * q)); }
+  P1 = en(A.a0); const tx = Math.sin(A.a0); t = [tx * cg, -Math.cos(A.a0), -tx * sg];
+  const C = P1.map((v, k) => v - t[k] * 2.2), w = u / F; return P1.map((v, k) => (1 - w) ** 2 * I[k] + 2 * w * (1 - w) * C[k] + w * w * v);
+}
+function pwPaso() { for (const e of els) if (e.tiro) { if (!e.body || e.tiro.a > PWR.alcanza) { e.tiro = null; continue; } const q = posOf(e); e.tiro.a += DT; e.tiro.h.push([q.x, q.y, q.z]); } }
+function pwDibuja(e, lag) {
+  const T = e.tiro, r = T.r, a = T.a + lag, atras = pwAtras(a, T.T), s = a - atras, m = e.mesh.position;
+  if (!r.pv || atras <= 0) return;
+  if (s < 0) {
+    const [x, y, z] = pwDentro(r, T.I, clamp(1 + s / T.T, 0, 1)), c = Math.cos(r.pv.yaw), w = Math.sin(r.pv.yaw); m.set(r.pv.x + x * c + z * w, y, r.pv.z - x * w + z * c);
+    pwEje.set(Math.sin(r.shotYaw), 0, Math.cos(r.shotYaw)); e.mesh.quaternion.premultiply(pwGira.setFromAxisAngle(pwEje, s * 40)); return;
+  }
+  const i = Math.min(T.h.length - 1, Math.floor(s / DT)), f = Math.min(1, s / DT - i), A = T.h[i], B = T.h[i + 1] || A;   // por donde pasó la pelota real, un instante antes
+  m.set(A[0] + (B[0] - A[0]) * f + T.lv[0] * atras, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f + T.lv[1] * atras);
+}
 function syncVisuals(dt) {
   for (const r of active()) {
     const p = poseOf(r);
@@ -6150,9 +6197,9 @@ function syncVisuals(dt) {
     r.turret.rotation.y = wrap(r.shotYaw - p.yaw);
     r.barrel.rotation.z = ((r.hood || 55) + (r.design.hood[1] - (r.hood || 55)) * suave(r.plg || 0)) * Math.PI / 180;
     animRobot(r, p, dt);
-    const c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+    const c = Math.cos(p.yaw), s = Math.sin(p.yaw), sube = r.lastCmd?.launch && !r.design.bicho && !r.design.kit ? nextShotType(r, r.lastCmd.pollenOnly) : -1;
     r.held.forEach((e, i) => {
-      const S = r.design.bicho ? BICHOS[r.design.bicho].puesto(r, i) : r.design.kit ? puestoKit(r, i) : SLOTS[i] || SLOTS[3];
+      const S = i === sube ? pwEspera(r) : r.design.bicho ? BICHOS[r.design.bicho].puesto(r, i) : r.design.kit ? puestoKit(r, i) : SLOTS[i] || SLOTS[3];
       e.vis = e.vis || [...S];                              // al disparar, las demás avanzan en el cargador
       if (e.tr < 1 && e.from) {
         const u = e.tr, a = e.from, b = r.design.bicho ? BICHOS[r.design.bicho].entra(a, r) : r.design.kit?.rev ? [6.2, 3.7, a[2]] : r.design.kit ? [3.6, 5.4, a[2] * 0.7] : [2.4, 4.8, a[2] * 0.4];
@@ -6168,6 +6215,7 @@ function syncVisuals(dt) {
     const t = e.body.translation(), q = e.body.rotation(), bv = e.body.linvel(), lag = paused ? 0 : acc;
     e.mesh.position.set((t.x + bv.x * lag) / IN, (t.y + bv.y * lag) / IN, (t.z + bv.z * lag) / IN);
     e.mesh.quaternion.set(q.x, q.y, q.z, q.w); if (e.mesh.scale.x !== R[e.type]) e.mesh.scale.setScalar(Math.min(R[e.type], e.mesh.scale.x + dt * 9));   // recupera su tamaño al salir del pico
+    if (e.tiro) pwDibuja(e, lag);
     if (net.guest && e.off) { const k = Math.exp(-dt * 12), m = e.mesh.position; for (let j = 0; j < 3; j++) e.off[j] *= k; m.set(m.x + e.off[0], Math.max(e.r, m.y + e.off[1]), m.z + e.off[2]); }
   }
   if (st && RUNNING.includes(st.phase)) botonesFlor();
