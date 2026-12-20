@@ -1030,7 +1030,7 @@ body:not(.contabla) .tabs.nav [data-tab=tabla] { display: none; }
             <h3>Sonido</h3>
             <label class="check"><input type="checkbox" id="sound"> Sonido del partido</label>
           </div>
-          <p class="note" id="version">ElectroHive 1.1.0</p>
+          <p class="note" id="version">ElectroHive 1.1.1</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="endBox"></div>
@@ -4398,6 +4398,7 @@ function setHive(h, state) {
   h.body.setLinvel({ x: 0, y: 0, z: 0 }, true); h.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
   h.body.setAdditionalMassProperties(HIVE_MASS, hiveCom(h.team), { x: 0.12, y: 0.12, z: 0.12 }, { w: 1, x: 0, y: 0, z: 0 }, true);
   h.state = state; h.angle = a; h.torque = 0; h.tipping = false;
+  h.body.setBodyType(net.guest ? RAPIER.RigidBodyType.KinematicPositionBased : RAPIER.RigidBodyType.Dynamic, true); h.red = null; h.ang = a; h.vel = 0;
 }
 function startFor(team, key, half = HALF) {
   const s = { ...(START[key] || START.center) }, g = HALF - half;      // el chico también empieza tocando la pared
@@ -6606,7 +6607,7 @@ function tbArma(S, rp) {                                     // al terminar: qu�
   const modo = net.on ? 'linea' : st.players === 'one' ? 'solo' : st.players, eq = [cfg.team ? cleanTeam(cfg.team).n : ''];
   if (net.on && con && tbGente(con)) eq.push(cleanTeam(net.guest ? con.look : con.np.team).n);
   TB.d = { modo, rivales: otros.some(tbGente) ? 'gente' : tbMenor(otros.map(nv)), equipos: [...new Set(eq)], robot: /^c\d/.test(me.designKey) ? 'creado' : me.designKey, nivel: nv(me), companero: !con ? 'nadie' : tbGente(con) ? 'gente' : nv(con),
-    rival: S[OTHER[mio]].total, rp, version: '1.1.0', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
+    rival: S[OTHER[mio]].total, rp, version: '1.1.1', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
   TB.p = s.total; TB.id = tbHex(crypto.getRandomValues(new Uint8Array(16)));
   // en línea, los dos de la alianza mandan el mismo partido: con el mismo número entra una sola vez
   const d = TB.d; if (net.on && net.room && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode([net.room, net.match, mio, TB.p, d.rival, ...Object.values(d.partes)].join('|'))).then(b => { if (TB.d === d) TB.id = tbHex(new Uint8Array(b)); });
@@ -7926,7 +7927,8 @@ function hostInput(p, buf) {
   const d = new DataView(buf); if (d.getUint8(0) !== 2) return;
   const tick = d.getUint32(4, true); if (p.inp && tick <= p.inp.tick && p.inp.tick - tick < 600) return;   // llegó tarde
   p.inp = inputRead(d); p.lastH = net.step;
-  const m = tick - net.step; p.off = p.off === null || Math.abs(m - p.off) > 40 ? m : p.off + (m - p.off) * 0.08;
+  const m = tick - net.step, lejos = p.off !== null && Math.abs(m - p.off) > 40; p.raro = lejos ? (p.raro || 0) + 1 : 0;   // un paquete muy atrasado no cambia la cuenta; muchos seguidos, sí
+  if (p.off === null || p.raro > 12) { p.off = m; p.raro = 0; } else if (!lejos) p.off += (m - p.off) * 0.08;
 }
 const remoteInput = p => p && p.inp && net.step - p.lastH < 50 ? p.inp : NO_INPUT;   // si deja de llegar, el robot se suelta
 function hostAfterStep() {
@@ -8064,10 +8066,7 @@ function guestSnap(buf) {
   // colmenas
   [hives.red, hives.blue].forEach((h, i) => {
     const a = i16(1e4), w = i16(1e3); h.state = u8() ? 1 : 0;
-    let da = a - hiveAngle(h), dw = w - h.body.angvel().x;
-    if (at) { da = a - old('h', i * 2); dw = w - old('h', i * 2 + 1); fix('h', i * 2, da, dw); fix('h', i * 2 + 1, dw); da += dw * D; }
-    if (Math.abs(da) < 1e-3 && Math.abs(dw) < 5e-3) return;
-    const n = hiveAngle(h) + da; h.body.setRotation({ w: Math.cos(n / 2), x: Math.sin(n / 2), y: 0, z: 0 }, true); h.body.setAngvel({ x: h.body.angvel().x + dw, y: 0, z: 0 }, true);
+    h.red = { a: clamp(a + w * D, ...topes(h)), w, t: 0 }; if (first) { h.ang = h.red.a; h.vel = 0; }
   });
   // robots
   robots.forEach((r, i) => {
@@ -8139,6 +8138,13 @@ function guestFrame(inp) {                                  // una vez por cuadr
   if (net.up && now - net.sentAt > 12) { net.sentAt = now; sendFast(net.up, d.buffer); }
   return inputRead(d);                                      // usa lo mismo que va a usar el anfitrión
 }
+const topes = h => h.team === 'red' ? [0, STOP] : [-STOP, 0];
+function sigueColmena(h) {                                  // sigue con suavidad la del anfitrión, adelantada lo que tarda la red
+  const R = h.red; if (!R) return;
+  const va = (R.t += DT) < 0.25 ? R.w : 0, K = 14; R.a = clamp(R.a + va * DT, ...topes(h));   // sin noticias por un rato, espera donde está
+  h.vel += (K * K * (R.a - h.ang) + 2 * K * (va - h.vel)) * DT; h.ang = clamp(h.ang + h.vel * DT, ...topes(h));
+  h.body.setNextKinematicRotation({ w: Math.cos(h.ang / 2), x: Math.sin(h.ang / 2), y: 0, z: 0 });
+}
 function guestStep(inp) {
   st.t += DT; st.clock += DT; if (st.timer) st.timer.left = Math.max(0, st.timer.left - DT);
   const powered = ['auto', 'teleop'].includes(st.phase) && !seAcabo();
@@ -8153,7 +8159,8 @@ function guestStep(inp) {
     applyDrive(r, cmd, p); magazineStep(r, DT);
     intakeStep(r, p, r.rollDir || 0);
   }
-  hiveDampers(); ballForces(); world.step();
+  for (const h of Object.values(hives)) sigueColmena(h);
+  ballForces(); world.step();
   for (const r of active()) keepFlat(r);
   for (const h of Object.values(hives)) { h.angle = hiveAngle(h); h.tipping = Math.abs(h.angle - (h.state === 0 ? 0 : h.team === 'red' ? STOP : -STOP)) > 0.1; hiveTorque(h); }
   for (const e of els) if (e.body && e.body.translation().y < -1) { const t = e.body.translation(); e.body.setTranslation({ x: t.x, y: e.r * IN, z: t.z }, true); e.body.setLinvel({ x: 0, y: 0, z: 0 }, true); }
