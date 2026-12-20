@@ -40,7 +40,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050c0b">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ElectroHive">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
 <title>ElectroHive - Práctica FTC</title>
 <meta name="description" content="Free 3D FTC BIOBUZZ practice, right in your browser. Drive your robot, tip the hive and play online with friends.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ElectroHive"><meta property="og:title" content="ElectroHive"><meta property="og:description" content="Free 3D FTC BIOBUZZ practice, right in your browser. Drive your robot, tip the hive and play online with friends."><meta property="og:image" content="https://playelectrohive.github.io/compartir.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Two robots on the field while the hive tips and the balls fall out"><meta name="twitter:card" content="summary_large_image">
@@ -393,7 +393,7 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height:
   #overlay { overflow-y: auto; } .vitrina #overlay { background: linear-gradient(0deg, #050c0bfa 0, #050c0bd9 46%, #050c0b00 66%); } .vitrina #overlay:not([data-v=home]) { background: #050c0be0; }
   .lado { position: static; width: auto; padding: 18px 20px 26px; min-height: 100%; overflow: visible; } .tabs.nav { margin-bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } .marca { margin-bottom: 0; } .vitrina [data-v=home] .cta { margin-top: auto; } .cta button { font-size: 27px; padding-block: 6px; } .cta :is(#start, #resumeBtn) { font-size: 36px; }
   .ficha { display: none !important; } .panel, :is([data-v=cup], [data-v=end], [data-v=controls]) .panel { position: static; width: auto; padding: 0 18px 30px; animation: none; overflow: visible; } .panel > header { margin: 0 -18px 12px; padding: 16px 18px 12px; }
-  #overlay:is([data-v=team], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen]) .lado { display: none; } :is([data-v=net], [data-v=cup], [data-v=end]) .lado { min-height: 0; } #bindMsg { top: 66px; }
+  #overlay:is([data-v=team], [data-v=pre], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen]) .lado { display: none; } :is([data-v=net], [data-v=cup], [data-v=end]) .lado { min-height: 0; } #bindMsg { top: 66px; }
   .final .team .n { font-size: 58px; } #panelT { font-size: 34px; } .cuptabs button { font-size: 16px; padding: 8px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel, #cortina.on { animation: none; } .cta button, .tabs.nav button, .cta button::before, .tabs.nav button::before, .dcard .shot canvas { transition: none; } }
@@ -501,8 +501,8 @@ html.suelta { height: 100vh; } body.tel { position: fixed; inset: 0; overscroll-
 /* iPhone: ni la pausa ni la ficha del robot quedan debajo de la isla; en teléfonos anchos la ficha se encimaba con el menú */
 @media (orientation: landscape) and (max-height: 560px) {
   .tel .ficha { display: none !important; } .tel #overlay:is([data-v=end], [data-v=cup]) .tibu { display: none; }
-  .tel #overlay:is([data-v=team], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .lado { display: none; }
-  .tel #overlay:is([data-v=team], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .panel { left: 0; width: 100%; box-sizing: border-box; }
+  .tel #overlay:is([data-v=team], [data-v=pre], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .lado { display: none; }
+  .tel #overlay:is([data-v=team], [data-v=pre], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .panel { left: 0; width: 100%; box-sizing: border-box; }
   .tel:not(.vitrina) #overlay[data-v=home] .lado { box-sizing: border-box; padding: calc(12px + var(--st)) calc(12px + var(--sr)) calc(10px + var(--sb)) calc(22px + var(--sl)); }
 }
 @media (orientation: landscape) and (max-height: 560px) and (min-width: 901px) { .tel:not(.vitrina) #overlay[data-v=home] .lado { width: calc(330px + var(--sl)); padding-right: 12px; } }
@@ -661,7 +661,15 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
 .eqNum label { display: block; font-size: 16px; color: var(--ink2); } .eqNum #teamNum { display: block; width: 100%; max-width: 260px; box-sizing: border-box; margin: 6px 0 10px; padding: 4px 14px; font: 800 58px/1.1 var(--disp); } .eqNum #teamName { margin: 0; min-height: 24px; text-align: left; font-size: 18px; }
 @media (max-width: 520px) { [data-page=team].on { grid-template-columns: 112px 1fr; gap: 0 16px; } #eqVer { width: 112px; height: 112px; } #eqVer img { width: 92px; height: 92px; } #eqVer i { width: 82px; height: 71px; } .eqNum #teamNum { font-size: 46px; } }
 .tel .eqNum #teamNum { font-size: 44px !important; min-height: 60px; }
-@media (max-width: 900px) and (orientation: portrait) { #overlay[data-v=team] .panel { min-height: 100%; box-sizing: border-box; } }
+@media (max-width: 900px) and (orientation: portrait) { #overlay:is([data-v=team], [data-v=pre]) .panel { min-height: 100%; box-sizing: border-box; } }
+/* equipos del partido */
+.prPie { padding-top: 12px; } .prPie .big { margin: 0; } @media (max-height: 480px) { .prPie { position: sticky; bottom: 0; z-index: 2; padding-bottom: calc(12px + var(--sb, 0px)); background: linear-gradient(#0b1a1800, #0b1a18 14px); } }
+.prV { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .prL { padding: 10px 12px 4px; background: #ffffff0d; border-top: 4px solid var(--al); } .prL.r { --al: #e5383b; } .prL.b { --al: #2f7dff; } .prL h4 { margin: 0 0 4px; font: 700 18px/1.1 var(--disp); }
+.prC { display: grid; grid-template-columns: 44px 1fr; gap: 0 10px; align-items: center; width: 100%; min-height: 84px; padding: 8px 0; box-sizing: border-box; background: none; color: var(--ink); text-align: left; border: 0; border-top: 1px solid #ffffff14; border-radius: 0; } .prC.no { opacity: 0.45; } button.prC:is(:hover, .foco) { background: #ffffff14; }
+.prC img { width: 44px; height: 44px; object-fit: contain; display: block; } .prC i { display: block; width: 42px; height: 37px; background: linear-gradient(150deg, var(--p) 50%, var(--q) 51%); clip-path: var(--hex); }
+.prC b, #prBox .prC input { font: 700 24px/1.1 var(--disp) !important; } .prC b { display: block; padding: 0 1px; } #prBox .prC input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 4px 10px; background: #0b2024; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; } #prBox .prC input::placeholder { color: #8fa39d; font-size: 18px; }
+.prC small { display: block; margin-top: 4px; min-height: 18px; font-size: 14px; line-height: 1.3; color: var(--ink2); overflow-wrap: anywhere; } .prC em { display: block; font-style: normal; color: var(--pollen); }
+@media (max-width: 520px) { .prV { gap: 8px; } .prL { padding-inline: 8px; } .prC { grid-template-columns: 34px 1fr; gap: 0 8px; } .prC img { width: 34px; height: 34px; } .prC i { width: 34px; height: 30px; } .prC small { font-size: 13px; } }
 /* código Java de la ruta */
 #ruJava { width: 100%; min-height: 48px; margin: 10px 0 0; padding: 0 16px; background: #ffffff1a; color: var(--ink); border-radius: 4px; font: 600 17px var(--disp); } #ruJava:hover { background: #ffffff2b; }
 #pe { width: min(940px, calc(100vw - 24px)); height: min(760px, calc(100dvh - 24px)); box-sizing: border-box; padding: 20px 22px; border: 0; background: #0b1a18; color: var(--ink); overflow: hidden; } #pe[open] { display: flex; flex-direction: column; gap: 12px; } #pe::backdrop { background: #000a; }
@@ -889,6 +897,15 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
             <p id="catCuenta" role="status"></p><div id="catGrupos"></div><p class="note" id="catNada" hidden>Ninguna pieza coincide. Prueba con otra palabra o quita un filtro.</p>
             <p class="note">Datos publicados por cada fabricante. Los modelos 3D son nuestros y aproximados. goBILDA y REV son marcas de sus dueños, que no participan en este juego.</p></div>
         </div></section>
+        <section class="page" data-page="pre">
+          <div id="prBox">
+            <div class="prV"><div class="prL r"><h4>Roja</h4><button type="button" class="prC" id="prYo"></button><div class="prC" id="prC_r2"><span id="prA_r2" aria-hidden="true"></span><div><input type="text" id="pr_r2" inputmode="numeric" enterkeyhint="done" maxlength="5" autocomplete="off" placeholder="Número" aria-label="Número de tu compañero" aria-describedby="prN_r2"><small id="prN_r2" aria-live="polite"></small></div></div></div>
+            <div class="prL b"><h4>Azul</h4><div class="prC" id="prC_b1"><span id="prA_b1" aria-hidden="true"></span><div><input type="text" id="pr_b1" inputmode="numeric" enterkeyhint="done" maxlength="5" autocomplete="off" placeholder="Número" aria-label="Número del primer rival" aria-describedby="prN_b1"><small id="prN_b1" aria-live="polite"></small></div></div><div class="prC" id="prC_b2"><span id="prA_b2" aria-hidden="true"></span><div><input type="text" id="pr_b2" inputmode="numeric" enterkeyhint="done" maxlength="5" autocomplete="off" placeholder="Número" aria-label="Número del segundo rival" aria-describedby="prN_b2"><small id="prN_b2" aria-live="polite"></small></div></div></div></div>
+            <p class="note">El nombre, el avatar y el nivel vienen de FTC Scout y de FIRST. El robot es uno del juego, no el que tiene el equipo. Si dejas una casilla vacía, juega un robot de práctica con el nivel que elijas en Jugadores y reglas.</p>
+          </div>
+          <div class="prPie"><button type="button" class="big" id="prJuega">Empezar partido</button></div>
+        </section>
+
         <section class="page" data-page="match">
           <button type="button" class="big" id="jugarYa">Empezar partido</button>
           <div class="players">
@@ -1232,7 +1249,7 @@ const AUTOS = {   // rutinas de AUTO vistas en partidos, con peso por nivel [bá
 const DESIGN_BY_LEVEL = { basic: ['gobilda', 'gobilda', 'gobildaM', 'rev', 'rev', 'starter', 'fixed', 'sorter'], comp: ['turret', 'turret', 'speedster', 'tank4', 'fixed', 'sorter', 'compact'], elite: ['turret', 'turret', 'speedster', 'speedster', 'tank4', 'compact'] };
 
 const defaults = { nick: '', team: null, netLevel: 'comp', netFill: 'ai', netAi: 'comp', netAuto: 'ai', players: 'one', p1Dev: 'kb', p2Dev: 'pad', design2: 'compact', design: 'turret', preset: 'comp', robot: { ...PRESETS.comp }, drive: 'robot', rules: 'practice', startPos: 'center', hiveCom: 33,
-                   manualAuto: false, usePad: true, lineup: 'full', freeLineup: 'solo', partnerLevel: 'comp', rivalLevel: 'comp', aiDefense: 'real',
+                   manualAuto: false, usePad: true, lineup: 'full', freeLineup: 'solo', partnerLevel: 'comp', rivalLevel: 'comp', aiDefense: 'real', rivs: null,
                    gfx: 'med', fxBrillo: true, fxHaces: true, fxMov: true, touchMode: 'auto', sound: true, waitReady: true, aimAssist: true, showArc: true, battery: false, batQ: 100, batAge: 'new', fullHud: false, garaje: [], garI: 0, rutas: [], rutI: 0, autoSrc: 'rec',
                    intakeMode: 'auto', moveSens: 1, turnSens: 1, keyRamp: 7, deadzone: 0.1, stickCurve: 0.65, invertY: false, touchSize: 1, touchSwap: false, binds: null, keyNames: {} };
 let cfg;
@@ -1247,6 +1264,7 @@ try { cfg = { ...defaults, ...JSON.parse(store.getItem('biobuzz.cfg2') || '{}') 
   if (PRESETS[cfg.preset]) cfg.robot = { ...PRESETS[cfg.preset] }; }                // los niveles usan siempre los números actuales
 catch { cfg = { ...defaults, robot: { ...PRESETS.comp } }; }
 if (cfg.hiveCom === 28) cfg.hiveCom = 33;   // el valor de fábrica anterior volteaba con 7
+const PR_IDS = ['r2', 'b1', 'b2']; cfg.rivs = Object.fromEntries(PR_IDS.map(k => [k, String(cfg.rivs?.[k] ?? '').replace(/\D/g, '').slice(0, 5)]));
 const saveCfg = () => store.setItem('biobuzz.cfg2', JSON.stringify(cfg));
 let autoRec = null;
 try { autoRec = JSON.parse(store.getItem('biobuzz.auto') || 'null'); } catch { autoRec = null; }
@@ -1469,7 +1487,8 @@ const poName = m => { const k = BRACKET[cup.po.N].length; return m.i >= k - 1 ? 
 
 // ---- jugar tu partido en la cancha ----
 const CUP_COL = [['#e9edf0', '#e5383b'], ['#22262b', '#19b5c9'], ['#f2c230', '#22262b'], ['#24476b', '#f08a24'], ['#dfe3e6', '#7a3ff0'], ['#2b2f36', '#4bc65a'], ['#8f1d2c', '#e9e2d0'], ['#e8e4da', '#0f8f6f'], ['#3a3f46', '#ff5fa2']];
-function cupRobot(i) { const t = cupTeam(i), h = +t.n * 7919 % 1009, lv = cupLevel(t.s ?? 0.5), o = DESIGN_BY_LEVEL[lv], [a, b] = CUP_COL[h % CUP_COL.length]; return { i, lv, dk: o[h % o.length], look: { n: t.n, a, b }, name: cupName(i) }; }
+function equipoRobot(n, lv, name) { const h = +n * 7919 % 1009, o = DESIGN_BY_LEVEL[lv], [a, b] = CUP_COL[h % CUP_COL.length]; return { lv, dk: o[h % o.length], look: { n, a, b }, name }; }
+function cupRobot(i) { const t = cupTeam(i); return { i, ...equipoRobot(t.n, cupLevel(t.s ?? 0.5), cupName(i)) }; }
 function cupPlay() {
   const m = cupNextMatch(); if (!m || !isMine(m) || !fieldReady || net.on) return;
   const al = cup.po?.al, q = cup.phase === 'qual', r = q ? m.r : al[m.r], b = q ? m.b : al[m.b], slots = [r[0], r[1], b[0], b[1]];
@@ -4399,6 +4418,7 @@ function resetMatch(phase, demo = false) {                                 // 'f
     if (net.on) { r.human = !!r.np && (phase !== 'auto' || cfg.netAuto === 'hand'); r.label = !r.np ? AI_LABELS[i] : r.np.name; r.color = i % 2 ? 0x6d7782 : 0x9aa3ad; }
     r.tag = net.on && r.np?.local ? 'TÚ' : null;              // letrero propio; en avisos y resultados va el nombre
     r.ct = null; if (cupM && r.active) cupSlot(r, i);
+    else if (!net.on && !demo && r.active && r.id !== 'me' && !(duo && r.id === 'r2') && (r.ct = prRobot(r.id))) r.label = r.ct.name.slice(0, 24);
     const level = r.level = demo ? 'elite' : r.ct && !r.human ? r.ct.lv : net.on ? (r.np ? cfg.netLevel : cfg.netAi) : r.human ? null : (r.team === 'red' ? cfg.partnerLevel : cfg.rivalLevel);
     if (r.np) { r.designKey = r.np.design; r.design = DESIGNS[r.designKey]; r.stats = statsFor(r.design, PRESETS[level]); }
     else if (duo && r.id === 'r2') { r.designKey = cfg.design2; r.design = DESIGNS[cfg.design2]; r.stats = statsFor(r.design, cfg.robot); }
@@ -6403,6 +6423,7 @@ function buildMenu() {
   summary(); ficha(); netSync();
 }
 function summary() {
+  prPinta();
   const sel = id => $(id).selectedOptions[0]?.textContent || '';
   $('summary').textContent = `${{ one: '1 jugador', crew: '2 jugadores en un robot', coop: '2 jugadores en alianza' }[cfg.players]}, ${sel('lineup')}. Robot ${({ basic: 'básico', comp: 'competitivo', elite: 'élite', custom: 'personalizado' })[cfg.preset]}, compañero ${sel('partnerLevel').toLowerCase()}, rivales de nivel ${sel('rivalLevel').toLowerCase()}. ${sel('rules')}.`;
 }
@@ -6449,7 +6470,7 @@ function showEnd() {
     : S.red.total > S.blue.total ? 'Gana la alianza roja' : S.red.total < S.blue.total ? 'Gana la alianza azul' : 'Empate';
   const rr = rp('red'), rb = rp('blue');
   const allNotes = ['red', 'blue'].flatMap(t => st.fouls[t].notes.map(n => `${TEAM_NAME[t]} ${esc(n)}`));
-  const who = net.on ? active().map(r => `<b>${esc(r.label)}</b> (${r.team === 'red' ? 'roja' : 'azul'}): ${r.design.name.split(' (')[0]}`).join('<br>') : active().filter(r => !r.human).map(r => `<b>${r.label}</b>: ${r.design.name.split(' (')[0]}, juega ${STYLES[r.ai.style].name}; AUTO: ${AUTOS[r.ai.auto].name}.`).join('<br>');
+  const who = net.on ? active().map(r => `<b>${esc(r.label)}</b> (${r.team === 'red' ? 'roja' : 'azul'}): ${r.design.name.split(' (')[0]}`).join('<br>') : active().filter(r => !r.human).map(r => `<b>${esc(r.label)}</b>: ${r.design.name.split(' (')[0]}, juega ${STYLES[r.ai.style].name}; AUTO: ${AUTOS[r.ai.auto].name}.`).join('<br>');
   $('title').textContent = 'Partido terminado';
   $('subtitle').textContent = `${coop() ? `Jugador 1: ${me.design.name.split(' (')[0]}. Jugador 2: ${robots[1].design.name.split(' (')[0]}` : `Tu robot: ${me.design.name.split(' (')[0]}`}. Reglas de ${competition() ? 'competencia' : 'práctica'}.`;
   endBox.innerHTML = `<h2 class="verdict">${verdict}</h2>
@@ -6525,7 +6546,7 @@ const heroe = { g: null, root: null, m: null, key: '', giro: 0.62, vel: 0, t: 0,
 function ir(v) {
   if (v !== 'home' && v !== 'jugar') demoFin(); if (v === 'jugar') cartasTexto();
                                                // abre una sección: home, robot, match, controls, screen, net, cup o end
-  overlay.dataset.v = v; $('panelT').textContent = { team: 'Tu equipo', robot: 'Mi robot', crear: 'Crear robot', ruta: 'Rutas de AUTO', parts: 'Piezas', match: 'Jugadores y reglas', controls: 'Controles', screen: 'Ajustes', net: 'En línea', cup: 'Copa', end: 'Resultado' }[v] || '';
+  overlay.dataset.v = v; $('panelT').textContent = { team: 'Tu equipo', pre: 'Equipos del partido', robot: 'Mi robot', crear: 'Crear robot', ruta: 'Rutas de AUTO', parts: 'Piezas', match: 'Jugadores y reglas', controls: 'Controles', screen: 'Ajustes', net: 'En línea', cup: 'Copa', end: 'Resultado' }[v] || '';
   document.querySelectorAll('.tabs.nav button, #onlineBtn').forEach(b => { const on = v === (b.dataset.tab || 'net'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
   $('panel').scrollTop = 0; if (v === 'parts') catAbre(); if (v === 'crear') crAbre(); if (v === 'ruta') ruAbre(); clearTimeout(thumbT); thumbT = setTimeout(nextThumb, 30);
 }
@@ -6604,7 +6625,7 @@ function foco(e) {
 }
 function focoInicial() {                                     // lo que conviene tener elegido al abrir cada pantalla
   const v = overlay.dataset.v, P = [...$('panel').querySelectorAll('button, select, input, textarea')].filter(e => seVe(e) && e.id !== 'panelX');
-  foco(v === 'robot' && P.find(e => e.matches('.dcard.on')) || v === 'cup' && P.find(e => e.matches('.big')) || !['home', 'end'].includes(v) && P.find(e => !esTexto(e)) || [resumeBtn, $('jugarBtn'), startBtn, document.querySelector('.carta'), $('onlineBtn'), backBtn].find(seVe) || enMenu()[0]);
+  foco(v === 'robot' && P.find(e => e.matches('.dcard.on')) || /^(cup|pre)$/.test(v) && P.find(e => e.matches('.big')) || !['home', 'end'].includes(v) && P.find(e => !esTexto(e)) || [resumeBtn, $('jugarBtn'), startBtn, document.querySelector('.carta'), $('onlineBtn'), backBtn].find(seVe) || enMenu()[0]);
 }
 function mover(dir) {
   const L = enMenu(), a = document.activeElement; if (!L.length) return; if (!L.includes(a)) { focoInicial(); return; }
@@ -6689,7 +6710,7 @@ function menuPad() {
   else { const L = enMenu(); if (v !== 'home' && L[focoI]) foco(L[focoI]); else focoInicial(); }           // la lista se volvió a dibujar
 }
 overlay.addEventListener('click', e => { if (cfg.sound && e.target.closest('button')) { try { audio(); tone(520, 0.05, 'triangle', 0.05, 120); } catch {} } });
-$('panelX').addEventListener('click', () => { const v = overlay.dataset.v; sinDos(); if (volverA === 'jugar' && !net.on && resumeBtn.style.display === 'none') { volverA = 'home'; ir('jugar'); document.querySelector('.carta').focus({ preventScroll: true }); return; } ir('home'); (v === 'team' ? $('yo') : document.querySelector(`.tabs.nav [data-tab=${v}]`) || $('onlineBtn')).focus(); });
+$('panelX').addEventListener('click', () => { const v = overlay.dataset.v; sinDos(); if (v === 'team' && prDesde) { prAbre(); return; } if (volverA === 'jugar' && !net.on && resumeBtn.style.display === 'none') { volverA = 'home'; ir('jugar'); document.querySelector('.carta').focus({ preventScroll: true }); return; } ir('home'); (v === 'team' ? $('yo') : document.querySelector(`.tabs.nav [data-tab=${v}]`) || $('onlineBtn')).focus(); });
 $('fCambiar').addEventListener('click', () => document.querySelector('.tabs.nav [data-tab=robot]').click());
 // =====================================================================
 // Inicio: un partido Élite de fondo, la lista a la izquierda y, al darle a Jugar, las tarjetas de modos
@@ -6747,7 +6768,7 @@ function yoPinta() {
 let volverA = 'home', dosDe = false;
 const pestana = t => document.querySelector(`.tabs.nav [data-tab=${t}]`).click();
 const CARTAS = {
-  partido: () => startBtn.click(), libre: () => freeBtn.click(), copa: () => $('cupBtn').click(), linea: () => $('onlineBtn').click(), ruta: () => pestana('ruta'), reglas: () => pestana('match'),
+  partido: () => prAbre(), libre: () => freeBtn.click(), copa: () => $('cupBtn').click(), linea: () => $('onlineBtn').click(), ruta: () => pestana('ruta'), reglas: () => pestana('match'),
   dos: () => { if (cfg.players === 'one') { dosDe = true; document.querySelector('#playersSeg [data-v=coop]').click(); } pestana('match'); },
 };
 $('jugarBtn').addEventListener('click', () => { ir('jugar'); const c = document.querySelector('.carta'); if (conMando || document.body.classList.contains('flechas')) foco(c); });
@@ -6755,10 +6776,11 @@ $('modosX').addEventListener('click', () => { ir('home'); $('jugarBtn').focus({ 
 document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { CARTAS[b.dataset.c](); if (overlay.dataset.v !== 'jugar') volverA = 'jugar'; }));
 document.querySelectorAll('.tabs.nav button').forEach(b => b.addEventListener('click', () => { volverA = 'home'; }));
 $('jugarYa').addEventListener('click', () => { dosDe = false; startBtn.click(); });
-$('yo').addEventListener('click', () => { document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === 'team')); volverA = 'home'; ir('team'); yoPinta(); });
+let prDesde = false;                                          // a «Tu equipo» se llegó desde los equipos del partido
+$('yo').addEventListener('click', () => { prDesde = false; document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === 'team')); volverA = 'home'; ir('team'); yoPinta(); });
 let eqT = 0; $('teamNum').addEventListener('input', () => { eqT = performance.now(); }); $('teamNum').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('eqListo').addEventListener('click', () => $('panelX').click());
-function cartasTexto() { $('cPartido').textContent = cfg.players === 'one' ? '2 contra 2, con las reglas de la temporada' : cfg.players === 'crew' ? '2 jugadores en un robot' : '2 jugadores en alianza'; }
+function cartasTexto() { $('cPartido').textContent = prTexto() || (cfg.players === 'one' ? '2 contra 2, con las reglas de la temporada' : cfg.players === 'crew' ? '2 jugadores en un robot' : '2 jugadores en alianza'); }
 function sinDos() { if (!dosDe) return; dosDe = false; document.querySelector('#playersSeg [data-v=one]').click(); }   // miró «Dos jugadores» y se fue sin jugar
 for (const ev of ['pointerover', 'focusin']) overlay.addEventListener(ev, e => { const b = e.target.closest?.('[data-d]'); if (b) $('dice').textContent = b.dataset.d; });
 window.addEventListener('keydown', e => {
@@ -6766,6 +6788,46 @@ window.addEventListener('keydown', e => {
   if (overlay.dataset.v === 'jugar') $('modosX').click(); else if (seVe($('panelX'))) $('panelX').click();
 });
 window.addEventListener('pointerdown', () => document.body.classList.remove('flechas'), true);
+// ---- equipos del partido: escribes sus números y traen nombre, avatar y nivel de FTC Scout, con la misma regla de la copa ----
+const PR = { t: 0, busca: null, mal: {} };
+const prNivel = id => id === 'r2' ? cfg.partnerLevel : cfg.rivalLevel, prEntra = id => (LINEUPS[cfg.lineup] || LINEUPS.full).includes(id) || id === 'r2' && cfg.players === 'coop';
+const prDe = id => cfg.rivs[id] && !(id === 'r2' && cfg.players === 'coop') ? cfg.rivs[id] : '';
+function prRobot(id) {                                       // null: el robot de práctica de siempre
+  const n = prDe(id), p = scout[n]?.p; if (!n) return null;
+  return equipoRobot(n, p == null ? prNivel(id) : cupLevel(p), scout[n]?.name || `Equipo ${n}`);
+}
+function prLee() {                                           // de las casillas a la configuración: sin repetir equipos
+  const ya = [cleanTeam(cfg.team).n]; PR.mal = {};
+  for (const id of PR_IDS) { const n = $('pr_' + id).value.replace(/\D/g, '').replace(/^0+/, ''), rep = !!n && ya.includes(n); PR.mal[id] = rep; cfg.rivs[id] = rep ? '' : n; if (n) ya.push(n); }
+  saveCfg(); prPinta(); prBusca();
+}
+function prBusca() {
+  const f = PR_IDS.map(id => cfg.rivs[id]).filter(n => n && scout[n]?.p === undefined); if (!f.length || PR.busca) return;
+  PR.busca = scoutTeams(f).then(() => true, () => false).then(ok => { PR.busca = null; PR.sin = !ok; prPinta(); if (ok) prBusca(); });
+}
+function prPinta() {
+  if (overlay.dataset.v !== 'pre' || net.on) return;
+  const cara = (n, a, b) => { const u = n && logoDe(n); return u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">` : `<i style="--p:${esc(a)};--q:${esc(b)}"></i>`; }, T = cleanTeam(cfg.team), NV = { basic: 'Básico', comp: 'Competitivo', elite: 'Élite' };
+  poner('prYo', `${cara(T.n, T.a, T.b)}<span><b>${esc(T.n)}</b><small>${esc(scout[T.n]?.name || 'Tu equipo')}</small></span>`);
+  for (const id of PR_IDS) {
+    const q = prRobot(id), L = q ? q.look : AI_TEAM[id], n = prDe(id), s = scout[n], dos = id === 'r2' && cfg.players === 'coop', c = $('prC_' + id); c.classList.toggle('no', !prEntra(id)); $('pr_' + id).disabled = dos || !prEntra(id);
+    poner('prA_' + id, cara(n, L.a, L.b));
+    poner('prN_' + id, dos ? 'Jugador 2' : !prEntra(id) ? 'No juega' : PR.mal[id] ? 'Ese equipo ya está en el partido' : !n ? `Robot de práctica, ${NV[prNivel(id)].toLowerCase()}` : s?.p === undefined && PR.busca ? 'Buscando…' : s && !s.name ? 'Ese número no aparece en FTC Scout' : s?.p === undefined && PR.sin && !s?.name ? 'No se pudo consultar FTC Scout' : `${esc(s?.name || `Equipo ${n}`)}<em>${NV[q.lv]}</em>`);
+  }
+}
+function prTexto() { const n = PR_IDS.filter(id => prEntra(id)).map(prDe), [a, b, c] = n; return cfg.players !== 'one' || n.length < 3 || !n.every(Boolean) ? '' : `Con ${a} contra ${b} y ${c}`; }
+for (const id of PR_IDS) {
+  const e = $('pr_' + id); e.value = cfg.rivs[id];
+  e.addEventListener('input', () => { clearTimeout(PR.t); PR.t = setTimeout(prLee, 500); }); e.addEventListener('change', () => { clearTimeout(PR.t); prLee(); });
+  e.addEventListener('keydown', k => { if (k.key === 'Enter') e.blur(); });
+}
+$('prYo').addEventListener('click', () => { $('yo').click(); prDesde = true; });
+function prAbre() {                                          // la pantalla que sale al tocar Partido
+  prDesde = false; document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === 'pre')); volverA = 'jugar'; ir('pre'); prPinta(); prBusca(); $('prJuega').focus({ preventScroll: true });
+}
+$('prJuega').addEventListener('click', async () => {                                // si apenas escribiste un número, espera un momento a que llegue su nivel
+  prBusca(); if (PR.busca && !net.on) { const b = $('prJuega'); b.disabled = true; const tope = new Promise(r => setTimeout(r, 4000, 'tope')); while (PR.busca && await Promise.race([PR.busca, tope]) !== 'tope'); b.disabled = false; if (overlay.dataset.v !== 'pre') return; } startBtn.click();
+});
 
 const { catAbre, catCuadro, catalogo, CAT, catMonta, catPinta } = (() => {
 // Peso oficial (g) de cada pieza goBILDA, leído de su página de producto el 18 dic 2026: [número de parte, gramos, medida]. Los motores agregan rpm y par de bloqueo (kg·cm)
@@ -7490,7 +7552,7 @@ function frame(t, hidden = false) {
     if (hidden) return;
     cuidaRitmo(RUNNING.includes(st.phase) && !paused);
     syncVisuals(dt); ponManchas(); luzPartido(dt);
-    updateHud(dt); if (dm) demoSale(dt); if ((enInicio() || overlay.dataset.v === 'team') && t - demo.yo > 400) { demo.yo = t; yoPinta(); }
+    updateHud(dt); if (dm) demoSale(dt); if ((enInicio() || /^(team|pre)$/.test(overlay.dataset.v)) && t - demo.yo > 400) { demo.yo = t; yoPinta(); prPinta(); }
   } else if (!hidden) controls.update();
 }
 
