@@ -393,7 +393,7 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height:
   #overlay { overflow-y: auto; } .vitrina #overlay { background: linear-gradient(0deg, #050c0bfa 0, #050c0bd9 46%, #050c0b00 66%); } .vitrina #overlay:not([data-v=home]) { background: #050c0be0; }
   .lado { position: static; width: auto; padding: 18px 20px 26px; min-height: 100%; overflow: visible; } .tabs.nav { margin-bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } .marca { margin-bottom: 0; } .vitrina [data-v=home] .cta { margin-top: auto; } .cta button { font-size: 27px; padding-block: 6px; } .cta :is(#start, #resumeBtn) { font-size: 36px; }
   .ficha { display: none !important; } .panel, :is([data-v=cup], [data-v=end], [data-v=controls]) .panel { position: static; width: auto; padding: 0 18px 30px; animation: none; overflow: visible; } .panel > header { margin: 0 -18px 12px; padding: 16px 18px 12px; }
-  #overlay:is([data-v=team], [data-v=pre], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen]) .lado { display: none; } :is([data-v=net], [data-v=cup], [data-v=end]) .lado { min-height: 0; } #bindMsg { top: 66px; }
+  #overlay:is([data-v=team], [data-v=pre], [data-v=tabla], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen]) .lado { display: none; } :is([data-v=net], [data-v=cup], [data-v=end]) .lado { min-height: 0; } #bindMsg { top: 66px; }
   .final .team .n { font-size: 58px; } #panelT { font-size: 34px; } .cuptabs button { font-size: 16px; padding: 8px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel, #cortina.on { animation: none; } .cta button, .tabs.nav button, .cta button::before, .tabs.nav button::before, .dcard .shot canvas { transition: none; } }
@@ -501,8 +501,8 @@ html.suelta { height: 100vh; } body.tel { position: fixed; inset: 0; overscroll-
 /* iPhone: ni la pausa ni la ficha del robot quedan debajo de la isla; en teléfonos anchos la ficha se encimaba con el menú */
 @media (orientation: landscape) and (max-height: 560px) {
   .tel .ficha { display: none !important; } .tel #overlay:is([data-v=end], [data-v=cup]) .tibu { display: none; }
-  .tel #overlay:is([data-v=team], [data-v=pre], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .lado { display: none; }
-  .tel #overlay:is([data-v=team], [data-v=pre], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .panel { left: 0; width: 100%; box-sizing: border-box; }
+  .tel #overlay:is([data-v=team], [data-v=pre], [data-v=tabla], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .lado { display: none; }
+  .tel #overlay:is([data-v=team], [data-v=pre], [data-v=tabla], [data-v=robot], [data-v=crear], [data-v=ruta], [data-v=parts], [data-v=match], [data-v=controls], [data-v=screen], [data-v=net]) .panel { left: 0; width: 100%; box-sizing: border-box; }
   .tel:not(.vitrina) #overlay[data-v=home] .lado { box-sizing: border-box; padding: calc(12px + var(--st)) calc(12px + var(--sr)) calc(10px + var(--sb)) calc(22px + var(--sl)); }
 }
 @media (orientation: landscape) and (max-height: 560px) and (min-width: 901px) { .tel:not(.vitrina) #overlay[data-v=home] .lado { width: calc(330px + var(--sl)); padding-right: 12px; } }
@@ -677,8 +677,21 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
 @media (orientation: portrait) {
   .tel:has(#overlay[data-v=home]:not([style*="display: none"])) #topbtns { top: calc(84px + var(--st)); }
   .tel.vitrina #overlay[data-v=home] { background: linear-gradient(0deg, #050c0bf2 0, #050c0bc2 46%, #050c0b00 72%), linear-gradient(180deg, #050c0bf2 0, #050c0be0 80px, #050c0b00 150px) !important; }
-  .tel #overlay[data-v=home] .tabs.nav button:last-child { grid-column: 1 / -1; }
+  body:not(.contabla).tel #overlay[data-v=home] .tabs.nav button:last-child { grid-column: 1 / -1; }
 }
+/* tabla pública de resultados */
+body:not(.contabla) .tabs.nav [data-tab=tabla] { display: none; }
+#tbSube { margin: 0 0 14px; padding: 12px 14px; background: #ffffff0d; border-left: 4px solid var(--pollen); } #tbSube h3 { margin: 0; font: 700 22px/1.1 var(--disp); } #tbSube p { margin: 4px 0 10px; font-size: 15px; color: var(--ink2); }
+#tbSube div { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; } #tbSube label { flex: 1 1 130px; min-width: 0; font-size: 14px; color: var(--ink2); } #tbSube input { display: block; width: 100%; box-sizing: border-box; min-height: 46px; margin-top: 4px; padding: 4px 10px; background: #0b2024; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; font: 700 22px/1.1 var(--disp); }
+#tbSube button { flex: 2 1 170px; min-height: 46px; padding: 8px 14px; border: 0; border-radius: 4px; background: var(--pollen); color: var(--pollen-ink); font: 700 20px/1.1 var(--disp); } #tbSube button:disabled { opacity: .6; } #tbSube small { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.35; color: var(--ink2); } #tbSube small.mal { color: #ffb4a8; }
+.tbSeg { display: grid; gap: 8px; margin-bottom: 12px; } .tbSeg .seg button { font-size: 14px; padding-inline: 4px; } .tbSeg .seg button[hidden] { display: none; } .tbSeg > span { font-size: 14px; color: var(--ink2); margin-bottom: -4px; }
+#tbLista { min-height: 220px; } #tbLista > button { min-height: 44px; padding: 8px 16px; } #tbLista ol { list-style: none; margin: 0; padding: 0; }
+#tbLista li { display: grid; grid-template-columns: var(--n, 36px) var(--a, 40px) minmax(0, 1fr) minmax(0, 130px) 74px; gap: 0 10px; align-items: center; min-height: 58px; padding: 6px 8px; box-sizing: border-box; border-top: 1px solid #ffffff14; } #tbLista li.yo { background: #f5c5181f; box-shadow: inset 4px 0 var(--pollen); } #tbLista .rec { --n: 52px; } #tbLista .dos { --a: 78px; }
+.deFin .lado :is(#jugarBtn, .tabs.nav, #yo, #idioma) { display: none !important; }
+.tbN { font: 700 22px/1 var(--disp); color: var(--ink2); text-align: center; } .rec .tbN { font-size: 15px; } ol:not(.rec) li:nth-child(-n+3) .tbN { color: var(--pollen); font-size: 28px; }
+.tbA { display: flex; gap: 4px; justify-content: center; } .tbA img { width: 36px; height: 36px; object-fit: contain; } .tbA i { width: 34px; height: 30px; background: linear-gradient(150deg, var(--p) 50%, var(--q) 51%); clip-path: var(--hex); }
+.tbQ b { display: block; font: 700 21px/1.1 var(--disp); overflow-wrap: anywhere; } #tbLista small { display: block; font-size: 13px; line-height: 1.25; color: var(--ink2); overflow-wrap: anywhere; } .tbR { font-size: 14px; line-height: 1.25; } .tbP { text-align: right; } .tbP b { font: 700 26px/1 var(--disp); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { #tbLista li, #tbLista .rec li { grid-template-columns: 30px 40px minmax(0, 1fr) 62px; gap: 0 8px; padding-inline: 4px; } #tbLista .rec li { grid-template-columns: 44px 40px minmax(0, 1fr) 62px; } .tbA { flex-direction: column; align-items: center; } .tbA:has(:nth-child(2)) img { width: 26px; height: 26px; } .tbA:has(:nth-child(2)) i { width: 26px; height: 23px; } .tbR { grid-column: 3; grid-row: 2; font-size: 13px; color: var(--ink2); } .tbR small { display: inline !important; margin-left: 8px; } .tbN, .tbA, .tbP { grid-row: 1 / 3; } .tbSeg .seg button { font-size: 13px; } }
 /* código Java de la ruta */
 #ruJava { width: 100%; min-height: 48px; margin: 10px 0 0; padding: 0 16px; background: #ffffff1a; color: var(--ink); border-radius: 4px; font: 600 17px var(--disp); } #ruJava:hover { background: #ffffff2b; }
 #pe { width: min(940px, calc(100vw - 24px)); height: min(760px, calc(100dvh - 24px)); box-sizing: border-box; padding: 20px 22px; border: 0; background: #0b1a18; color: var(--ink); overflow: hidden; } #pe[open] { display: flex; flex-direction: column; gap: 12px; } #pe::backdrop { background: #000a; }
@@ -775,6 +788,7 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
       <button data-tab="parts" data-d="Motores, ruedas y piezas que usan los equipos.">Piezas</button>
       <button data-tab="match">Jugadores y reglas</button>
       <button data-tab="controls" data-d="Teclado, control o pantalla táctil.">Controles</button>
+      <button data-tab="tabla" data-d="Los mejores partidos que han subido los jugadores.">Resultados</button>
       <button data-tab="screen" data-d="Gráficos, pantalla y sonido.">Ajustes</button>
     </nav>
     <p id="sinGpu">Este navegador no está usando la tarjeta gráfica, por eso va lento. En Chrome o Edge: Configuración, Sistema, activa la aceleración gráfica y reinicia el navegador.</p>
@@ -915,6 +929,12 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
           <div class="prPie"><button type="button" class="big" id="prJuega">Empezar partido</button></div>
         </section>
 
+        <section class="page" data-page="tabla">
+          <div class="tbSeg"><span id="tbModoQ">Cómo jugaron</span><div class="seg" id="tbModo" role="group" aria-labelledby="tbModoQ"><button type="button" data-v="solo">Solo</button><button type="button" data-v="crew">Dos en un robot</button><button type="button" data-v="coop">En alianza</button><button type="button" data-v="linea">En línea</button></div><span id="tbRivQ">Nivel de los rivales</span><div class="seg" id="tbRiv" role="group" aria-labelledby="tbRivQ"><button type="button" data-v="basic">Básico</button><button type="button" data-v="comp">Competitivo</button><button type="button" data-v="elite">Élite</button><button type="button" data-v="gente">Personas</button></div><span id="tbOrdenQ">Orden</span><div class="seg" id="tbOrden" role="group" aria-labelledby="tbOrdenQ"><button type="button" data-v="mejores">Mejores</button><button type="button" data-v="recientes">Recientes</button></div></div>
+          <div id="tbLista" aria-live="polite"></div>
+          <p class="note">Resultados enviados por jugadores, no son oficiales. Los puntos son los del marcador final, con las faltas del rival. En Mejores, cada usuario sale una vez con su mejor partido. El usuario y el equipo los escribe cada quien.</p>
+        </section>
+
         <section class="page" data-page="match">
           <button type="button" class="big" id="jugarYa">Empezar partido</button>
           <div class="players">
@@ -1010,7 +1030,7 @@ body:not(.net) .lado:has(#resumeBtn:not([style*="none"])) :is(#cupBtn, #onlineBt
             <h3>Sonido</h3>
             <label class="check"><input type="checkbox" id="sound"> Sonido del partido</label>
           </div>
-          <p class="note" id="version">ElectroHive 1.0.1</p>
+          <p class="note" id="version">ElectroHive 1.1.0</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="endBox"></div>
@@ -6561,8 +6581,84 @@ function showEnd() {
   if (net.on) { $('subtitle').textContent = net.guest ? 'El anfitrión puede empezar otro partido.' : 'Puedes empezar otro partido o volver a la sala para cambiar equipos.'; backBtn.textContent = 'Volver a la sala'; } else backBtn.textContent = 'Menú principal';
   overlay.style.display = 'flex';
   buildOrders(); updateTouchUi(); netUi();
-  ir('end'); if (cupM) cupEnd(S);
+  ir('end'); tbVuelve = false; tbArma(S, me.team === 'red' ? rr.total : rb.total); if (cupM) cupEnd(S); tbFin();
 }
+// ---- tabla pública de resultados. Nada se sube solo: hay que tocar «Subir resultado». El servidor está en servidor/ ----
+const TB = { url: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8124' : 'https://tabla.electrohive.workers.dev', d: null, no: '', modo: 'solo', riv: 'comp', orden: 'mejores', n: 0, sube: false };
+const TB_MODO = { solo: 'Solo', crew: 'Dos en un robot', coop: 'En alianza', linea: 'En línea' }, TB_NIVEL = { basic: 'Básico', comp: 'Competitivo', elite: 'Élite', gente: 'Personas' };
+document.body.classList.toggle('contabla', !!TB.url);
+async function tbPide(ruta, cuerpo) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+  try {
+    const r = await fetch(TB.url + ruta, { method: cuerpo ? 'POST' : 'GET', headers: cuerpo ? { 'content-type': 'application/json' } : {}, body: cuerpo && JSON.stringify(cuerpo), credentials: 'omit', signal: c.signal });
+    return [r.status, await r.json()];
+  } finally { clearTimeout(t); }
+}
+const tbHex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
+const tbGente = r => net.on ? !!(net.guest ? r.look : r.np) : r.human, tbMenor = l => ['basic', 'comp', 'elite'].find(k => l.includes(k)) || 'comp';
+const tbYo = () => store.getItem('electrohive.usuario') || '', tbLimpio = t => String(t || '').normalize('NFC').trim(), tbVale = t => /^[\p{Script=Latin}\d_.-]{3,16}$/u.test(t) && /\p{L}/u.test(t);
+function tbArma(S, rp) {                                     // al terminar: qué se mandaría, o por qué este partido no entra en la tabla
+  TB.d = null; TB.no = ''; if (!TB.url || st.free || st.demo || RU.prueba || net.on && !net.mine) return;
+  const A = active(), mio = me.team, otros = A.filter(r => r.team !== mio), con = A.find(r => r.team === mio && r !== me), s = S[mio], nv = r => r.level || levelOf(cfg.robot);
+  if (!otros.length) { TB.no = 'Para entrar en la tabla hay que jugar contra rivales.'; return; }
+  if (hiveComMm() !== 33) { TB.no = 'Este partido no entra en la tabla: la colmena no tiene el peso de fábrica.'; return; }
+  if (!net.on && !PRESETS[cfg.preset]) { TB.no = 'Este partido no entra en la tabla: el robot tiene el nivel personalizado.'; return; }
+  const modo = net.on ? 'linea' : st.players === 'one' ? 'solo' : st.players, eq = [cfg.team ? cleanTeam(cfg.team).n : ''];
+  if (net.on && con && tbGente(con)) eq.push(cleanTeam(net.guest ? con.look : con.np.team).n);
+  TB.d = { modo, rivales: otros.some(tbGente) ? 'gente' : tbMenor(otros.map(nv)), equipos: [...new Set(eq)], robot: /^c\d/.test(me.designKey) ? 'creado' : me.designKey, nivel: nv(me), companero: !con ? 'nadie' : tbGente(con) ? 'gente' : nv(con),
+    rival: S[OTHER[mio]].total, rp, version: '1.1.0', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
+  TB.p = s.total; TB.id = tbHex(crypto.getRandomValues(new Uint8Array(16)));
+  // en línea, los dos de la alianza mandan el mismo partido: con el mismo número entra una sola vez
+  const d = TB.d; if (net.on && net.room && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode([net.room, net.match, mio, TB.p, d.rival, ...Object.values(d.partes)].join('|'))).then(b => { if (TB.d === d) TB.id = tbHex(new Uint8Array(b)); });
+}
+function tbFin() {                                           // la caja de la pantalla final
+  const f = endBox.querySelector('.final'); if (!f || !TB.d && !TB.no) return;
+  if (!TB.d) { f.insertAdjacentHTML('afterend', `<p class="note" id="tbNo">${TB.no}</p>`); return; }
+  const d = TB.d, dos = d.modo === 'crew' || d.modo === 'coop', nick = tbLimpio(cfg.nick), celda = (id, q, v, op, num) => `<label>${q}<input type="text" id="${id}" ${num ? 'inputmode="numeric" maxlength="5"' : 'maxlength="16" autocapitalize="off" spellcheck="false"'} enterkeyhint="done" autocomplete="off" value="${esc(v || '')}" placeholder="${op}"></label>`;
+  f.insertAdjacentHTML('afterend', `<form id="tbSube" novalidate><h3>Tabla de resultados</h3><p>${d.partes.faltas ? `${TB.p} puntos, con ${d.partes.faltas} por faltas del rival` : `${TB.p} puntos`}</p>
+    <div>${celda('tbU0', 'Tu usuario', tbYo() || (tbVale(nick) ? nick : ''), 'De 3 a 16 letras')}${dos ? celda('tbU1', 'Usuario del otro jugador', '', 'Opcional') : ''}${celda('tbE0', 'Tu equipo', d.equipos[0], 'Opcional', true)}${d.modo === 'solo' ? '' : celda('tbE1', 'El otro equipo', d.equipos[1], 'Opcional', true)}<button type="submit">Subir resultado</button></div><small id="tbDice" aria-live="polite">Todos verán tu usuario, el equipo y los datos del partido. Usa un apodo, no tu nombre completo.</small></form>`);
+  $('tbSube').addEventListener('submit', tbSube); $('tbSube').addEventListener('input', () => { const m = $('tbDice'); if (m?.classList.contains('mal')) { m.textContent = ''; m.classList.remove('mal'); } });
+}
+async function tbSube(ev) {
+  ev.preventDefault(); const F = $('tbSube'), b = F.querySelector('button'), d = TB.d; if (TB.sube || !d) return;
+  const di = (t, mal) => { if (!F.isConnected) return; $('tbDice').textContent = t; $('tbDice').classList.toggle('mal', !!mal); }, E = ['tbE0', 'tbE1'].map($).filter(Boolean), n = E.map(e => e.value.replace(/\D/g, '').replace(/^0+/, '')), U = ['tbU0', 'tbU1'].map($).filter(Boolean), u = U.map(e => tbLimpio(e.value)); E.forEach((e, i) => { e.value = n[i]; });
+  for (const [i, e] of U.entries()) if ((u[i] || !i) && !tbVale(u[i])) { di(u[i] ? 'El usuario lleva de 3 a 16 letras o números, sin espacios.' : 'Escribe tu usuario.', true); e.focus(); return; }
+  if (n[1] && n[1] === n[0]) { di('Los dos números son iguales. Si son del mismo equipo, deja uno.', true); E[1].focus(); return; }
+  TB.sube = true; b.disabled = true; di('Subiendo…');
+  let s = 0, x = {}; try { [s, x] = await tbPide('/resultado', { ...d, id: TB.id, usuario: u[0], con: u[1] || '', equipos: n.filter(Boolean) }); } catch {}
+  TB.sube = false; b.disabled = false; if (!F.isConnected) return;
+  if (s !== 200) { di({ 400: 'La tabla no aceptó este resultado.', 403: 'La tabla no acepta resultados con ese usuario o ese equipo.', 422: 'Ese usuario no se puede usar. Elige otro.', 429: 'Ya subiste muchos resultados. Prueba en una hora.' }[s] || 'No se pudo subir. Revisa tu internet y vuelve a tocar el botón.', true); return; }
+  store.setItem('electrohive.usuario', u[0]); TB.d = null; TB.modo = d.modo; TB.riv = d.rivales; TB.orden = 'mejores';
+  F.innerHTML = `<h3>${x.suma ? 'Te sumaste al partido de tu compañero' : x.repetido ? 'Este partido ya estaba en la tabla' : 'Resultado subido'}</h3><p>Puesto ${+x.puesto}, con ${+x.mejor} puntos en su mejor partido</p><div><button type="button">Ver la tabla</button></div>`;
+  const v = F.querySelector('button'); v.addEventListener('click', tbDesdeFin); v.focus({ preventScroll: true });
+}
+let tbVuelve = false;                                        // a la tabla se llegó desde el resultado
+function tbDesdeFin() { document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === 'tabla')); endBox.style.display = 'none'; menuBox.style.display = 'block'; tbVuelve = true; overlay.classList.add('deFin'); ir('tabla'); tbAbre(); $('panelX').focus({ preventScroll: true }); }
+function tbRegresa() { if (!tbVuelve) return false; tbVuelve = false; overlay.classList.remove('deFin'); menuBox.style.display = 'none'; endBox.style.display = 'block'; ir('end'); return true; }
+function tbAbre() {
+  if (TB.modo !== 'linea' && TB.riv === 'gente') TB.riv = 'comp';
+  for (const [id, k] of [['tbModo', 'modo'], ['tbRiv', 'riv'], ['tbOrden', 'orden']]) for (const b of $(id).children) { const on = b.dataset.v === TB[k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+  $('tbRiv').querySelector('[data-v=gente]').hidden = TB.modo !== 'linea'; tbCarga();
+}
+async function tbCarga() {
+  const n = ++TB.n, L = $('tbLista'); L.innerHTML = '<p class="note">Cargando…</p>';
+  let s = 0, x; try { [s, x] = await tbPide(`/tabla?modo=${TB.modo}&rivales=${TB.riv}&orden=${TB.orden}`); } catch {}
+  if (n !== TB.n) return;
+  if (s !== 200 || !Array.isArray(x?.filas)) { L.innerHTML = '<p class="note">No se pudo cargar la tabla. Revisa tu internet.</p><button type="button">Volver a intentar</button>'; L.querySelector('button').addEventListener('click', tbCarga); return; }
+  TB.filas = x.filas; tbPinta(); const nums = [...new Set(x.filas.flatMap(f => String(f.equipos).split(' ')))].filter(Boolean);
+  try { await scoutTeams(nums); } catch {} if (n === TB.n) tbPinta();
+  for (const t of [400, 1500]) { nums.forEach(logoDe); await new Promise(r => setTimeout(r, t)); if (n !== TB.n || overlay.dataset.v !== 'tabla') return; tbPinta(); }   // los avatares llegan después
+}
+function tbPinta() {
+  const yo = tbYo().toLowerCase(), rec = TB.orden === 'recientes', dia = new Intl.DateTimeFormat(document.documentElement.lang, { day: 'numeric', month: 'short' });
+  if (!TB.filas.length) { $('tbLista').innerHTML = '<p class="note">Todavía no hay resultados aquí. Juega un partido y sube el primero.</p>'; return; }
+  $('tbLista').innerHTML = `<ol class="${rec ? 'rec' : ''}${TB.modo === 'solo' ? '' : ' dos'}">${TB.filas.map((f, i) => {
+    const E = String(f.equipos).split(' ').filter(e => /^\d{1,5}$/.test(e)), d = f.robot === 'creado' ? null : Object.hasOwn(DESIGNS, f.robot) && DESIGNS[f.robot], Q = [f.usuario, f.con].filter(Boolean).map(String), nom = E.map(e => `${e} ${scout[e]?.name || ''}`.trim()).join(' + ');
+    const cara = e => { const u = logoDe(e), L = equipoRobot(e, 'comp', '').look; return u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">` : `<i style="--p:${L.a};--q:${L.b}"></i>`; };
+    return `<li class="${yo && Q.some(q => q.toLowerCase() === yo) ? 'yo' : ''}"><span class="tbN">${rec ? dia.format(new Date(f.fecha * 1000)) : i + 1}</span><span class="tbA">${E.map(cara).join('')}</span><span class="tbQ"><b>${Q.map(esc).join(' + ')}</b><small>${esc(nom || 'Sin equipo')}</small></span><span class="tbR">${d ? esc(d.name.split(' (')[0]) : 'Robot propio'}<small>${+f.tips} TIPS</small></span><span class="tbP"><b>${+f.puntos}</b><small>${+f.rival} el rival</small></span></li>`;
+  }).join('')}</ol>`;
+}
+for (const [id, k] of [['tbModo', 'modo'], ['tbRiv', 'riv'], ['tbOrden', 'orden']]) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { TB[k] = b.dataset.v; tbAbre(); } });
 function telon() { const c = $('cortina'); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); }
 function play(phase) {
   if (!fieldReady || net.guest) return;
@@ -6606,9 +6702,9 @@ const heroe = { g: null, root: null, m: null, key: '', giro: 0.62, vel: 0, t: 0,
 function ir(v) {
   if (v !== 'home' && v !== 'jugar') demoFin(); if (v === 'jugar') cartasTexto();
                                                // abre una sección: home, robot, match, controls, screen, net, cup o end
-  overlay.dataset.v = v; $('panelT').textContent = { team: 'Tu equipo', pre: 'Equipos del partido', robot: 'Mi robot', crear: 'Crear robot', ruta: 'Rutas de AUTO', parts: 'Piezas', match: 'Jugadores y reglas', controls: 'Controles', screen: 'Ajustes', net: 'En línea', cup: 'Copa', end: 'Resultado' }[v] || '';
+  overlay.dataset.v = v; $('panelT').textContent = { team: 'Tu equipo', pre: 'Equipos del partido', tabla: 'Resultados', robot: 'Mi robot', crear: 'Crear robot', ruta: 'Rutas de AUTO', parts: 'Piezas', match: 'Jugadores y reglas', controls: 'Controles', screen: 'Ajustes', net: 'En línea', cup: 'Copa', end: 'Resultado' }[v] || '';
   document.querySelectorAll('.tabs.nav button, #onlineBtn').forEach(b => { const on = v === (b.dataset.tab || 'net'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
-  $('panel').scrollTop = 0; if (v === 'parts') catAbre(); if (v === 'crear') crAbre(); if (v === 'ruta') ruAbre(); clearTimeout(thumbT); thumbT = setTimeout(nextThumb, 30);
+  $('panel').scrollTop = 0; if (v === 'parts') catAbre(); if (v === 'tabla' && !tbVuelve) tbAbre(); if (v === 'crear') crAbre(); if (v === 'ruta') ruAbre(); clearTimeout(thumbT); thumbT = setTimeout(nextThumb, 30);
 }
 function heroeListo() { return overlay.style.display !== 'none' && fieldReady && st && st.phase === 'idle'; }
 function pedestal() {
@@ -6770,7 +6866,7 @@ function menuPad() {
   else { const L = enMenu(); if (v !== 'home' && L[focoI]) foco(L[focoI]); else focoInicial(); }           // la lista se volvió a dibujar
 }
 overlay.addEventListener('click', e => { if (cfg.sound && e.target.closest('button')) { try { audio(); tone(520, 0.05, 'triangle', 0.05, 120); } catch {} } });
-$('panelX').addEventListener('click', () => { const v = overlay.dataset.v; sinDos(); if (v === 'team' && prDesde) { prAbre(); return; } if (volverA === 'jugar' && !net.on && resumeBtn.style.display === 'none') { volverA = 'home'; ir('jugar'); document.querySelector('.carta').focus({ preventScroll: true }); return; } ir('home'); (v === 'team' ? $('yo') : document.querySelector(`.tabs.nav [data-tab=${v}]`) || $('onlineBtn')).focus(); });
+$('panelX').addEventListener('click', () => { const v = overlay.dataset.v; sinDos(); if (v === 'tabla' && tbRegresa()) return; if (v === 'team' && prDesde) { prAbre(); return; } if (volverA === 'jugar' && !net.on && resumeBtn.style.display === 'none') { volverA = 'home'; ir('jugar'); document.querySelector('.carta').focus({ preventScroll: true }); return; } ir('home'); (v === 'team' ? $('yo') : document.querySelector(`.tabs.nav [data-tab=${v}]`) || $('onlineBtn')).focus(); });
 $('fCambiar').addEventListener('click', () => document.querySelector('.tabs.nav [data-tab=robot]').click());
 // =====================================================================
 // Inicio: un partido Élite de fondo, la lista a la izquierda y, al darle a Jugar, las tarjetas de modos
