@@ -472,7 +472,7 @@ html.suelta { height: 100vh; } body.tel { position: fixed; inset: 0; overscroll-
 .tel #touch [data-b=align] { right: calc(var(--r0) + var(--d) + 12px + 15px * var(--ts, 1)); bottom: calc(var(--b0) + 78px * var(--ts, 1) + 8px); }
 .tel #touch :is([data-b=slow], [data-b=outtake], [data-b=intake]) { bottom: calc(var(--b0) + var(--d) + 10px); } .tel #touch :is([data-b=pollen], [data-b=nectar], [data-b=retrieve]) { bottom: calc(var(--b0) + var(--d) + 10px + var(--f)); }
 .tel #touch :is([data-b=slow], [data-b=retrieve]) { right: var(--r0); } .tel #touch :is([data-b=outtake], [data-b=nectar]) { right: calc(var(--r0) + var(--p)); } .tel #touch :is([data-b=intake], [data-b=pollen]) { right: calc(var(--r0) + var(--p) * 2); }
-.tel #touch.autoin [data-b=intake], .tel #touch.sinflor :is([data-b=pollen], [data-b=nectar]), .tel #touch.sinflor:not(.saca) [data-b=retrieve] { display: none; }
+.tel #touch #tbtns .lejos, .tel #touch.autoin [data-b=intake], .tel #touch.sinflor :is([data-b=pollen], [data-b=nectar]), .tel #touch.sinflor:not(.saca) [data-b=retrieve] { display: none; }
 /* zurdos: todo en espejo */
 .tel #touch.swap #zonaL { left: auto; right: 0; } .tel #touch.swap #zonaR { right: auto; left: 0; } .tel #touch.swap #stickL { left: auto; right: calc(22px + var(--sr)); } .tel #touch.swap #stickR { right: auto; left: calc(18px + var(--sl)); }
 .tel #touch.swap { --r0: calc(18px + var(--sl)); } .tel #touch.swap #tbtns button { right: auto; } .tel #touch.swap [data-b=launch] { left: calc(var(--r0) + var(--d) + 12px); } .tel #touch.swap [data-b=align] { left: calc(var(--r0) + var(--d) + 12px + 15px * var(--ts, 1)); }
@@ -6170,6 +6170,7 @@ function syncVisuals(dt) {
     e.mesh.quaternion.set(q.x, q.y, q.z, q.w); if (e.mesh.scale.x !== R[e.type]) e.mesh.scale.setScalar(Math.min(R[e.type], e.mesh.scale.x + dt * 9));   // recupera su tamaño al salir del pico
     if (net.guest && e.off) { const k = Math.exp(-dt * 12), m = e.mesh.position; for (let j = 0; j < 3; j++) e.off[j] *= k; m.set(m.x + e.off[0], Math.max(e.r, m.y + e.off[1]), m.z + e.off[2]); }
   }
+  if (st && RUNNING.includes(st.phase)) botonesFlor();
   for (const n of [0, 1]) {
     drawArc(n);
     // punto de suelta del mecanismo de flor (verde si queda sobre una flor)
@@ -6431,6 +6432,17 @@ document.querySelectorAll('.tabs.nav button').forEach(b => b.addEventListener('c
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === b.dataset.tab)); ir(b.dataset.tab);
 }));
 function updateMute() { const b = $('muteBtn'); b.innerHTML = cfg.sound ? ICON.on : ICON.off; b.setAttribute('aria-label', cfg.sound ? 'Silenciar' : 'Activar sonido'); }
+const florBtn = Object.fromEntries(['pollen', 'nectar', 'retrieve'].map(k => [k, document.querySelector(`#tbtns [data-b=${k}]`)]));
+function botonesFlor() {                                     // con margen al alejarse para que no parpadeen, y nunca se quita uno que estás tocando
+  const r = plr(0); if (!tel || !r?.body || !r.active) return;
+  const q = releasePoint(r), p = poseOf(r), abre = r.design.flowers !== false;
+  for (const k in florBtn) {
+    const b = florBtn[k], ya = !b.classList.contains('lejos'), m = ya ? 5 : 0;
+    const ve = k === 'retrieve' ? r.held.length < CAP && !!nearFlowerOf(p.x, p.z, r.design.half * 1.42 + 18 + m)
+      : abre && !!nearFlowerOf(q.x, q.z, 16 + m) && (k === 'pollen' ? r.held.some(e => e.type === 'pollen') : flowersOpen() && r.held.some(e => e.type !== 'pollen'));
+    if (ya !== (ve || ya && !!touchState.btn[k])) b.classList.toggle('lejos', ya);
+  }
+}
 function updateTouchUi() {
   const on = touchActive() && st && RUNNING.includes(st.phase) && !paused && !menuUp() && (!net.on || net.mine);
   if (!on) releaseAll();
