@@ -1192,7 +1192,7 @@ body:not(.contabla) .tabs.nav :is([data-tab=tabla], [data-tab=reporte]) { displa
             <div class="field" id="musOpts"><label for="musVol">Music volume</label><input type="range" id="musVol" min="0" max="100" step="5"><output id="musVolOut"></output></div>
             <p class="note" id="musNota">The game's own song is playing, made by Electrosharks.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.2.1A</p>
+          <p class="note" id="version">ElectroHive 1.2.1a</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -7461,7 +7461,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.2.1A', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.2.1a', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
