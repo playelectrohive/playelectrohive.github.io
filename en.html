@@ -1192,7 +1192,7 @@ body:not(.contabla) .tabs.nav :is([data-tab=tabla], [data-tab=reporte]) { displa
             <div class="field" id="musOpts"><label for="musVol">Music volume</label><input type="range" id="musVol" min="0" max="100" step="5"><output id="musVolOut"></output></div>
             <p class="note" id="musNota">The game's own song is playing, made by Electrosharks.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.2.1a</p>
+          <p class="note" id="version">ElectroHive 1.2.1b</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -1452,8 +1452,8 @@ const AUTOS = {   // rutinas de AUTO vistas en partidos, con peso por nivel [bá
 // los tops mundiales casi todos llevan torreta: Élite = solo torretas; Competitivo = sobre todo torretas
 const DESIGN_BY_LEVEL = { basic: ['gobilda', 'gobilda', 'gobildaM', 'rev', 'rev', 'starter', 'fixed', 'sorter'], comp: ['turret', 'turret', 'speedster', 'tank4', 'fixed', 'sorter', 'compact'], elite: ['turret', 'turret', 'speedster', 'speedster', 'tank4', 'compact'] };
 
-const defaults = { lugar: 'azar', nick: '', team: null, netLevel: 'comp', netFill: 'ai', netAi: 'comp', netAuto: 'ai', players: 'one', p1Dev: 'kb', p2Dev: 'pad', design2: 'compact', design: 'turret', preset: 'comp', robot: { ...PRESETS.comp }, drive: 'robot', rules: 'practice', startPos: 'center', hiveCom: 33,
-                   manualAuto: false, autoProg: false, tv: true, musica: true, musVol: 30, resEsc: 0, nitidez: 40, sombras: 'auto', publico: 'auto', fpsMax: 0, verFps: false, usePad: true, lineup: 'full', freeLineup: 'solo', partnerLevel: 'comp', rivalLevel: 'comp', aiDefense: 'real', rivs: null,
+const defaults = { lugar: 'azar', nick: '', team: null, netLevel: 'elite', netFill: 'ai', netAi: 'elite', netAuto: 'ai', players: 'one', p1Dev: 'kb', p2Dev: 'pad', design2: 'compact', design: 'turret', preset: 'elite', robot: { ...PRESETS.elite }, drive: 'robot', rules: 'practice', startPos: 'center', hiveCom: 33,
+                   manualAuto: false, autoProg: false, tv: true, musica: true, musVol: 30, resEsc: 0, nitidez: 40, sombras: 'auto', publico: 'auto', fpsMax: 0, verFps: false, usePad: true, lineup: 'full', freeLineup: 'solo', partnerLevel: 'elite', rivalLevel: 'elite', aiDefense: 'real', rivs: null,
                    gfx: 'med', fxBrillo: true, fxHaces: true, fxMov: true, touchMode: 'auto', sound: true, waitReady: true, aimAssist: true, showArc: true, battery: false, batQ: 100, batAge: 'new', fullHud: false, garaje: [], garI: 0, rutas: [], rutI: 0, autoSrc: 'rec',
                    intakeMode: 'auto', moveSens: 1, turnSens: 1, keyRamp: 7, deadzone: 0.1, stickCurve: 0.65, invertY: false, touchSize: 1, touchSwap: false, binds: null, keyNames: {} };
 let cfg;
@@ -7461,7 +7461,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.2.1a', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.2.1b', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
