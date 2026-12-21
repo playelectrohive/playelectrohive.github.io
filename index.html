@@ -1869,7 +1869,7 @@ function musPaso() {                                           // cada cuadro: �
   else if (!quiere && MUS.src) musPara(st?.phase === 'end' ? 2 : 0.25);
   else if (MUS.src && MUS.gan) MUS.gan.gain.setTargetAtTime(cfg.musVol / 100 * 0.8, actx.currentTime, 0.1);
 }
-document.addEventListener('visibilitychange', () => { if (MUS.src || !document.hidden) musPaso(); });   // con la pestaña oculta no hay cuadros: se apaga aquí
+document.addEventListener('visibilitychange', () => { if (!window.__game) return; if (MUS.src || !document.hidden) musPaso(); });   // con la pestaña oculta no hay cuadros: se apaga aquí
 function gfxOpciones() {
   const nota = () => { $('nitOut').textContent = cfg.nitidez + '%'; $('nitOpts').style.display = escR() < 1 ? '' : 'none'; const s = $('sombras'); s.disabled = /low|min/.test(cfg.gfx); $('gfxNota').textContent = s.disabled ? 'Con calidad baja o mínima no hay sombras.' : ''; };
   for (const id of ['resEsc', 'sombras', 'publico', 'fpsMax']) { const e = $(id); e.value = String(cfg[id]); e.onchange = () => { cfg[id] = /resEsc|fpsMax/.test(id) ? +e.value : e.value; cfg.gfxMio = true; saveCfg(); applyGfx(); nota(); }; }
