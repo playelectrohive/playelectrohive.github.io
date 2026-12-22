@@ -1195,7 +1195,12 @@ body:not(.contabla) .tabs.nav :is([data-tab=tabla], [data-tab=reporte]) { displa
             <div class="field" id="musOpts"><label for="musVol">Music volume</label><input type="range" id="musVol" min="0" max="100" step="5"><output id="musVolOut"></output></div>
             <p class="note" id="musNota">The game's own song is playing, made by Electrosharks.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.5.1</p>
+          <div class="group">
+            <h3>How many of us play</h3>
+            <label class="check"><input type="checkbox" id="cuenta"> Count my matches</label>
+            <p class="note">It helps us know how many people play ElectroHive. It only adds up numbers: it doesn't store who you are, your team or where you are.</p>
+          </div>
+          <p class="note" id="version">ElectroHive 1.6.0</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -1456,7 +1461,7 @@ const AUTOS = {   // rutinas de AUTO vistas en partidos, con peso por nivel [bá
 const DESIGN_BY_LEVEL = { basic: ['gobilda', 'gobilda', 'gobildaM', 'rev', 'rev', 'starter', 'fixed', 'sorter'], comp: ['turret', 'turret', 'speedster', 'tank4', 'fixed', 'sorter', 'compact'], elite: ['turret', 'turret', 'speedster', 'speedster', 'tank4', 'compact'] };
 
 const defaults = { lugar: 'azar', nick: '', team: null, netLevel: 'elite', netFill: 'ai', netAi: 'elite', netAuto: 'ai', players: 'one', p1Dev: 'kb', p2Dev: 'pad', design2: 'compact', design: 'turret', preset: 'elite', robot: { ...PRESETS.elite }, drive: 'robot', rules: 'practice', startPos: 'center', hiveCom: 33,
-                   manualAuto: false, autoProg: false, tv: true, musica: true, musVol: 30, resEsc: 0, nitidez: 40, sombras: 'auto', publico: 'auto', fpsMax: 0, verFps: false, usePad: true, lineup: 'full', freeLineup: 'solo', partnerLevel: 'elite', rivalLevel: 'elite', aiDefense: 'real', rivs: null,
+                   manualAuto: false, autoProg: false, tv: true, cuenta: true, musica: true, musVol: 30, resEsc: 0, nitidez: 40, sombras: 'auto', publico: 'auto', fpsMax: 0, verFps: false, usePad: true, lineup: 'full', freeLineup: 'solo', partnerLevel: 'elite', rivalLevel: 'elite', aiDefense: 'real', rivs: null,
                    gfx: 'med', fxBrillo: true, fxHaces: true, fxMov: true, touchMode: 'auto', sound: true, waitReady: true, aimAssist: true, showArc: true, battery: false, batQ: 100, batAge: 'new', fullHud: false, garaje: [], garI: 0, rutas: [], rutI: 0, autoSrc: 'rec',
                    intakeMode: 'auto', moveSens: 1, turnSens: 1, keyRamp: 7, deadzone: 0.1, stickCurve: 0.65, invertY: false, touchSize: 1, touchSwap: false, binds: null, keyNames: {} };
 let cfg;
@@ -8628,7 +8633,7 @@ function buildMenu() {
   hc.value = cfg.hiveCom; hco.textContent = cfg.hiveCom;
   hc.oninput = () => { cfg.hiveCom = +hc.value; hco.textContent = hc.value; saveCfg(); };
   const chk = (id, f) => { const el = $(id); el.checked = cfg[id]; el.onchange = () => { cfg[id] = el.checked; saveCfg(); if (f) f(); }; };
-  chk('manualAuto'); chk('usePad'); chk('tv'); chk('sound', updateMute); if ('vsync' in cfg) { delete cfg.vsync; saveCfg(); } gfxOpciones(); if ('cancion' in cfg) { delete cfg.cancion; saveCfg(); try { indexedDB.deleteDatabase('electrohive'); } catch {} } chk('musica', musNota); $('musVol').value = cfg.musVol; $('musVol').oninput = e => { cfg.musVol = +e.target.value; saveCfg(); musNota(); }; musNota(); chk('waitReady'); chk('aimAssist'); chk('showArc'); chk('invertY'); chk('touchSwap', updateTouchUi);
+  chk('manualAuto'); chk('usePad'); chk('tv'); chk('cuenta'); chk('sound', updateMute); if ('vsync' in cfg) { delete cfg.vsync; saveCfg(); } gfxOpciones(); if ('cancion' in cfg) { delete cfg.cancion; saveCfg(); try { indexedDB.deleteDatabase('electrohive'); } catch {} } chk('musica', musNota); $('musVol').value = cfg.musVol; $('musVol').oninput = e => { cfg.musVol = +e.target.value; saveCfg(); musNota(); }; musNota(); chk('waitReady'); chk('aimAssist'); chk('showArc'); chk('invertY'); chk('touchSwap', updateTouchUi);
   buildBinds();
   for (const key of ['moveSens', 'turnSens', 'keyRamp', 'deadzone', 'stickCurve', 'touchSize']) {
     const el = $(key), show = () => { $(key + 'Out').textContent = key === 'keyRamp' ? cfg[key] : Math.round(cfg[key] * 100) + '%'; };
@@ -8681,6 +8686,7 @@ function showMenu(sub, canResume = false) {
   ir(net.on && !canResume ? 'net' : 'home'); buildMenu(); updateTouchUi(); netUi();
 }
 function showEnd() {
+  cuSuma('termina');
   const mrAntes = cupM && cupM.q && !cupM.ai && typeof cup !== 'undefined' && cup?.sched ? cupRank().map(t => t.i) : null;
   cupClose();
   const stacks = flowerStacks();
@@ -8754,7 +8760,7 @@ function tbArma(S, rp) {                                     // al terminar: qu�
   const modo = net.on ? 'linea' : st.players === 'one' ? 'solo' : st.players, eq = [cfg.team ? cleanTeam(cfg.team).n : ''];
   if (net.on && con && tbGente(con)) eq.push(cleanTeam(net.guest ? con.look : con.np.team).n);
   TB.d = { modo, rivales: otros.some(tbGente) ? 'gente' : tbMenor(otros.map(nv)), equipos: [...new Set(eq)], robot: /^c\d/.test(me.designKey) ? 'creado' : me.designKey, nivel: nv(me), companero: !con ? 'nadie' : tbGente(con) ? 'gente' : nv(con),
-    rival: S[OTHER[mio]].total, rp, version: '1.5.1', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
+    rival: S[OTHER[mio]].total, rp, version: '1.6.0', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
   TB.p = s.total; TB.id = tbHex(crypto.getRandomValues(new Uint8Array(16)));
   // en línea, los dos de la alianza mandan el mismo partido: con el mismo número entra una sola vez
   const d = TB.d; if (net.on && net.room && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode([net.room, net.match, mio, TB.p, d.rival, ...Object.values(d.partes)].join('|'))).then(b => { if (TB.d === d) TB.id = tbHex(new Uint8Array(b)); });
@@ -8824,7 +8830,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.5.1', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.6.0', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
@@ -8841,6 +8847,30 @@ $('repEnviar').addEventListener('click', async () => {
   e.textContent = s === 200 ? 'Done, the report arrived. Thanks for letting us know.' : s === 429 ? 'You\'ve sent several reports this hour. Try again later.' : s === 503 ? 'Reports aren\'t turned on yet.' : s === 400 ? 'That report couldn\'t be read. Check the text and try again.' : 'Couldn\'t send it. Check your connection and try again.';
   if (s === 200) $('repTexto').value = '';
 });
+// ---- contador: avisa al servidor que alguien abrió el juego o jugó un partido. Solo suma números: nada identifica a la persona ni a su equipo (ver servidor/worker.js) ----
+// Junta los avisos: como mucho dos cada 5 minutos, y uno al salir. Las marcas de «ya abrió hoy» y «ya vino antes» se quedan en este aparato.
+const CU = { abre: 1, dia: 0, nuevo: 0, empieza: {}, termina: {}, v: +store.getItem('electrohive.v') || -1, p: +store.getItem('electrohive.p') || -1, para: false, va: false, listo: false };
+const cuAparato = window.AppElectroHive ? 'app' : /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || tel ? 'tel' : 'pc', cuHoy = () => new Date(Date.now() - 144e5).toISOString().slice(0, 10);
+const cuSi = () => CU.listo && !CU.para && !!TB.url && cfg.cuenta && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' && navigator.onLine;
+const cuModo = () => net.on ? 'linea' : cupM ? 'copa' : st.free ? 'libre' : 'partido';
+function cuSuma(q) { if (net.guest || st?.demo || RU.prueba || !cfg.cuenta) return; const m = cuModo(); CU[q][m] = Math.min(20, (CU[q][m] || 0) + 1); }   // en línea lo cuenta el anfitrión
+const cuPara = () => { CU.para = true; setTimeout(() => { CU.para = false; }, 36e5); };   // servidor lleno o caído: no se insiste por una hora
+async function cuManda(sale) {
+  if (CU.va || !cuSi() || document.hidden && !sale) return;
+  const w = Math.floor(Date.now() / 3e5), juega = !!st && !st.demo && !paused && RUNNING.includes(st.phase), v = !sale && w !== CU.v ? 1 : 0, p = !sale && juega && w !== CU.p ? 1 : 0, hay = Object.keys(CU.empieza).length + Object.keys(CU.termina).length;
+  if (!v && !p && !(sale && hay)) return;
+  const dia = store.getItem('electrohive.dia') !== cuHoy() ? 1 : 0, nuevo = store.getItem('electrohive.visto') ? 0 : 1, d = { t: cuAparato, abre: CU.abre, dia, nuevo, v, p, empieza: CU.empieza, termina: CU.termina };
+  CU.va = true; CU.abre = 0; CU.empieza = {}; CU.termina = {}; const antes = [CU.v, CU.p]; if (v) CU.v = w; if (p) CU.p = w;
+  try {
+    const r = await fetch(TB.url + '/cuenta', { method: 'POST', body: JSON.stringify(d), credentials: 'omit', keepalive: true, referrerPolicy: 'origin' });    // texto simple: sin petición previa
+    if (!r.ok) { cuPara(); throw r.status; } if (v) store.setItem('electrohive.v', w); if (p) store.setItem('electrohive.p', w);   // al recargar no se cuenta dos veces
+    if (dia) store.setItem('electrohive.dia', cuHoy()); if (nuevo) store.setItem('electrohive.visto', '1'); if ((await r.json()).para) cuPara();
+  } catch {                                                  // sin conexión: se junta con el próximo aviso
+    CU.abre ||= d.abre; [CU.v, CU.p] = antes; for (const q of ['empieza', 'termina']) for (const [m, n] of Object.entries(d[q])) CU[q][m] = Math.min(20, (CU[q][m] || 0) + n);
+  } finally { CU.va = false; }
+}
+setTimeout(() => { CU.listo = true; cuManda(); }, 6000); setInterval(cuManda, 30000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cuManda(true); });
 function telon() { const c = $('cortina'); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); }
 function play(phase) {
   if (!fieldReady || net.guest) return;
@@ -8848,7 +8878,7 @@ function play(phase) {
   audio();
   paused = false; if (!RU.prueba) ruVista();
   if (!(phase === 'free' && st?.free && st.phase === 'teleop')) sorteaLugar();   // reiniciar el juego libre no cambia la cancha
-  resetMatch(phase);
+  const eraLibre = st?.free && st.phase === 'teleop'; resetMatch(phase); if (!(eraLibre && st.free)) cuSuma('empieza');
   overlay.style.display = 'none'; document.activeElement?.blur();
   (st.free ? SFX.start : SFX.carga)(); updateTouchUi(); telon(); tvIntro();
   if (net.host) { if (!net.mine) setView('audience'); netBegin(); }
