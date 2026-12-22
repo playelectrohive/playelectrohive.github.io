@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ElectroHive for Android</title><meta name="description" content="A free FTC BIOBUZZ simulator. Get the Android app or play in your browser.">
+<meta name="theme-color" content="#07120f"><link rel="icon" href="../icono-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="ElectroHive"><meta property="og:description" content="A free FTC BIOBUZZ simulator. Android app or browser."><meta property="og:image" content="https://playelectrohive.github.io/compartir.jpg"><meta property="og:url" content="https://playelectrohive.github.io/app/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800;900&family=Saira:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#07120f;color:#fff8e1;font:400 17px/1.5 Saira,system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42vw)}
+main{padding:clamp(28px,6vw,88px);max-width:760px;justify-self:end;width:100%}.foto{background:url(fondo.jpg) center/cover;position:sticky;top:0;height:100vh}
+h1{font:900 clamp(56px,9vw,112px)/.95 "Saira Condensed",Impact,sans-serif;margin:0}.sub{font:800 clamp(24px,3vw,32px)/1.15 "Saira Condensed",sans-serif;color:#ffc81f;margin:12px 0 28px}
+.bot{display:flex;flex-direction:column;gap:12px;max-width:420px}a.b{display:block;padding:17px 22px;font:800 24px/1.15 "Saira Condensed",sans-serif;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.a1{background:#ffc81f;color:#211a00}.a2{background:#1d3a32;color:#fff8e1}a.b:hover{filter:brightness(1.1)}a:focus-visible{outline:3px solid #fff8e1;outline-offset:3px}a.b:focus-visible{clip-path:none}
+.nota{color:#b9ccc4;margin:12px 0 0;max-width:60ch}h2{font:800 28px/1.2 "Saira Condensed",sans-serif;margin:40px 0 10px}ol{margin:0;padding-left:1.3em;max-width:60ch}li{margin:7px 0}.pie{color:#8fa79d;font-size:15px;margin-top:40px;max-width:60ch}button{background:none;border:0;color:#ffc81f;font:600 16px Saira,sans-serif;padding:12px 0;cursor:pointer;text-decoration:underline}
+[lang=es] .en,[lang=en] .es{display:none}
+@media(max-width:820px){body{display:block}.foto{position:static;height:38vh}main{padding:26px 22px 40px;max-width:none}}
+</style></head><body><main>
+<h1>ElectroHive</h1>
+<p class="sub"><span class="en">Play FTC BIOBUZZ. Free.</span><span class="es">Juega FTC BIOBUZZ. Gratis.</span></p>
+<div class="bot"><a class="b a1" id="baja" href="ElectroHive.apk" download="ElectroHive.apk"><span class="en">Download for Android</span><span class="es">Descargar para Android</span></a>
+<a class="b a2" id="juega" href="../en.html"><span class="en">Play in your browser</span><span class="es">Jugar en el navegador</span></a></div>
+<p class="nota"><span class="en">Android 9 or newer, 9 MB. On iPhone or a computer, play in your browser.</span><span class="es">Android 9 o más nuevo, 9 MB. En iPhone o computadora, juega en el navegador.</span></p>
+<p class="nota" id="insta" hidden style="color:#ffc81f"><span class="en">You’re inside another app’s browser. If the download doesn’t start, open its ⋮ menu and choose to open this page in Chrome.</span><span class="es">Estás en el navegador de otra app. Si la descarga no empieza, abre su menú ⋮ y elige abrir esta página en Chrome.</span></p>
+<h2><span class="en">Install it on Android</span><span class="es">Cómo instalarla en Android</span></h2>
+<ol class="en"><li>Tap “Download for Android” and open the file.</li><li>The app isn’t on Google Play, so Android will ask before installing it. Allow installs from your browser for this file.</li><li>Open ElectroHive. It also works offline, except online matches and results.</li></ol>
+<ol class="es"><li>Toca «Descargar para Android» y abre el archivo.</li><li>La app no está en Google Play, así que Android te preguntará antes de instalarla. Permite que tu navegador instale este archivo.</li><li>Abre ElectroHive. También funciona sin internet, menos las partidas en línea y los resultados.</li></ol>
+<p class="nota"><span class="en">When the game gets an update, the app downloads it the next time you open it with internet. After installing, you can turn that permission off again.</span><span class="es">Cuando el juego se actualiza, la app baja la versión nueva la próxima vez que la abras con internet. Después de instalarla, puedes volver a quitar ese permiso.</span></p>
+<p class="pie"><span class="en">Made by Electrosharks 21544. Fan-made, not affiliated with or endorsed by FIRST.</span><span class="es">Hecho por Electrosharks 21544. Hecho por fans, sin afiliación ni respaldo de FIRST.</span></p>
+<button id="idioma" type="button"><span class="en" lang="es-MX">Español</span><span class="es" lang="en-US">English</span></button>
+</main><div class="foto" role="img" aria-label="ElectroHive"></div>
+<script>
+const pon=l=>{document.documentElement.lang=l;document.getElementById('juega').href=l==='es'?'../':'../en.html';document.title=l==='es'?'ElectroHive para Android':'ElectroHive for Android'};
+document.getElementById('insta').hidden=!/Android/.test(navigator.userAgent)||!/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(navigator.userAgent);
+pon((navigator.language||'en').toLowerCase().startsWith('es')?'es':'en');document.getElementById('idioma').onclick=()=>pon(document.documentElement.lang==='es'?'en':'es');
+</script></body></html>
