@@ -1112,7 +1112,7 @@ body:not(.contabla) .tabs.nav :is([data-tab=tabla], [data-tab=reporte]) { displa
           <div class="group">
             <h3>Reglas y cancha</h3>
             <div class="field"><label for="rules">Faltas</label><select id="rules"><option value="practice">Práctica: bloquea lo ilegal</option><option value="comp">Competencia: cobra faltas</option></select></div>
-            <div class="field"><label for="startPos">Empiezas en</label><select id="startPos"><option value="center">Pared roja, centro</option><option value="audience">Pared roja, lado público</option><option value="back">Pared trasera</option></select></div>
+            <div class="field"><label for="startPos">Empiezas en</label><select id="startPos"><option value="center">Tu pared, centro</option><option value="audience">Tu pared, a la derecha</option><option value="back">Pared de la izquierda</option></select></div>
             <div class="field"><label for="hiveCom">Peso para voltear la colmena</label><input type="range" id="hiveCom" min="15" max="45" step="1"><output id="hiveComOut"></output></div>
             <p class="note">Centro de masa en mm sobre el eje. Con 33, la voltean 8 POLLEN, o 3 NECTAR y 3 POLLEN, como una cancha bien calibrada. Más alto, cuesta más.</p>
           </div>
@@ -1195,7 +1195,7 @@ body:not(.contabla) .tabs.nav :is([data-tab=tabla], [data-tab=reporte]) { displa
             <div class="field" id="musOpts"><label for="musVol">Volumen de la música</label><input type="range" id="musVol" min="0" max="100" step="5"><output id="musVolOut"></output></div>
             <p class="note" id="musNota">Suena la canción del juego, hecha por Electrosharks.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.5.0</p>
+          <p class="note" id="version">ElectroHive 1.5.1</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -6535,9 +6535,15 @@ const LINEUPS = { full: ['me', 'r2', 'b1', 'b2'], vs: ['me', 'b1', 'b2'], pair: 
 const newNav = () => ({ mode: 'idle', think: 0, target: null, targetT: 0, black: new Map(), goal: null, wp: null, flow: new Float32Array(GCELLS), stuckT: 0, unstick: 0, unv: null, want: 0 });
 
 const coop = () => !!st && st.players === 'coop';
+// Lado de los dos robots propios: al azar, pero nunca tres partidos seguidos en la misma alianza. La Copa y el modo en línea usan los puestos fijos (0 y 1, roja).
+const lados = [];
+function ponLados(azul) { robots.forEach((r, i) => { r.team = (i < 2) !== azul ? 'red' : 'blue'; }); }
+function sorteaLado() { const a = lados.length > 1 && lados[0] === lados[1] ? !lados[0] : Math.random() < 0.5; lados.unshift(a); lados.length = Math.min(2, lados.length); return a; }
 function resetMatch(phase, demo = false) {                                 // 'free': juego libre = TELEOP sin reloj, sin último minuto y sin faltas
   const free = phase === 'free'; if (free) phase = 'teleop';
   if (phase !== 'auto' || net.on || demo) cupM = null;
+  const suelto = !net.on && !cupM && !demo && !RU.prueba && phase !== 'idle' && phase !== 'record';
+  ponLados(suelto && (LINEUPS[free ? cfg.freeLineup : cfg.lineup] || (free ? LINEUPS.solo : LINEUPS.full)).includes('b1') && sorteaLado());
   if (!net.on) setMe(cupM ? cupM.mine : 0);
   for (const e of els) { removeBody(e); scene.remove(e.mesh); }
   els = []; tray.red = []; tray.blue = [];
@@ -6563,14 +6569,14 @@ function resetMatch(phase, demo = false) {                                 // 'f
   for (const r of robots) {
     r.active = ids.includes(r.id); r.look = null;
     if (r.id === 'me') { r.label = duo ? 'J1' : 'TÚ'; r.human = !demo; }
-    if (r.team === 'blue') { r.label = r.id.toUpperCase(); r.human = false; }
+    if (r.id[0] === 'b') { r.label = r.id.toUpperCase(); r.human = false; }
     if (r.id === 'r2') { r.label = duo ? 'J2' : 'R2'; r.human = duo && (phase !== 'auto' || cfg.manualAuto); r.color = duo ? 0xc9a24a : 0x6d7782; }   // en el AUTO, el robot de J2 corre su programa solo
     const i = robots.indexOf(r); r.np = net.on && phase !== 'idle' ? playerAt(i) : null;
     if (net.on) { r.human = !!r.np && (phase !== 'auto' || cfg.netAuto === 'hand'); r.label = !r.np ? AI_LABELS[i] : r.np.name; r.color = i % 2 ? 0x6d7782 : 0x9aa3ad; }
     r.tag = net.on && r.np?.local ? 'TÚ' : null;              // letrero propio; en avisos y resultados va el nombre
     r.ct = null; if (cupM && r.active) cupSlot(r, i);
     else if (!net.on && !demo && r.active && r.id !== 'me' && !(duo && r.id === 'r2') && (r.ct = prRobot(r.id))) r.label = r.ct.name.slice(0, 24);
-    const level = r.level = demo ? 'elite' : r.ct && !r.human ? r.ct.lv : net.on ? (r.np ? cfg.netLevel : cfg.netAi) : r.human ? null : (r.team === 'red' ? cfg.partnerLevel : cfg.rivalLevel);
+    const level = r.level = demo ? 'elite' : r.ct && !r.human ? r.ct.lv : net.on ? (r.np ? cfg.netLevel : cfg.netAi) : r.human ? null : (r.team === me.team ? cfg.partnerLevel : cfg.rivalLevel);
     if (r.np) { r.designKey = r.np.design; r.design = DESIGNS[r.designKey]; r.stats = statsFor(r.design, PRESETS[level]); }
     else if (duo && r.id === 'r2') { r.designKey = cfg.design2; r.design = DESIGNS[cfg.design2]; r.stats = statsFor(r.design, cfg.robot); }
     else if (r.human) { const cr = cupM && cup?.car && car, dk = cr ? car.robot : cfg.design; r.design = designFor(dk) || DESIGNS[cfg.design]; r.stats = statsFor(r.design, cr ? PRESETS.comp : cfg.robot); r.designKey = dk; }
@@ -7328,17 +7334,17 @@ function retrieveFlower(r) {
 }
 function returnPollen(e) {                                   // juego libre: lo que sale de la cancha vuelve, para no quedarte sin pelotas
   e.mesh.visible = true; e.fromHive = false;
-  addBody(e, -WALL + rnd(2.5, 6), 6, rnd(LZ.red.z0 + 4, LZ.red.z1 - 4), [rnd(4, 14), 0, rnd(-4, 4)]);
+  const L = LZ[me.team], v = me.team === 'red' ? 1 : -1; addBody(e, v * (-WALL + rnd(2.5, 6)), 6, rnd(L.z0 + 4, L.z1 - 4), [v * rnd(4, 14), 0, rnd(-4, 4)]);
 }
 // Temporizador de AUTO del juego libre: solo cuenta 30 s; no toca al robot ni la cancha.
 function toggleAutoTimer() {
   if (!st || !st.free || net.guest) return;
   if (st.timer) { st.timer = null; toast('Temporizador cancelado'); }
-  else { st.timer = { left: AUTO_T, tips: st.tips.red.tele, pts: score('red', false).total }; SFX.carga(); toast('AUTO: 30 s'); }
+  else { st.timer = { left: AUTO_T, tips: st.tips[me.team].tele, pts: score(me.team, false).total }; SFX.carga(); toast('AUTO: 30 s'); }
   hudT = 0;
 }
 function endAutoTimer() {
-  const n = st.tips.red.tele - st.timer.tips, pts = score('red', false).total - st.timer.pts;
+  const n = st.tips[me.team].tele - st.timer.tips, pts = score(me.team, false).total - st.timer.pts;
   st.timer = null; SFX.trans();
   toast(`Fin del AUTO: ${n} ${n === 1 ? 'volteo' : 'volteos'}, ${pts >= 0 ? '+' : ''}${pts} puntos`); st.msgT = 5;
 }
@@ -8565,7 +8571,7 @@ function updatePlayers() {
   document.querySelectorAll('#playersSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === m));
   $('playersBox').hidden = !two;
   if (two) {
-    $('playersNote').textContent = m === 'crew' ? 'Los dos en el mismo robot, como en un partido real: uno maneja y el otro recoge, apunta, lanza y pone en flores.' : 'Cada quien con su robot, en la alianza roja.';
+    $('playersNote').textContent = m === 'crew' ? 'Los dos en el mismo robot, como en un partido real: uno maneja y el otro recoge, apunta, lanza y pone en flores.' : 'Cada quien con su robot, en la misma alianza.';
     $('p1Lab').textContent = m === 'crew' ? 'Jugador 1 (maneja)' : 'Jugador 1'; $('p2Lab').textContent = m === 'crew' ? 'Jugador 2 (mecanismos)' : 'Jugador 2';
     for (const n of [0, 1]) {
       const p = allPads().find(q => q.index === padSlot[n]), k = kbSetOf(n, m), nm = a => keyName(k.kb[a].find(Boolean)) || '—', el = $(`p${n + 1}St`);
@@ -8750,7 +8756,7 @@ function tbArma(S, rp) {                                     // al terminar: qu�
   const modo = net.on ? 'linea' : st.players === 'one' ? 'solo' : st.players, eq = [cfg.team ? cleanTeam(cfg.team).n : ''];
   if (net.on && con && tbGente(con)) eq.push(cleanTeam(net.guest ? con.look : con.np.team).n);
   TB.d = { modo, rivales: otros.some(tbGente) ? 'gente' : tbMenor(otros.map(nv)), equipos: [...new Set(eq)], robot: /^c\d/.test(me.designKey) ? 'creado' : me.designKey, nivel: nv(me), companero: !con ? 'nadie' : tbGente(con) ? 'gente' : nv(con),
-    rival: S[OTHER[mio]].total, rp, version: '1.5.0', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
+    rival: S[OTHER[mio]].total, rp, version: '1.5.1', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
   TB.p = s.total; TB.id = tbHex(crypto.getRandomValues(new Uint8Array(16)));
   // en línea, los dos de la alianza mandan el mismo partido: con el mismo número entra una sola vez
   const d = TB.d; if (net.on && net.room && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode([net.room, net.match, mio, TB.p, d.rival, ...Object.values(d.partes)].join('|'))).then(b => { if (TB.d === d) TB.id = tbHex(new Uint8Array(b)); });
@@ -8820,7 +8826,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.5.0', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.5.1', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
@@ -10289,7 +10295,7 @@ function guestGo(m) {
   const phase = RUNNING.includes(m.phase) ? m.phase : 'teleop';
   st = { phase, t: 0, clock: 0, free: !!m.free, timer: null, players: 'one', rules: m.rules === 'comp' ? 'comp' : 'practice', netAuto: m.auto, netScore: { red: {}, blue: {} },
     tips: { red: {}, blue: {} }, fouls: { red: newFouls(), blue: newFouls() }, g402: {}, pins: {}, fullWarn: {}, endgameDone: !!m.free, msg: '', msgT: 0, warnings: [], out: 0, rec: null, play: null, pending: [], order: 'auto', tapGoal: null };
-  const mine = Number.isInteger(m.you) && m.you >= 0 && m.you < 4 ? m.you : -1;
+  ponLados(false); const mine = Number.isInteger(m.you) && m.you >= 0 && m.you < 4 ? m.you : -1;
   robots.forEach((r, i) => {
     const b = m.robots[i] || {};
     r.active = !!b.a; r.human = !!b.h; r.np = null; r.designKey = cleanKey(b.d); r.design = DESIGNS[r.designKey]; r.stats = statsFor(r.design, PRESETS[b.l] || PRESETS.comp);
