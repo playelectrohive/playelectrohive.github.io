@@ -1241,7 +1241,7 @@ body.enpausa.orbita:has(#overlay[data-v=home]) #hud { z-index: 21; --mw: min(620
             <label class="check"><input type="checkbox" id="cuenta"> Count my matches</label>
             <p class="note">It helps us know how many people play ElectroHive. It only adds up numbers: it doesn't store who you are, your team or where you are.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.7.0</p>
+          <p class="note" id="version">ElectroHive 1.7.0a</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -4879,7 +4879,7 @@ function rhinoLisa(b, r, w, z) {
 }
 const sinSombra = g => { for (const o of g.children) o.castShadow = false; return g; };   // van dentro del robot: su sombra no se ve
 const SOMBRA_LISA = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-const robotCache = new Map(), ledGeo = new THREE.BoxGeometry(0.4, 0.34, 3.9);
+const robotCache = new Map(), ledGeo = new THREE.BoxGeometry(0.4, 0.34, 3.9), colorListo = o => o.ready ? 0x3dff6e : o.rpmTarget > 0 ? 0xffa826 : 0x3a3f46;
 const modelKey = (dk, lk, L, team) => [dk, lk, L.a, L.b, L.m || '', team].join('|');
 // =====================================================================
 // Robots nuevos (1.3): cada diseño con su propia estructura, hecha de placas delgadas aligeradas y mecanismos a la vista.
@@ -5489,7 +5489,7 @@ function animRobot(r, p, dt) {
   const gr = clamp(dt * (r.rollDir || 0) * rollerSpeed(r) * 2.8, -0.24, 0.24); r.roller.rotation.z -= gr; r.feed.rotation.z -= gr;   // por abajo jalan hacia adentro; más lento que el real para que no parezca girar al revés
   animVivo(r, dt, vx, vz); if (r.design.kit) animKit(r, dt); else if (r.design.pro) animPro(r, dt); else if (r.design.bicho) BICHOS[r.design.bicho].anim(r, dt, vx, vz, w);
   if (r.ramG && r.design.pro) giraPro(r, dt); else if (r.ramG && conRampa(r)) { giraRampa(r, dt); if (r.plg !== r.plgV) ponPliegue(r, r.design, r.partes, r.plgV = r.plg); }
-  if (r.led) r.led.material.color.set(r.ready ? 0x3dff6e : r.rpmTarget > 0 ? 0xffa826 : 0x3a3f46);
+  if (r.led) r.led.material.color.set(colorListo(r));
   if (r.arm) {
     const q = releasePoint(r), up = r.held.length > 0 && !!nearFlowerOf(q.x, q.z, 13); r.armT = clamp(r.armT + (up ? dt : -dt) * 3.2, 0, 1);
     const e = r.armT * r.armT * (3 - 2 * r.armT); r.arm.position.y = e * 9.9; r.tray.rotation.z = -1.45 * Math.min(1, (1 - e) / 0.35);
@@ -9059,7 +9059,7 @@ function modeloPro(dk, lk, L, team, key0) {
   if (!p) {
     p = PRO[Q.de](d, L, team); canalesLed(p.sets.S, d, lk); cierraGiros(p); for (const k in p.sets) p.sets[k] = p.sets[k].done();
     const solido = s => Object.entries(s).filter(([f]) => f !== 'clear' && f !== 'glow').map(([, g]) => g), mats = ao => Object.fromEntries(Object.keys(BASE_VIVA).map(f => [f, matVivo(f, ao)]));
-    p.vivas = { led: geoLed(d, lk), correas: p.correas.map(c => (c.cad ? geoCadena : c.cordon ? geoCordon : geoCorrea)(c.L, c.r, c.w || 0.2)), uso: p.uso }; p.ao = []; p.mats = mats(); p.matS = mats(() => p.ao[0] ||= campoAO(solido(p.sets.S), true)); p.matT = mats(() => p.ao[1] ||= campoAO(solido(p.sets.T)));
+    p.vivas = { led: geoLed(d, lk), luz: geoLuz(p.led), correas: p.correas.map(c => (c.cad ? geoCadena : c.cordon ? geoCordon : geoCorrea)(c.L, c.r, c.w || 0.2)), uso: p.uso }; p.ao = []; p.mats = mats(); p.matS = mats(() => p.ao[0] ||= campoAO(solido(p.sets.S), true)); p.matT = mats(() => p.ao[1] ||= campoAO(solido(p.sets.T)));
     for (const m of [p.mats, p.matS, p.matT]) for (const k of ['map', 'normalMap']) m.carbon[k] = tejido(k, m.carbon[k]);
     p.hazAO = () => { p.ao[0] ||= campoAO(solido(p.sets.S), true); p.ao[1] ||= campoAO(solido(p.sets.T)); };
   }
@@ -9072,7 +9072,7 @@ function modeloPro(dk, lk, L, team, key0) {
   const rods = E.map(e => sinSombra(put(X.N, sus, e.x, e.y))), ramG = put(X.K, sus, d.half + d.rampa.eje[0], d.rampa.eje[1]), feed = nada(), wheels = p.wheels.map((w, i) => { const o = mesh(p.W[i], p.mats.liso, root); o.position.set(w.x, w.y ?? 2.05, w.z); return { o, ...w }; });
   const correas = p.correas.map((c, i) => { const m = matCorrea(c), o = mesh(p.vivas.correas[i], m, c.en === 'C' ? cab : sus, false), n = c.oruga && 2 * Math.ceil((c.L + PI * c.r) / 1.05); if (n) { o.tacos = new THREE.InstancedMesh(tacoGeo, p.mats.rubber, n); o.tacos.castShadow = o.tacos.receiveShadow = true; o.tacos.frustumCulled = false; o.add(o.tacos); } return { o, c, m }; });
   const mas = {}; for (const [k, [x, y, z = 0, pa]] of Object.entries(p.mas || {})) mas[k] = put(X[k], pa ? mas[pa] : sus, x, y, z); if (mas.A) mas.A.rotation.z = d.torre.a0; if (mas.B2) mas.B2.rotation.z = 0.95;
-  const led = mesh(ledGeo, new THREE.MeshBasicMaterial({ color: 0x3a3f46, toneMapped: false }), turret, false); led.position.set(...p.led, 0); const tira = ledPro(p.vivas.led, team), U = tira.material.uniforms; root.add(tira);
+  const luz = pa => mesh(p.vivas.luz, new THREE.MeshBasicMaterial({ color: 0x3a3f46, vertexColors: true, toneMapped: false }), pa, false), led = luz(turret); if (mas.T2) mas.luz2 = luz(mas.T2); const tira = ledPro(p.vivas.led, team), U = tira.material.uniforms; root.add(tira);
   barrel.rotation.z = 0.95; ramG.rotation.z = d.rampa.guarda;
   const K = { cab, rods, sube: 0, hood: 0, t: E.map(() => 0) }, M = { key, root, turret, barrel, fly, roller, feed, wheels, arm: null, tray: null, led, tambor: null, ramG, elev: null, freno: null, rod: null };
   M.vivo = { sus, U, x: 0, z: 0, vx: 0, vz: 0, n: 0, pv: null, ax: 0, az: 0, K, mas,
@@ -9084,7 +9084,7 @@ function modeloPro(dk, lk, L, team, key0) {
     luces(dt, modo, fill, held) { U.uT.value += dt; U.uModo.value = modo; U.uFill.value = fill; U.uFlash.value *= Math.exp(-dt * 9); U.uN.value = held.length; held.forEach((t, i) => { if (i < 4) U.uB.value[i].set(...(COLOR_LED[t] || COLOR_LED.pollen)); }); },
     soltar() { for (const { o, m } of correas) { m.map.dispose(); m.dispose(); o.tacos?.dispose(); } tira.material.dispose(); } };
   conGiros(p, M, { S: sus, T: turret, B: barrel, F: fly, C: cab, R: roller, K: ramG, N: rods[0], ...mas }); M.partes = p; M.plgV = undefined; M.vivo.girar();
-  M.soltar = () => { led.material.dispose(); M.vivo.soltar(); }; return M;
+  M.soltar = () => { led.material.dispose(); mas.luz2?.material.dispose(); M.vivo.soltar(); }; return M;
 }
 // Resortes: el rodillo de la boca, los del recorrido y el hood se abren lo que mide la pelota que pasa
 function animPro(r, dt) {
@@ -9185,6 +9185,20 @@ function hood8(c, T, B, a1 = 0.7, w = 3.66, suf = '', ex = 0) {
   const e = 1.9, p = [], g = (q, a) => [q * Math.cos(a * PI / 180), q * Math.sin(a * PI / 180)]; for (let i = 0; i <= 17; i++) for (const [u, v] of [[-0.3, -0.06], [-0.14, 0.07], [0.14, 0.07], [0.3, -0.06]]) p.push(g(e + v, 114 + (i + u) * 2.9)); p.push([-0.45, -0.1], [-0.1, 0.45]); B.add(ext(p, 0.14, [circ(-0.95, 0.85, 0.32)], 0), ...IMP, at(0, 0, -z));
   const a = 198 * PI / 180, q = [wx + 2.5 * Math.cos(a), wy + 2.5 * Math.sin(a)]; giro(T, 'hood' + suf, [...q, -z], 'z', -3.17).add(gear(0.63, 13, 0.16, 0, 0.13), 'metal', '#c9ced4'); T.part('axon', at(q[0], q[1], -z - 1.17, 's', [0.85, 0.85, 0.85])).add(ext(redondo([[-1.05, -0.62], [0.7, -0.62], [0.7, 0.62], [-1.05, 0.62]], 0.2), 0.2, [circ(0, 0, 0.36)], 0.03), ...IMP, at(q[0], q[1], -z - 0.37));
 }
+// Luz del lanzador: una tira de leds en su canal impreso, sentada sobre el canto de las dos placas. vias: líneas de puntos (x, y) que siguen el canto, con lo de afuera a la izquierda
+const tramosLuz = vias => vias.flatMap(v => v.slice(1).map((b, i) => { const a = v[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, l, g: Math.atan2(b[1] - a[1], b[0] - a[0]), ini: !i, fin: i === v.length - 2 }; }));
+function luz8(c, T, vias, z = 2.12) {
+  for (const { x, y, l, g, ini, fin } of tramosLuz(vias)) dos8(s => { const m = at(x, y, s * z, 'z', g), pon = (geo, u, v, w = 0) => T.add(geo, ...IMP8(c), m.clone().multiply(at(u, v, w)));
+    pon(bx(l + 0.04, 0.1, 0.36), 0, 0.05); for (const w of [-0.155, 0.155]) pon(bx(l + 0.04, 0.12, 0.05), 0, 0.15, w); if (ini) pon(bx(0.12, 0.26, 0.36), -l / 2 - 0.04, 0.12); if (fin) pon(bx(0.12, 0.26, 0.36), l / 2 + 0.04, 0.12); });
+  return { vias, z };
+}
+// La parte que brilla: cada led se ve más claro al centro, como a través de un difusor
+function geoLuz({ vias, z }) {
+  const P = [], C = [], I = []; for (const { x, y, l, g, ini, fin } of tramosLuz(vias)) for (const s of [1, -1]) {
+    const L = l - (ini ? 0.04 : 0) - (fin ? 0.04 : 0), n = Math.max(1, Math.round(L / 0.3)), q = new THREE.BoxGeometry(L, 0.15, 0.25, n * 4, 1, 1), p = q.attributes.position, k = P.length / 3; for (let i = 0; i < p.count; i++) { const b = 0.84 + 0.16 * Math.cos(((p.getX(i) / L + 0.5) * n - 0.5) * 2 * PI); C.push(b, b, b); }
+    q.translate(ini === fin ? 0 : ini ? 0.02 : -0.02, 0.175, 0).applyMatrix4(at(x, y, s * z, 'z', g)); P.push(...p.array); for (const i of q.index.array) I.push(i + k); }
+  const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); o.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); o.setIndex(I); return o;
+}
 // Rayones y polvo encima de una placa de los lados (forma en x, y), igual por los dos lados
 function uso8(forma, x0, x1, y0, y1, z) {
   const g = new THREE.ShapeGeometry(forma, 12).toNonIndexed(), p = g.attributes.position, P = [], U = []; for (const l of [1, -1]) for (let i = 0; i < p.count; i += 3) for (const k of l > 0 ? [0, 1, 2] : [0, 2, 1]) { const x = p.getX(i + k), y = p.getY(i + k), u = (x - x0) / (x1 - x0); P.push(x, y, l * z); U.push(l > 0 ? u : 1 - u, (y - y0) / (y1 - y0)); }
@@ -9210,6 +9224,7 @@ function lanzaCorta8(c, T, B, F, suf = '', ex = 0) {
   F.add(rod(0.16, 5.0, 6), 'metal', ACERO); rhinoLisa(F, rw, 1.5, 0); F.add(ext(disc(1.2), 0.24, [0, 1, 2, 3, 4, 5].map(i => circ(0.78 * Math.cos(i * PI / 3), 0.78 * Math.sin(i * PI / 3), 0.24)), 0.03, 22), 'metal', '#b89a55', at(0, 0, -1.15)).add(ext(disc(0.5), 0.3, [], 0.05, 20), 'metal', '#b89a55', at(0, 0, -zp - 0.28)); hood8(c, T, B, 0.68, 3.66, suf, ex);
   T.add(ext([[-1.76, 0.9], [-1.62, 0.9], [-1.62, wy - 0.1], [-1.76, wy - 0.1]], 3.9, [], 0), 'clear', '#dfe9ec'); dos8(l => T.add(bx(0.2, 1.3, 0.2), ...IMP, at(-1.86, 1.4, l * 1.7)));
   manguera2({ T }, [[-2.3, 0.75, 1.0], [-2.75, 1.5, 1.4], [-2.45, 2.5, 2.1], [-1.3, 2.95, 2.75], [-0.2, 2.5, 3.2]], 0.2);
+  return luz8(c, T, [[[-1.15, wy + 1.31], [wx - 0.75, wy + 1.11]]]);
 }
 function lanza8(c, T, B, F, l = 1.85, suf = '', ex = 0) {
   const { x: wx, y: wy, r: rw } = c.d.pro.lanza, zp = 2.12;
@@ -9219,6 +9234,7 @@ function lanza8(c, T, B, F, l = 1.85, suf = '', ex = 0) {
   F.add(rod(0.16, 5, 6), 'metal', ACERO); rhinoLisa(F, rw, 1.5, 0); F.add(ext(disc(1.25), 0.24, [0, 1, 2, 3, 4, 5].map(i => circ(0.8 * Math.cos(i * PI / 3), 0.8 * Math.sin(i * PI / 3), 0.25)), 0.03, 22), 'metal', '#b89a55', at(0, 0, -1.2)).add(ext(disc(1.05), 0.3, [], 0.05, 20), 'metal', '#b89a55', at(0, 0, -zp - 0.35)); hood8(c, T, B, 0.68, 3.66, suf, ex);
   T.add(ext([[-1.76, 0.9], [-1.62, 0.9], [-1.62, wy - 0.1], [-1.76, wy - 0.1]], 3.9, [], 0), 'clear', '#dfe9ec'); dos8(l => T.add(bx(0.2, 1.3, 0.2), ...IMP8(c), at(-1.86, 1.4, l * 1.7)));
   manguera2({ T }, [[-2.3, 0.75, 1.0], [-2.75, 1.5, 1.4], [-2.35, 2.7, 2.2], [-0.4, 3.1, 2.75], [1.2, 2.6, 3.1]], 0.2);
+  return luz8(c, T, [[[-1.15, wy + 1.32], [wx - 0.75, wy + 1.16]]]);
 }
 // Compuerta (gira sobre yh, mide gl) y canal con rodillos de tubos de goma: sacan las pelotas del recorrido hacia atrás
 function canal8(c, [c0, c1], xw, yh, gl, alto) {
@@ -9346,7 +9362,7 @@ PRO.rapido = (d, L, team) => {
     motorHD(T, at(...mt, l * (zp - 0.07), 'y', l > 0 ? 0 : PI), 1.98); const mp = { b: giro(T, 'volante', [...mt, l * 2.46], 'z', 1.44), z: 0 }; banda2(T, wx, wy, 0.52, ...mt, 0.34, l * 2.46, 0.26, [{ b: F, z: l * 2.46 }, mp]);
     for (const [x, y] of [[-1.85, 1.15], [3.7, 0.95], [wx + 2.55, wy + 0.1], [wx + 1.5, wy + 2.4]]) perno(T, x, y, l * (zp + th / 2 + 0.03), l); for (const [x, w] of [[-1.35, 1], [2.9, 1.7]]) T.add(bx(w, 0.4, 0.16), ...IMP, at(x, 0.84, l * (zp - 0.14)));
   });
-  for (const [x, y] of [[3.7, 0.95], [wx + 2.55, wy + 0.1], [wx + 1.05, wy + 2.35]]) sep(T, x, y, -zp + 0.08, zp - 0.08); T.add(bx(0.5, 0.1, 3), 'plastic', '#101114', at(wx + 1.2, wy + 2.48, 0));
+  for (const [x, y] of [[3.7, 0.95], [wx + 2.55, wy + 0.1], [wx + 1.05, wy + 2.35]]) sep(T, x, y, -zp + 0.08, zp - 0.08);
   F.add(rod(0.16, 5.5, 6), 'metal', ACERO); two(l => { rhinoLisa(F, rw, 0.82, l * 0.45); F.add(ext(disc(1.5), 0.2, [0, 1, 2, 3, 4, 5].map(i => circ(0.98 * Math.cos(i * PI / 3), 0.98 * Math.sin(i * PI / 3), 0.3)), 0.03, 22), 'metal', '#b89a55', at(0, 0, l * 1.12)); });
   T.add(ext([[-1.76, 0.9], [-1.62, 0.9], [-1.62, wy - 0.1], [-1.76, wy - 0.1]], 3.9, [], 0), 'clear', '#dfe9ec'); two(l => T.add(bx(0.2, 1.3, 0.2), ...IMP, at(-1.86, 1.4, l * 1.7)));
   // hood: gira sobre el eje del volante. En B, 90° es donde sale la pelota con el tiro horizontal
@@ -9368,7 +9384,7 @@ PRO.rapido = (d, L, team) => {
     polea(K, 0.3, l * 7.84, 0.14); K.add(rod(0.13, 0.7, 6), 'metal', ACERO, at(0, 0, l * 7.6)); for (const q of [[-0.6, 0.1], [0.5, 0.2]]) K.add(rod(0.13, 0.07, 8), 'metal', '#c9ced4', at(...u(q), l * 7.73));
     const sv = [5.4, 5.25]; S.part('axon', at(sv[0], sv[1], l * 6.35, 's', [1, 1, l])).add(ext(redondo([[-1.25, -0.5], [0.6, -0.5], [0.6, 0.5], [-1.25, 0.5]], 0.16), 0.3, [rect(-0.95, 0.35, -0.32, 0.36, 0.05)], 0.03), ...IMP, at(sv[0], sv[1], l * 6.75)); S.add(rod(0.09, 1.5, 6), 'metal', ACERO, at(...sv, l * 7.15)).add(strap(...sv, ...ej, 0.38, 0.14), 'rubber', '#1a1b1e', at(0, 0, l * 7.84)); polea(giro(S, 'rampa', [...sv, l * 7.84], 'z'), 0.3, 0, 0.14); balero8(S, ...ej, l * ZO, 0.3);
   });
-  return { sets: s, W, wheels, plates: juntaUV(plates), logos: juntaUV(logos), uso, correas, led: [wx + 1.25, wy + 2.52] };
+  return { sets: s, W, wheels, plates: juntaUV(plates), logos: juntaUV(logos), uso, correas, led: luz8({ c2 }, T, [[[-0.1, wy + 1.33], [wx - 0.2, wy + 1.31]]]) };
 };
 // =====================================================================
 // Especialista en flores (1.7): lanza a la colmena con una torreta compacta y también llena las flores.
@@ -9478,7 +9494,7 @@ PRO.flores = (d, L, team) => {
 
   // ---- torreta compacta: un solo motor en el mismo eje de una rueda de 72 mm ----
   anillo8(c, S, T, xt, YT); const { x: wx, y: wy } = Q.lanza;
-  lanza8(c, T, B, F, 1.35);
+  const luz = lanza8(c, T, B, F, 1.35);
   // cámara fija al frente, sobre la cuña
   S.part('lime', at(6.55, 7.35, -3.2, 'y', PI / 2, 'z', -PI / 2 + 0.25, 's', [0.78, 0.78, 0.78])).add(ext(rect(-1.25, 1.25, -0.8, 0.8, 0.2), 0.14, [rect(-0.8, 0.8, -0.4, 0.4, 0.15)], 0.02), ...IMP, at(6.2, 7.32, -3.2, 'y', PI / 2, 'z', 0.25)).add(ext(blando([[5.35, 7.4], [6.2, 8.0], [6.3, 6.7], [5.9, 6.5]], 0.12), 0.18, [], 0.03), ...IMP, at(0, 0, -4.25)).add(ext(blando([[5.35, 7.4], [6.2, 8.0], [6.3, 6.7], [5.9, 6.5]], 0.12), 0.18, [], 0.03), ...IMP, at(0, 0, -2.15));
 
@@ -9491,7 +9507,7 @@ PRO.flores = (d, L, team) => {
   c.motores.forEach(([x, y, l], i) => mazo(S, [[x, y + 0.28, l * 2.35], [x + (x < 0 ? 0.6 : -0.7), y + 1.5, l * 2.75], [x < 0 ? -2.9 : 0.4, 4.6, l * 4.3], [x < 0 ? -2.6 : 0.1, 5.9, l * 4.75], [x < 0 ? -2.4 : -0.1, 6.6, l * 5.4]], col[i], 0.05, [0.35, 0.7]));
   mazo(S, [[-1.7, 2.2, -2.5], [-2.8, 3.1, -3.4], [-3.0, 4.7, -4.55], [-2.6, 5.9, -5.1]], ['#c4241b', '#17181c'], 0.085, [0.5]); mazo(S, [[t.px + 1.75, 5.7, 3.1], [-5.2, 7.0, 3.4], [-4.2, 7.6, 4.2], [-3.2, 7.4, 4.8], [-2.4, 7.1, 5.4]], ['#c4241b', '#17181c', '#e7e9ec'], 0.05, [0.3, 0.6, 0.85]);
   rampa8(c);
-  return { sets: c.s, mas: { P: [t.x, t.y], A: [t.px, t.py], S1: [0, 0], S2: [0, 0], D1: [0, 0.06, w, 'P'], D2: [0, 0.06, -w, 'P'], G: [xw, YT - 0.35] }, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: [wx - 0.2, wy + 1.25] };
+  return { sets: c.s, mas: { P: [t.x, t.y], A: [t.px, t.py], S1: [0, 0], S2: [0, 0], D1: [0, 0.06, w, 'P'], D2: [0, 0.06, -w, 'P'], G: [xw, YT - 0.35] }, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: luz };
 };
 // =====================================================================
 // Doble torreta (1.7): el robot más grande, 18 × 18 pulgadas. Dos torretas de verdad, cada una con su giro, su hood, su volante y su puntería.
@@ -9530,7 +9546,7 @@ function dosPaso(r, dt) {
 }
 Object.assign(LEY_GIRO, { torGira2: M => M.vivo.mas.T2.rotation.y, hood2: M => M.vivo.mas.B2.rotation.z, volante2: M => M.vivo.mas.F2.rotation.z });
 function animDoble(r, dt) {
-  const X = r.vivo.mas, K = r.to, o = r.tor2 || r, h1 = r.design.hood[1], h = o.hood || 55; if (!X || !K) return; r.vivo.K.torre = K.g / 0.7; X.G.rotation.z = K.fl * 1.02;
+  const X = r.vivo.mas, K = r.to, o = r.tor2 || r, h1 = r.design.hood[1], h = o.hood || 55; if (!X || !K) return; r.vivo.K.torre = K.g / 0.7; X.G.rotation.z = K.fl * 1.02; X.luz2.material.color.set(colorListo(o));
   X.T2.rotation.y = wrap(o.shotYaw - (r.pv || poseOf(r)).yaw); X.B2.rotation.z = (h + (h1 - h) * suave(r.plg || 0)) * PI / 180; X.F2.rotation.z -= Math.min(0.9, (o.rpm || 0) * 0.0075 * dt);
 }
 PRO.doble = (d, L, team) => {
@@ -9573,7 +9589,7 @@ PRO.doble = (d, L, team) => {
   brazos8(c); R.add(rod(0.15, 2 * ZO - 0.3, 6), 'metal', '#c9ced4'); polea(R, 0.3, 2.12, 0.18); for (let i = -3; i <= 3; i++) estrella8(R, d.rodillo.ve, i * 2.35, i * 0.23); for (const z of [1.18, 3.5, 6.5]) two(l => R.add(rod(0.22, 0.9, 10), ...IMP, at(0, 0, l * z))); two(l => balero8(R, 0, 0, l * (ZI - 0.02), 0.22));
 
   // ---- las dos torretas ----
-  anillo8(c, S, T, xt, YT, 2.3, '', 144); lanzaCorta8(c, T, B, F); anillo8(c, S, T2, x2, YT, 0.9, '2', 144); lanzaCorta8(c, T2, B2, F2, '2', 0.8);
+  anillo8(c, S, T, xt, YT, 2.3, '', 144); const luz = lanzaCorta8(c, T, B, F); anillo8(c, S, T2, x2, YT, 0.9, '2', 144); lanzaCorta8(c, T2, B2, F2, '2', 0.8);
   const { x: wx, y: wy } = Q.lanza; for (const [q, k] of [[T, '#f3c11b'], [T2, team === 'blue' ? '#2f62c9' : '#d3342c']]) two(l => q.add(ext(rect(-0.62, 0.62, -0.2, 0.2, 0.1), 0.05, [], 0), 'plastic', k, at(wx - 1.55, wy + 0.85, l * (2.12 + th / 2 + 0.03))));   // de qué es cada una
 
   // ---- electrónica ----
@@ -9583,7 +9599,7 @@ PRO.doble = (d, L, team) => {
   c.motores.forEach(([x, y, l], i) => mazo(S, [[x, y + 0.28, l * 3.3], [x + (x < 0 ? 0.7 : -0.8), y + 1.3, l * 3.8], [x < 0 ? -3.0 : 0.6, 4.4, l * 5.4], [x < 0 ? -2.8 : 0.3, 5.2, l * 6.1], [x < 0 ? -2.6 : 0, 6.0, l * 6.5]], col[i], 0.05, [0.35, 0.7]));
   mazo(S, [[-0.75, 2.2, -2.5], [-1.9, 3.2, -4.2], [-2.6, 4.6, -5.6], [-2.6, 5.6, -6.4]], ['#c4241b', '#17181c'], 0.085, [0.5]); mazo(S, [[xb - 0.2, 5.8, 3.4], [-6.6, 7.6, 4.6], [-5.0, 8.4, 5.2], [-3.6, 8.2, 6.0], [-2.8, 7.4, 6.6]], col[1], 0.05, [0.3, 0.6, 0.85]);
   rampa8(c);
-  return { sets: c.s, mas: { G: [xw, 7.25], T2: [x2, Q.yt], B2: [wx, wy, 0, 'T2'], F2: [wx, wy, 0, 'T2'] }, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: [wx - 0.2, wy + 1.25] };
+  return { sets: c.s, mas: { G: [xw, 7.25], T2: [x2, Q.yt], B2: [wx, wy, 0, 'T2'], F2: [wx, wy, 0, 'T2'] }, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: luz };
 };
 // =====================================================================
 // Lanzador fijo (1.7): dos placas altas van del piso al volante. Sin torreta, así que el lanzador puede ser de lado a lado:
@@ -9638,7 +9654,7 @@ PRO.fijo = (d, L, team) => {
   c.motores.forEach(([x, y, l], i) => mazo(S, x > 0 ? [[x, y + 0.28, l * 2.35], [x - 0.9, y + 1.1, l * 3.0], [-0.6, 3.9, l * 4.5], [-3.0, 3.8, l * 4.6], [-5.3, 5.2, l * 4.5], enR(-2.5, -0.1, l * 4.2), enR(-1.9, 0.18, l * 3.4), enR(-1.3, 0.2, l * 2.3)] : [[x, y + 0.28, l * 2.35], [x - 0.3, y + 1.5, l * 3.0], [-5.4, 4.8, l * 4.0], enR(-2.55, -0.1, l * 3.7), enR(-1.9, 0.18, l * 3.0), enR(-1.5, 0.2, l * 2.2)], col[i], 0.05, [0.35, 0.7]));
   mazo(S, [[-7.25, 2.3, -2.4], [-6.9, 3.4, -3.3], [-6.6, 5.0, -3.6], [-7.0, 6.3, -2.9]], ['#c4241b', '#17181c'], 0.085, [0.5]); mazo(S, [[3.6, 9.1, 0.5], [2.6, 10.3, 2.4], [2.0, 10.4, 4.4], [0.4, 10.6, 4.7], [-3.6, 9.4, 4.75], [-5.6, 8.9, 4.6]], ['#17181c', '#2b2d32'], 0.05, [0.3, 0.7]);
   rampa8(c);
-  return { sets: c.s, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: [Q.lanza.x + 0.6, Q.lanza.y + 1.55] };
+  return { sets: c.s, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: luz8(c, T, [[[-4.55, 12.51], [-2.15, 13.64]], [[-1.4, 13.8], [0.1, 13.8]]].map(v => v.map(([x, y]) => [x - Q.xt, y - Q.yt])), ZI) };
 };
 // =====================================================================
 // 6WD con cadenas (1.7): seis ruedas de goma. Dos motores por lado empujan el engrane de la rueda del centro y dos cadenas la unen con las otras.
@@ -9711,7 +9727,7 @@ PRO.seis = (d, L, team) => {
   c.motores.forEach(([x, y, l], i) => mazo(S, [[x, y + 0.28, l * 2.35], [x - 0.5, y + 1.3, l * 2.9], [-3.6, 4.2 + (x > 0 ? 0.3 : 0), l * 4.3], [-4.6, 5.0, l * 4.4], [-5.1, 6.0, l * 3.8], [-6.2, 5.95, l * 2.5]], col[i], 0.05, [0.35, 0.7]));
   two(l => mazo(S, [[mv[0], mv[1] + 0.3, l * 0.35], [mv[0] + 0.5, YT + 0.5, l * 1.6], [3.4, YT + 0.25, l * 3.6], [-0.5, YT + 0.2, l * 4.3], [-3.5, YT + 0.15, l * 4.1], [-4.8, 6.4, l * 3.5], [-5.6, 6.0, l * 2.5]], ['#c4241b', '#17181c', '#e7e9ec'], 0.055, [0.3, 0.55, 0.8])); mazo(S, [[-6.3, 2.3, -2.4], [-6.8, 3.4, -3.4], [-7.4, 4.8, -4.2], [-7.6, 6.2, -3.6], [-7.2, 6.3, -2.8]], ['#c4241b', '#17181c'], 0.085, [0.5]);
   rampa8(c);
-  return { sets: c.s, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: [Q.lanza.x + 0.3, Q.lanza.y + 2.2] };
+  return { sets: c.s, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: luz8(c, T, [[176, 170, 164, 158, 152, 146, 141].map(g => P(hr + 0.42, g)), [P(3.17, 124), P(2.38, 90)]].map(v => v.map(([x, y]) => [x - Q.xt, y - Q.yt])), W + 0.14) };
 };
 // =====================================================================
 // Robots del creador (1.7): el mismo nivel de detalle que los de la lista, pero cada pieza sale de lo que eligió el jugador.
@@ -9846,7 +9862,7 @@ PRO.creado = (d, L0, team) => {
     mazo(S, [[mi[0] - 0.1, mi[1] + 0.3, -1.6 - K], [mi[0] - 1.4, YT - 0.55, -2.7], [xt, YT - 0.4, -ZI + 0.6], [xw - 1.2, YT - 0.4, -ZI + 0.55], [hx + 0.7, YT - 0.8, -2.6]], col[1], 0.05, [0.35, 0.7]);
   }
   manguera2(o, [[-2.35, 0.75, 1.0], [-3.0, 1.7, 1.15], [-3.05, 3.2, 1.0], [-1.9, 4.05, 1.6], [-0.4, 3.75, 2.42]], 0.23); mazo(T, [[-0.4, 3.7, 2.45], [1.3, 3.75, 2.75], [mt[0] - 1.7, mt[1] + 0.9, 2.85], [mt[0], mt[1] + 0.95, 2.4], [mt[0] + 0.1, mt[1] + 0.6, 1]], col[0], 0.05, [0.3, 0.6]);
-  return { sets: c.s, ...(t ? { mas: { P: [t.x, t.y], A: [t.px, t.py], S1: [0, 0], S2: [0, 0], D1: [0, 0.06, 1.92, 'P'], D2: [0, 0.06, -1.92, 'P'], G: [xw, YT - 0.35] } } : {}), W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: [mt[0] - 0.8, mt[1] + 0.75] };
+  return { sets: c.s, ...(t ? { mas: { P: [t.x, t.y], A: [t.px, t.py], S1: [0, 0], S2: [0, 0], D1: [0, 0.06, 1.92, 'P'], D2: [0, 0.06, -1.92, 'P'], G: [xw, YT - 0.35] } } : {}), W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: luz8(c, T, [[[-0.1, wy + 1.33], [wx - 0.2, wy + 1.31]]]) };
 };
 const lucesCr = d => { const Q = d.pro, ab = d.cuerpo === 'turret' || d.cuerpo === 'fixed', x = (d.p.drive.tank ? -(d.half - 2.1) : -(d.half - 2.6)) / 2 + (d.half - 4.4) / 2, z = 7.42 + Q.k + (d.cuerpo === 'tank4' ? 0.32 : d.cuerpo === 'turret' ? 0.32 : 0); return { t: [ab ? [x - 1.7, x + 2.3, 4.44, z, 0] : d.cuerpo === 'tank4' ? [x - 2.1, x + 2.8, 1.18, z - 0.12, 0] : [x - 2.1, x + 2.8, 1.15, z, 0]], atras: [-d.half - 0.02, 1.05, 4.2 + Q.k], aro: [] }; };
 // =====================================================================
@@ -9931,7 +9947,7 @@ PRO.completo = (d, L, team) => {
   c.motores.forEach(([x, y, l], i) => mazo(S, [[x, y + 0.28, l * 3.4], [x + (x < 0 ? 0.6 : -0.7), y + 1.5, l * 3.8], [x < 0 ? -2.7 : 0.4, 4.6, l * 5.3], [x < 0 ? -2.4 : 0.1, 5.2, l * 5.85], [x < 0 ? -2.1 : -0.1, 5.6, l * 6.3]], col[i], 0.05, [0.35, 0.7]));
   mazo(S, [[-1.4, 2.2, -2.5], [-2.5, 3.1, -3.6], [-2.7, 4.5, -5.4], [-2.3, 5.4, -6.1]], ['#c4241b', '#17181c'], 0.085, [0.5]); mazo(S, [[t.x + 1.75, 5.7, 4.0], [-4.4, 6.6, 4.6], [-3.6, 6.5, 5.5], [-3.0, 6.6, 6.3]], ['#c4241b', '#17181c', '#e7e9ec'], 0.05, [0.3, 0.7]);
   rampa8(c);
-  return { sets: c.s, mas: { P: [t.x, t.y], S1: [0, 0], S2: [0, 0], D1: [0, 0.06, 1.95, 'P'], D2: [0, 0.06, -1.95, 'P'], G: [xw, YT - 0.35] }, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: [wx + 0.45, wy + 1.35] };
+  return { sets: c.s, mas: { P: [t.x, t.y], S1: [0, 0], S2: [0, 0], D1: [0, 0.06, 1.95, 'P'], D2: [0, 0.06, -1.95, 'P'], G: [xw, YT - 0.35] }, W: c.W, wheels: c.wheels, plates: juntaUV(c.plates), logos: juntaUV(c.logos), uso, correas: c.correas, led: luz8(c, T, [[[-1.2, wy + 1.29], [wx - 0.7, wy + 1.21], [wx + 0.3, wy + 1.24]]]) };
 };
 function pwEspera(r) {                                       // con el botón de lanzar presionado, la próxima espera tocando la rueda
   const A = pwArco(r), g = r.turret.rotation.y, x = A.x + A.ro * Math.cos(A.a0) - Math.sin(A.a0) * 0.9, y = A.y + A.ro * Math.sin(A.a0) + Math.cos(A.a0) * 0.9;
@@ -10446,7 +10462,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.7.0', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.7.0a', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
