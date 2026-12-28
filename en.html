@@ -1222,6 +1222,9 @@ body:not(.enpausa):has(#overlay[data-v=home]:not([style*="display: none"])) #top
 #mnLista button { flex: none; width: 100%; min-height: 46px; margin: 0; padding: 8px 24px 9px; border: 0; border-radius: 0; background: none; color: inherit; font: 700 21px/1.15 var(--disp); text-align: left; } #mnLista button small { display: block; margin-top: 2px; font: 500 14.5px/1.25 var(--ui); opacity: .8; }
 #mnLista button[aria-selected=true] { color: #ffc81f; } #mnLista button:is(:hover, :focus-visible, .foco) { background: #ffc81f; color: #17130a; outline: 0; } #mnLista button:disabled { opacity: .4; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { #mnLista { animation: none; } }
+.mando #mnSub:not(:empty) { align-items: center; } .mando #mnSub:not(:empty)::before, .mando #mnSub:not(:empty)::after { content: attr(data-i); font: 800 15px/1 var(--disp); padding: 5px 7px; background: #17130a; color: #ffc81f; } .mando #mnSub:not(:empty)::before { margin-right: 8px; } .mando #mnSub:not(:empty)::after { content: attr(data-d); margin-left: 4px; }
+#mnStage { align-self: start; } #mnLets .mc.dos small { white-space: pre-line; font-size: 14.5px; line-height: 1.12; } #mnLets .mc.dos.sel small { padding: 3px 8px 4px; }
+.tvar { margin-top: 14px; } .tvar p { font: 700 19px var(--disp); margin: 0 0 6px; } .tvarF { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; } .tvarF button { min-height: 40px; background: none; color: var(--k); font: 600 17px var(--ui); padding: 0 12px; text-align: left; border-radius: 0; } .tvarF .on { background: #ffc81f; color: #17130a; clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%); padding: 0 18px; } .tvarF .tq { background: #17130a1a; clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%); padding: 0 18px; flex: none; } .tvarF button:is(:hover, :focus-visible, .foco) { background: #17130a; color: #ffc81f; outline: 0; } .tnota { font: 500 15px/1.4 var(--ui); margin: 14px 0 0; color: var(--k); }
 
 /* ---------- fútbol ---------- */
 .futbol :is(#status, #status2, #orders, #timerBtn), .futbol:not(.pel) #carga { display: none !important; } .futbol:not(.pel) #tbtns button:not([data-b=slow]), .pel #tbtns :is([data-b=pollen], [data-b=nectar], [data-b=retrieve]) { display: none !important; }
@@ -1249,7 +1252,22 @@ body:not(.enpausa):has(#overlay[data-v=home]:not([style*="display: none"])) #top
 .tel #touch#touch [data-b=f_derrapa] { bottom: calc(var(--b0) + 104px * var(--ts, 1)); } .tel #touch#touch [data-b=f_cam] { bottom: calc(var(--b0) + 158px * var(--ts, 1)); }
 .tel #touch#touch.swap [data-b^=f_] { right: auto; left: var(--r0); } .tel #touch#touch.swap [data-b=f_turbo] { left: calc(var(--r0) + 84px * var(--ts, 1)); }
 .tel .fuT { width: 84px; right: auto; left: 50%; translate: -50% 0; bottom: calc(8px + var(--sb, 0px)); } .tel .fuT b { font-size: 34px; }
-@media (max-width: 1100px), (max-height: 560px) { #overlay#overlay [data-kt=kb] #mnJuego { display: none; } }
+/* ajustes del fútbol */
+#overlay[data-j=fut] .soloBio, #overlay:not([data-j=fut]) .soloFut { display: none !important; } #overlay#overlay #mnJuego { width: max-content; max-width: 100%; margin: 0 0 18px; }
+.soloFut { max-width: 760px; margin-top: 14px; } .fuDeFab { min-height: 48px; padding: 0 18px; margin-top: 14px; justify-self: start; align-self: end; background: #17130a; color: #ffc81f; font: 700 18px var(--disp); border: 0; border-radius: 0; } .fuDeFab:is(:hover, :focus-visible, .foco) { background: #1f4fe0; color: #fff; outline: 0; }
+#overlay#overlay [data-kt=kb] .soloFut { order: 6; }
+@media (min-width: 1101px) and (min-height: 561px) { .soloFut { max-width: 1240px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; } #overlay#overlay[data-j=fut] #mnKb { --t: min(calc((76vw - 2 * var(--m) - 60px) / 13.95), 8.6vh); } }
+#mnKb .f5 { padding-top: calc(var(--t) * .16); } #mnKb .f5 :is(span, button) { width: calc(var(--t) * 1.7); }
+#fuMarco { display: none; } #overlay[data-v=screen][data-s=cam] #fuMarco { display: block; position: absolute; box-sizing: border-box; border: 3px solid #fff7e2; box-shadow: 0 0 0 200vmax #0a071499; pointer-events: none; z-index: 0; } #fuMarco span { position: absolute; left: -3px; bottom: 100%; background: #ffc81f; color: #17130a; font: 800 22px/1 var(--disp); padding: 7px 24px 9px 14px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%); }
+@media (min-width: 901px) and (max-width: 1600px) and (min-height: 561px) { #overlay#overlay #mnTabs.gran { gap: 1.3vw; } #overlay#overlay #mnTabs.gran button { font-size: clamp(17px, 1.9vw, 30px); } }
+@media (max-height: 560px) and (orientation: landscape) { #overlay#overlay #mnTabs.gran { gap: 1.7vw; } #overlay#overlay #mnTabs.gran button { font-size: clamp(16px, 2.45vw, 21px); } }
+@media (max-width: 900px) and (orientation: portrait) { #overlay#overlay #mnTabs.gran button { font-size: clamp(15px, 4.7vw, 26px); } #fuMarco span { white-space: nowrap; bottom: auto; top: 100%; left: 50%; translate: -50% 0; clip-path: none; font-size: 16px; padding: 4px 10px 5px; } }
+#overlay#overlay #fuVistas { flex-wrap: wrap; margin-bottom: 10px; } #overlay#overlay[data-v=screen][data-s=cam] :is(.field, .check) { min-height: 54px; }
+.tel #touch#touch #tbtns [data-b^=f_] { opacity: var(--fo, 1); }
+#fuAco { position: fixed; inset: 0; z-index: 40; background: #17130a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5'%3E%3Cpath d='M0 24.2h14l14-24.2h28l14 24.2h14M14 24.2l14 24.3h28l14-24.3' fill='none' stroke='%23332a16' stroke-width='2'/%3E%3C/svg%3E"); touch-action: none; }
+#fuAco .aco { position: absolute; left: 50%; top: calc(12px + var(--st, 0px)); translate: -50% 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; color: #fff7e2; font: 700 19px var(--disp); } #fuAco b { margin-right: 10px; } #fuAco button { min-width: 46px; height: 46px; padding: 0 14px; border: 0; border-radius: 0; background: #fff7e2; color: #17130a; font: 800 19px var(--disp); } #fuAco button:disabled { opacity: .35; } #fuAco .prim { background: #ffc81f; }
+body.acom #touch#touch#touch { display: block !important; visibility: visible !important; z-index: 41; } .acom #touch :is(.stick, .zona) { visibility: hidden; } .acom #tbtns .eleg { outline: 3px solid #ff8a1c; filter: brightness(1.12); }
+@media (max-width: 620px) { #fuAco .aco { flex-wrap: wrap; width: 92vw; justify-content: center; } }
 
 
 #overlay#overlay .crMed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; padding: 0 calc(var(--m) + var(--sr)) 0 calc(var(--m) + var(--sl)); max-width: 1560px; }
@@ -1681,12 +1699,13 @@ body:not(.enpausa):has(#overlay[data-v=home]:not([style*="display: none"])) #top
             <div class="field" id="musOpts"><label for="musVol">Music volume</label><input type="range" id="musVol" min="0" max="100" step="5"><output id="musVolOut"></output></div>
             <p class="note" id="musNota">The game's own song is playing, made by Electrosharks.</p>
           </div>
+          <div class="group" data-aj="cam" id="fuCamG"><h3>Soccer camera</h3></div>
           <div class="group">
             <h3>How many of us play</h3>
             <label class="check"><input type="checkbox" id="cuenta"> Count my matches</label>
             <p class="note">It helps us know how many people play ElectroHive. It only adds up numbers: it doesn't store who you are, your team or where you are.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.8.0a</p>
+          <p class="note" id="version">ElectroHive 1.8.1</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -7826,14 +7845,18 @@ const ACTIONS = [   // [id, nombre, teclas por defecto (2), botón del control, 
   ['view', 'Change camera', ['KeyV', null], 3, 'Team and display'],
   ['mute', 'Sound', ['KeyM', null], null, 'Team and display'],
   ['menu', 'Pause and menu', ['KeyP', null], 9, 'Team and display'],
-  ['f_salta', 'Jump (twice: flip)', ['Space', null], 0, 'Soccer'],
-  ['f_turbo', 'Boost', ['ShiftLeft', 'ShiftRight'], 1, 'Soccer'],
-  ['f_derrapa', 'Drift', ['KeyC', null], 2, 'Soccer'],
+  ['f_salta', 'Jump (twice: flip)', ['Space', 'Mouse2'], 0, 'Soccer'],
+  ['f_turbo', 'Boost', ['ShiftLeft', 'Mouse0'], 1, 'Soccer'],
+  ['f_derrapa', 'Drift (in the air: roll)', ['KeyC', null], 2, 'Soccer'],
   ['f_acel', 'Accelerate', [null, null], 7, 'Soccer'],
   ['f_freno', 'Brake and reverse', [null, null], 6, 'Soccer'],
   ['f_rodaI', 'Roll left in the air', ['KeyQ', null], 4, 'Soccer'],
   ['f_rodaD', 'Roll right in the air', ['KeyE', null], 5, 'Soccer'],
   ['f_cam', 'Look at the ball or ahead', ['KeyF', null], 3, 'Soccer'],
+  ['f_aire', 'Hold to roll while steering', [null, null], null, 'Soccer'],
+  ['f_narizA', 'Nose down in the air', [null, null], null, 'Soccer'],
+  ['f_narizB', 'Nose up in the air', [null, null], null, 'Soccer'],
+  ['f_atras', 'Look behind', ['KeyX', 'Mouse1'], 11, 'Soccer'],
   ['f_vista', 'Change camera in soccer', [null, null], 8, 'Soccer'],
 ];
 const esF = a => a.startsWith('f_'), AMBOS = ['fwd', 'back', 'left', 'right', 'turnL', 'turnR', 'menu', 'mute'], chocaT = (a, b, kb) => esF(a) === esF(b) || [...AMBOS, ...(kb ? ['view'] : [])].includes(esF(a) ? b : a);   // ¿dos acciones no pueden compartir tecla o botón?
@@ -7842,7 +7865,7 @@ const STICK_ONLY = ['fwd', 'back', 'left', 'right', 'turnL', 'turnR'];
 const LEFTY = { fwd: ['ArrowUp', null], back: ['ArrowDown', null], left: ['ArrowLeft', null], right: ['ArrowRight', null], turnL: ['KeyA', null], turnR: ['KeyD', null] };
 const defaultBinds = (over = {}) => ({ kb: Object.fromEntries(ACTIONS.map(a => [a[0], [...(over[a[0]] || a[2])]])), pad: Object.fromEntries(ACTIONS.map(a => [a[0], a[3]])) });
 // Con 2 personas: binds2 es del jugador 2, y bindsS del jugador 1 cuando comparten un solo teclado (mitad izquierda y mitad derecha).
-const LEFT_HALF = { fwd: ['KeyW', null], back: ['KeyS', null], turnL: ['KeyQ', null], turnR: ['KeyE', null], slow: ['ShiftLeft', null], pollen: ['KeyF', null], nectar: ['KeyG', null], retrieve: ['KeyZ', null], f_turbo: ['ShiftLeft', null], f_rodaI: ['KeyZ', null], f_rodaD: ['KeyX', null] };
+const LEFT_HALF = { fwd: ['KeyW', null], back: ['KeyS', null], turnL: ['KeyQ', null], turnR: ['KeyE', null], slow: ['ShiftLeft', null], pollen: ['KeyF', null], nectar: ['KeyG', null], retrieve: ['KeyZ', null], f_salta: ['Space', null], f_turbo: ['ShiftLeft', null], f_rodaI: ['KeyZ', null], f_rodaD: ['KeyX', null], f_atras: ['KeyV', null] };
 const RIGHT_HALF = { ...Object.fromEntries(ACTIONS.map(a => [a[0], [null, null]])), fwd: ['ArrowUp', null], back: ['ArrowDown', null], left: ['ArrowLeft', null], right: ['ArrowRight', null], turnL: ['Comma', null], turnR: ['Period', null],
   slow: ['ShiftRight', null], launch: ['Enter', null], align: ['KeyL', null], intake: ['KeyK', null], outtake: ['KeyJ', null], pollen: ['KeyU', null], nectar: ['KeyI', null], retrieve: ['KeyO', null], f_salta: ['Enter', null], f_turbo: ['ShiftRight', null], f_derrapa: ['KeyL', null], f_rodaI: ['KeyU', null], f_rodaD: ['KeyO', null], f_cam: ['KeyK', null] };
 { // completa lo guardado con las acciones nuevas, sin perder lo que el jugador cambió
@@ -7855,6 +7878,7 @@ const RIGHT_HALF = { ...Object.fromEntries(ACTIONS.map(a => [a[0], [null, null]]
   if (s.kb && !s.kb.timer && ACTIONS.some(([a]) => a !== 'timer' && cfg.binds.kb[a].includes('KeyT'))) cfg.binds.kb.timer = [null, null];
   if (s.pad && !('timer' in s.pad) && ACTIONS.some(([a]) => a !== 'timer' && cfg.binds.pad[a] === 11)) cfg.binds.pad.timer = null;
   for (const B of [s.kb && !s.kb.f_salta && cfg.binds]) if (B) for (const [a] of ACTIONS) if (esF(a)) { B.kb[a] = B.kb[a].map(c => c && ACTIONS.some(([b]) => !esF(b) && chocaT(a, b, true) && B.kb[b].includes(c)) ? null : c); if (ACTIONS.some(([b]) => !esF(b) && B.pad[b] !== null && chocaT(a, b) && B.pad[b] === B.pad[a])) B.pad[a] = null; }
+  if (!cfg.raton2) { for (const [a, c] of [['f_turbo', 'Mouse0'], ['f_salta', 'Mouse2']]) { const K = cfg.binds.kb[a]; if (!K.includes(c) && (!K[1] || K[1] === 'ShiftRight')) K[1] = c; } cfg.raton2 = true; }   // antes el ratón era fijo: ahora sus botones son una casilla más
   if (!cfg.teclas2) {                                         // quien ya tenía guardadas las teclas de fábrica anteriores pasa a las nuevas, una sola vez
     const K = cfg.binds.kb, usada = c => Object.values(K).some(v => v.includes(c));
     for (const [a, b, c] of [['fwd', 'KeyW', 'ArrowUp'], ['back', 'KeyS', 'ArrowDown']]) if (K[a][0] === b && K[a][1] === c) K[a] = [b, null];
@@ -7864,7 +7888,7 @@ const RIGHT_HALF = { ...Object.fromEntries(ACTIONS.map(a => [a[0], [null, null]]
   if (!cfg.keyNames || typeof cfg.keyNames !== 'object') cfg.keyNames = {};
 }
 const KEY_NAMES = { Space: 'Space', Comma: ',', Period: '.', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', ShiftLeft: 'Left Shift', ShiftRight: 'Right Shift', ControlLeft: 'Left Ctrl', ControlRight: 'Right Ctrl',
-                    AltLeft: 'Alt', AltRight: 'AltGr', Enter: 'Enter', Tab: 'Tab', Backspace: 'Backspace', CapsLock: 'Caps Lock', NumpadEnter: 'Num Enter', NumpadAdd: 'Num +', NumpadSubtract: 'Num −' };
+                    AltLeft: 'Alt', AltRight: 'AltGr', Enter: 'Enter', Tab: 'Tab', Mouse0: 'Left click', Mouse1: 'Wheel', Mouse2: 'Right click', Mouse3: 'Mouse 4', Mouse4: 'Mouse 5', Backspace: 'Backspace', CapsLock: 'Caps Lock', NumpadEnter: 'Num Enter', NumpadAdd: 'Num +', NumpadSubtract: 'Num −' };
 const PAD_NAMES = ['A / ✕', 'B / ○', 'X / □', 'Y / △', 'LB / L1', 'RB / R1', 'LT / L2', 'RT / R2', 'Back / Share', 'Start / Options', 'Left stick click', 'Right stick click', 'D-pad ↑', 'D-pad ↓', 'D-pad ←', 'D-pad →', 'Guide'];
 const keyName = c => !c ? '' : KEY_NAMES[c] || cfg.keyNames[c] || c.replace(/^Key|^Digit/, '').replace(/^Numpad/, 'Num ');
 const padName = i => { const n = i === null ? '' : PAD_NAMES[i] || `Button ${i}`, t = n.includes(' / ') && (mandoTipo() || (overlay.dataset.v === 'controls' && MN?.kt === 'pad' ? 'xbox' : null)); return t ? n.split(' / ')[t === 'ps' ? 1 : 0] : n; };
@@ -7999,7 +8023,7 @@ function readPlayer(n, dt, mode) {
   km.x = ramp(km.x, tx, kr); km.y = ramp(km.y, ty, kr); km.turn = ramp(km.turn, tt, kr * 1.6);
   inp.x = km.x; inp.y = km.y; inp.turn = km.turn; inp.keyX = km.x;
   const pad = padOf(n, mode);
-  if (JG.lee) inp.fu = JG.lee(n, K, pad, padSetOf(n).pad);
+  if (JG.lee) inp.fu = JG.lee(n, K, pad, padSetOf(n).pad, dt);
   if (!pad) return inp;
   const B = padSetOf(n).pad, prev = padPrev[pad.index] || {};
   // palanca izquierda: adelante, atrás y strafe. Palanca derecha: solo girar.
@@ -8011,7 +8035,7 @@ function readPlayer(n, dt, mode) {
   if (cfg.intakeMode === 'hold' && padDown(pad, B.intake)) inp.intake = true;
   for (const a of HOLD) inp[a] ||= padDown(pad, B[a]) && !padSuelta[pad.index]?.has(B[a]);
   const fresh = i => i !== null && padDown(pad, i) && !prev[i];
-  if (capture) { const i = capture.dev === 'pad' && capture.n === n ? pad.buttons.findIndex((_, k) => fresh(k)) : -1; if (i >= 0) finishCapture(i); }
+  if (capture || padTraga) { /* lo lee menuPad */ }
   else for (const [a] of ACTIONS) if (fresh(B[a]) && (JG.tecla && st && RUNNING.includes(st.phase) ? esF(a) || a === 'menu' || a === 'mute' : !esF(a))) {
     if (a === 'menu' && !(st && RUNNING.includes(st.phase))) { if (!startBtn.disabled && (seVe(startBtn) || overlay.dataset.v === 'jugar')) startBtn.click(); else if (seVe($('jugarBtn'))) $('jugarBtn').click(); }   // desde el menú, empieza el partido
     else if (menuVisible() && a !== 'menu') continue;        // en el menú, los botones son del menú
@@ -8039,7 +8063,7 @@ function readInput(dt = 1 / 60) {
   }
   for (const i of [inp, inp2]) if (i) { i.turn = clamp(i.turn * cfg.turnSens, -1, 1); i.x *= cfg.moveSens; i.y *= cfg.moveSens; }
   $('padLive').hidden = !padLive.length; if (padLive.length) $('padLive').textContent = padLive.join('. ');
-  if (JG.entrada) { const f2 = inp.fu; if (f1 && f2 && f1 !== f2) inp.fu = { ...f1, sa: f1.sa || f2.sa, tu: f1.tu || f2.tu, de: f1.de || f2.de }; JG.entrada(inp); if (inp2) JG.entrada(inp2, true); }
+  if (JG.entrada) { const f2 = inp.fu; if (f1 && f2 && f1 !== f2) inp.fu = { ...f1, sa: f1.sa || f2.sa, tu: f1.tu || f2.tu, de: f1.de || f2.de, mi: f1.mi || f2.mi, ai: f1.ai || f2.ai }; JG.entrada(inp); if (inp2) JG.entrada(inp2, true); }
   if (inp2) inp.p2 = inp2;
   return inp;
 }
@@ -8051,17 +8075,15 @@ function startCapture(action, dev, slot, el) {
   if (dev === 'pad' && !padOf(editN, cfg.players) && !(overlay.dataset.v === 'controls' && MN.kt === 'pad')) { bindMsg('Connect a controller and press any button to wake it up.'); return; }
   capture = { action, dev, slot, el, n: editN };
   el.classList.add('listen'); el.textContent = dev === 'pad' ? 'Press a button' : 'Press a key';
-  bindMsg(dev === 'pad' ? overlay.dataset.v === 'controls' && MN.kt === 'pad' ? 'Press the button on your controller or tap it in the drawing.' : 'Waiting for a controller button. Esc cancels, Delete removes it.' : 'Esc cancels. Delete leaves the box empty.');
+  bindMsg(dev === 'pad' ? overlay.dataset.v === 'controls' && MN.kt === 'pad' ? allPads().length ? 'Now press the button on your controller.' : 'Press the button on your controller or tap it in the drawing.' : 'Waiting for a controller button. Esc cancels, Delete removes it.' : esF(action) && !editN ? 'Press a key, or click right here with any mouse button. Delete leaves it empty.' : 'Esc cancels. Delete leaves the box empty.');
 }
 function cancelCapture() { if (!capture) return; capture = null; buildBinds(); }
 function finishCapture(v) {
   const { action, dev, slot } = capture, B = editSet()[dev];
   let moved = null;
-  if (v !== null) for (const [a, name] of ACTIONS) {        // una tecla hace una sola cosa: se la quita a la otra acción
-    if (!chocaT(a, action, dev === 'kb')) continue;
-    if (dev === 'kb') B[a].forEach((c, i) => { if (c === v && !(a === action && i === slot)) { B[a][i] = null; if (a !== action) moved = name; } });
-    else if (B[a] === v && a !== action) { B[a] = null; moved = name; }
-  }
+  const mas = [];                                           // un botón o una tecla puede hacer varias cosas: aquí se dice cuáles
+  if (v !== null) for (const [a, name] of ACTIONS) if (a !== action && chocaT(a, action, dev === 'kb') && (dev === 'kb' ? B[a].includes(v) : B[a] === v)) mas.push(name);
+  if (v !== null && dev === 'kb') B[action].forEach((c, i) => { if (c === v && i !== slot) B[action][i] = null; });
   if (v !== null && dev === 'kb' && cfg.players !== 'one' && sharedKb()) {   // teclado compartido: tampoco puede ser de la otra persona
     const O = (editN ? cfg.bindsS : cfg.binds2).kb;
     for (const [a, name] of ACTIONS) if (chocaT(a, action, true)) O[a].forEach((c, i) => { if (c === v) { O[a][i] = null; moved = `${name}" for player ${2 - editN}`; } });
@@ -8070,7 +8092,7 @@ function finishCapture(v) {
   capture = null; saveCfg(); buildBinds();
   const nm = dev === 'kb' ? keyName(v) : padName(v);
   bindMsg(v === null ? 'Box cleared.' : moved ? `Done. ${nm} no longer does "${moved}${moved.includes('"') ? '' : '"'}.`
-    : /^Control/.test(v) ? 'Done. Careful: Ctrl with W closes the browser tab.' : `Done: ${nm}.`);
+    : mas.length ? `Done: ${nm}. It also does: ${mas.join(', ')}.` : /^Control/.test(v) ? 'Done. Careful: Ctrl with W closes the browser tab.' : `Done: ${nm}.`);
   document.querySelector(`#binds [data-a="${action}"][data-d="${dev}"][data-s="${slot}"]`)?.focus(); document.querySelector(`#mnTec [data-f="${dev}${slot}"]`)?.focus();
 }
 function buildBinds() {
@@ -8079,6 +8101,7 @@ function buildBinds() {
   let g = '', h = '<div class="bh"><span>Action</span><span>Key</span><span>Other key</span><span>Controller</span></div>';
   const btn = (a, d, s, name, t) => `<button class="bind${t ? '' : ' none'}" data-a="${a}" data-d="${d}" data-s="${s}" aria-label="${name}, ${d === 'kb' ? 'key' : 'button'}: ${t ? '' : 'empty'}"></button>`;
   for (const [a, name, , , group] of ACTIONS) {
+    if (MN?.listo && !mnDe([a], true)) continue;           // solo las del juego que elegiste arriba
     if (crew && (editN ? group === 'Moving' : group === 'Balls')) continue;   // cada quien ve solo lo suyo
     if (group !== g) { g = group; h += `<h4>${g}</h4>`; }
     const k = E.kb[a];
@@ -8152,7 +8175,7 @@ document.querySelectorAll('#tbtns button').forEach(b => {
   const name = b.dataset.b;
   b.addEventListener('pointerdown', e => {
     e.preventDefault(); audio();
-    if (name === 'f_cam') pressOnce('f_cam');
+    if (name === 'f_cam' && cfg.fut.mCam !== 'man') pressOnce('f_cam');
     else if (name === 'intake') { touchState.intakeToggle = !touchState.intakeToggle; b.classList.toggle('on', touchState.intakeToggle); }
     else if (name === 'slow' && tel) b.classList.toggle('on', touchState.btn.slow = !touchState.btn.slow);
     else touchState.btn[name] = true;
@@ -9120,12 +9143,12 @@ Object.assign(JUEGOS.biobuzz, {
 // =====================================================================
 const FF = {
   U: 0.045, X: 3240, Z: 2240, H: 1340, C: 720, RC: 160, RF: 250, GZ: 640, GY: 470, GD: 600,        // media cancha, techo, esquina, curvas y portería
-  R: 95, G: 650, VMAX: 2300, SUPER: 2200, VBOLA: 4600, REPOSO: 17, HX: 59, HY: 30, HZ: 53, CY: 16,  // pelota y caja del robot (CY: su centro sobre la posición)
-  TURBO: 991.7, GASTO: 33.3, SALTO: 291.7, SOSTEN: 1458, TSOSTEN: 0.2, TDOBLE: 1.25, TVUELTA: 0.65, WMAX: 5.5, REVIVE: 3, INERCIA: 1500, MASA: 6,
+  R: 92.75, G: 650, VMAX: 2300, SUPER: 2200, VBOLA: 4600, REPOSO: 17, HX: 59, HY: 30, HZ: 53, CY: 16,  // pelota y caja del robot (CY: su centro sobre la posición)
+  TURBO: 991.7, GASTO: 33.3, SALTO: 291.7, SOSTEN: 1458, TSOSTEN: 0.2, TDOBLE: 1.25, TVUELTA: 0.65, TFIJO: 0.95, WMAX: 5.5, REVIVE: 3, AGARRE: 26, GIRO: 16, AGARRED: 0.1, GIROD: 7, INERCIA: 1500, MASA: 6,
 };
 const ffLim = (v, a, b) => v < a ? a : v > b ? b : v, ffSuave = t => { t = ffLim(t, 0, 1); return t * t * (3 - 2 * t); };
 const ffTabla = (T, x) => { if (x <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (x < T[i][0]) { const [a, p] = T[i - 1], [b, q] = T[i]; return p + (q - p) * (x - a) / (b - a); } return T[T.length - 1][1]; };
-const FF_ACEL = [[0, 1600], [1400, 160], [1410, 0]], FF_CURVA = [[0, 0.0069], [500, 0.00398], [1000, 0.00235], [1500, 0.001375], [1750, 0.0011], [2300, 0.00088]], FF_GOLPE = [[0, 0.65], [500, 0.65], [2300, 0.55], [4600, 0.3]];
+const FF_ACEL = [[0, 1600], [1400, 160], [1410, 0]], FF_CURVA = [[0, 0.0069], [500, 0.00398], [1000, 0.00235], [1500, 0.001375], [1750, 0.0011], [2300, 0.00088]], FF_DERRAPA = [[0, 0.00487], [500, 0.00415], [1000, 0.00345], [1500, 0.00279], [2000, 0.00213], [2300, 0.00175]], FF_TOPE = [[0, 0.83], [1400, 1100], [2200, 1530]], FF_TOPEA = [[0, 0.83], [1400, 1390], [2200, 1945]], FF_TOPEY = [[0, 0.33], [1400, 278], [2200, 417]], FF_GOLPE = [[0, 0.65], [500, 0.65], [2300, 0.55], [4600, 0.3]];
 // Turbo en el piso: 6 cargas grandes y 22 chicas, simétricas para los dos equipos
 const FF_CARGAS = (() => {
   const L = [], pon = (x, z, g) => { for (const p of x ? [-x, x] : [0]) for (const q of z ? [-z, z] : [0]) L.push({ x: p, z: q, g }); };
@@ -9164,7 +9187,7 @@ function ffCaja(x, y, z) {                                  // llena ffC con las
 }
 function ffCerca(x, y, z) { const n = ffCaja(x, y, z); let b = ffC[0]; for (let i = 1; i < n; i++) if (ffC[i].d < b.d) b = ffC[i]; return b; }
 // ---- robot ----
-const ffRobot = () => ({ x: 0, y: 17, z: 0, q: [0, 0, 0, 1], vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0, turbo: 33, suelo: true, nx: 0, ny: 1, nz: 0, aire: 0, tS: 9, sos: false, salto: false, doble: false, tV: 9, dx: 0, dz: 0, antes: false, roto: 0, sup: false, quema: false, toca: -99, volcado: 0, golpe: 0, eq: 1, f: [1, 0, 0], u: [0, 1, 0], r: [0, 0, 1] });
+const ffRobot = () => ({ x: 0, y: 17, z: 0, q: [0, 0, 0, 1], vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0, turbo: 33, suelo: true, nx: 0, ny: 1, nz: 0, aire: 0, tS: 9, sos: false, salto: false, doble: false, tF: 0, tQ: 9, tR: 0, fr: 0, tP: 0, tg: -99, tV: 9, dx: 0, dz: 0, antes: false, roto: 0, sup: false, quema: false, toca: -99, volcado: 0, golpe: 0, eq: 1, f: [1, 0, 0], u: [0, 1, 0], r: [0, 0, 1] });
 const FF_NADA = { ac: 0, gi: 0, pi: 0, ya: 0, ro: 0, sa: false, tu: false, de: false };
 function ffEjes(c) { const [x, y, z, w] = c.q, f = c.f, u = c.u, r = c.r; f[0] = 1 - 2 * (y * y + z * z); f[1] = 2 * (x * y + w * z); f[2] = 2 * (x * z - w * y); u[0] = 2 * (x * y - w * z); u[1] = 1 - 2 * (x * x + z * z); u[2] = 2 * (y * z + w * x); r[0] = 2 * (x * z + w * y); r[1] = 2 * (y * z - w * x); r[2] = 1 - 2 * (x * x + y * y); }
 function ffGira(c, x, y, z) {                               // gira la orientación por un vector de rotación del mundo
@@ -9176,43 +9199,43 @@ function ffMueve(c, I, dt) {
   if (c.roto > 0) { c.quema = false; return; }
   ffEjes(c); const { f, u, r } = c, pide = I.sa && !c.antes; c.antes = !!I.sa; c.tS += dt; c.tV += dt; c.golpe = Math.max(0, c.golpe - dt);
   const k = ffCerca(c.x, c.y, c.z), up = u[0] * k.x + u[1] * k.y + u[2] * k.z, vn = c.vx * k.x + c.vy * k.y + c.vz * k.z;
-  c.suelo = k.d < FF.REPOSO + 9 && up > 0.55 && c.tS > 0.06 && vn < 130; c.quema = !!I.tu && c.turbo > 0; if (c.quema) c.turbo = Math.max(0, c.turbo - FF.GASTO * dt);
+  c.suelo = k.d < FF.REPOSO + 9 && up > 0.55 && c.tS > 0.06 && vn < 130; c.quema = c.turbo > 0 && (!!I.tu || c.quema && c.tQ < 0.1); c.tQ = c.quema ? c.tQ + dt : 0; c.fr = ffLim(c.fr + (I.de ? 5 : -2) * dt, 0, 1); c.tP = Math.max(0, c.tP - dt); if (c.quema) c.turbo = Math.max(0, c.turbo - FF.GASTO * dt);
   if (c.suelo) {
     c.nx = k.x; c.ny = k.y; c.nz = k.z; c.aire = 0; c.salto = c.doble = c.sos = false; c.tV = 9; c.volcado = 0;
     { const h = f[0] * k.x + f[1] * k.y + f[2] * k.z; let x = f[0] - k.x * h, y = f[1] - k.y * h, z = f[2] - k.z * h; const l = Math.hypot(x, y, z) || 1; f[0] = x /= l; f[1] = y /= l; f[2] = z /= l; r[0] = y * k.z - z * k.y; r[1] = z * k.x - x * k.z; r[2] = x * k.y - y * k.x; }   // sobre la superficie: así no pierde velocidad en las curvas
-    let vf = c.vx * f[0] + c.vy * f[1] + c.vz * f[2], vr = c.vx * r[0] + c.vy * r[1] + c.vz * r[2]; const s = Math.abs(vf), ac = c.quema ? 1 : ffLim(I.ac, -1, 1), signo = vf < 0 ? -1 : 1, de = I.de;
-    if (Math.abs(ac) < 0.02) vf = signo * Math.max(0, s - 525 * dt); else if (ac * vf < 0 && s > 20) vf += Math.sign(ac) * 3500 * dt; else vf += ac * ffTabla(FF_ACEL, s) * dt;
+    let vf = c.vx * f[0] + c.vy * f[1] + c.vz * f[2], vr = c.vx * r[0] + c.vy * r[1] + c.vz * r[2]; const s = Math.abs(vf), ac = c.quema ? 1 : ffLim(I.ac, -1, 1), signo = vf < 0 ? -1 : 1, fr = c.fr;
+    if (I.de) vf += ac * ffTabla(FF_ACEL, s) * dt; else if (Math.abs(ac) < 0.02) vf = signo * Math.max(0, s - (s < 25 ? 3500 : 525) * dt); else if (ac * vf < 0 && s > 25) vf += Math.sign(ac) * 3500 * dt; else vf += ac * ffTabla(FF_ACEL, s) * dt;
     if (c.quema) vf += FF.TURBO * dt;
-    const g = ffLim(I.gi, -1, 1), wt = -vf * ffTabla(FF_CURVA, s) * g * (de ? 1.55 : 1); let w = c.wx * k.x + c.wy * k.y + c.wz * k.z; w += (wt - w) * (1 - Math.exp(-dt * (de ? 9 : 24)));
-    const agarra = Math.exp(-dt * (de ? 1.6 : 16)); vr *= agarra;
+    const g = ffLim(I.gi, -1, 1), wt = -vf * (ffTabla(FF_CURVA, s) * (1 - fr) + ffTabla(FF_DERRAPA, s) * fr) * g; let w = c.wx * k.x + c.wy * k.y + c.wz * k.z; w += (wt - w) * (1 - Math.exp(-dt * (FF.GIRO + (FF.GIROD - FF.GIRO) * fr)));
+    const agarra = Math.exp(-dt * FF.AGARRE * (1 + (FF.AGARRED - 1) * fr)); vr *= agarra;
     const t = Math.max(0, vn) * 0.5; c.vx = f[0] * vf + r[0] * vr + k.x * t; c.vy = f[1] * vf + r[1] * vr + k.y * t; c.vz = f[2] * vf + r[2] * vr + k.z * t;
     const pega = FF.G * (Math.abs(ac) > 0.02 || s > 25 ? 0.5 + (1 - Math.abs(k.y)) : 0.5); c.vy -= FF.G * dt; c.vx -= k.x * pega * dt; c.vy -= k.y * pega * dt; c.vz -= k.z * pega * dt;   // la rueda se pega a la pared si avanza
     { const n = c.vx * k.x + c.vy * k.y + c.vz * k.z; if (n < 0 && k.d <= FF.REPOSO + 0.5) { c.vx -= k.x * n; c.vy -= k.y * n; c.vz -= k.z * n; } }
     c.wx = k.x * w; c.wy = k.y * w; c.wz = k.z * w;
     const a = Math.acos(ffLim(up, -1, 1)); if (a > 1e-4) { const x = u[1] * k.z - u[2] * k.y, y = u[2] * k.x - u[0] * k.z, z = u[0] * k.y - u[1] * k.x, l = Math.hypot(x, y, z) || 1, m = a * (1 - Math.exp(-dt * 20)) / l; ffGira(c, x * m, y * m, z * m); }
-    if (pide) { c.vx += u[0] * FF.SALTO; c.vy += u[1] * FF.SALTO; c.vz += u[2] * FF.SALTO; c.tS = 0; c.salto = c.sos = true; c.suelo = false; c.salta = (c.salta | 0) + 1; }
+    if (pide) { c.vx += u[0] * FF.SALTO; c.vy += u[1] * FF.SALTO; c.vz += u[2] * FF.SALTO; c.tS = 0; c.tF = FF.TSOSTEN; c.salto = c.sos = true; c.suelo = false; c.salta = (c.salta | 0) + 1; }
   } else {
     c.aire += dt; c.vy -= FF.G * dt;
-    if (c.sos) { if (I.sa && c.tS < FF.TSOSTEN) { c.vx += u[0] * FF.SOSTEN * dt; c.vy += u[1] * FF.SOSTEN * dt; c.vz += u[2] * FF.SOSTEN * dt; } else c.sos = false; }
+    if (c.sos) { if (c.tS < 0.025 || I.sa && c.tS < FF.TSOSTEN) { const k = FF.SOSTEN * (c.tS < 0.025 ? 0.62 : 1) * dt; c.vx += u[0] * k; c.vy += u[1] * k; c.vz += u[2] * k; } else { c.sos = false; c.tF = Math.min(FF.TSOSTEN, c.tS); } }
     const em = c.quema ? 1058 : ffLim(I.ac, -1, 1) * 66; c.vx += f[0] * em * dt; c.vy += f[1] * em * dt; c.vz += f[2] * em * dt;
-    if (pide && !c.doble && (!c.salto || c.tS < FF.TDOBLE) && c.volcado < 0.05) {
-      c.doble = true; c.salta = (c.salta | 0) + 1; let a = -ffLim(I.pi, -1, 1), b = ffLim(Math.abs(I.ro) > Math.abs(I.ya) ? I.ro : I.ya, -1, 1); const m = Math.hypot(a, b);
-      if (m < 0.5) { c.vx += u[0] * FF.SALTO; c.vy += u[1] * FF.SALTO; c.vz += u[2] * FF.SALTO; }
+    if (pide && !c.doble && (!c.salto || c.tS < c.tF + FF.TDOBLE) && c.volcado < 0.05) {
+      c.doble = true; c.salta = (c.salta | 0) + 1; let a = -ffLim(I.pi, -1, 1), b = ffLim(I.ro + I.ya, -1, 1); const m = Math.hypot(a, b);
+      if (Math.abs(I.pi) + Math.abs(I.ya) + Math.abs(I.ro) < 0.5 || m < 0.1) { c.vx += u[0] * FF.SALTO; c.vy += u[1] * FF.SALTO; c.vz += u[2] * FF.SALTO; }
       else {                                                 // voltereta hacia donde apunta la palanca
-        a /= m; b /= m; const l = Math.hypot(f[0], f[2]) || 1, fx = f[0] / l, fz = f[2] / l, s = Math.min(1, Math.abs(c.vx * fx + c.vz * fz) / FF.VMAX), A = a * (a < 0 ? 533 * (1 + 1.5 * s) : 500), B = b * 500 * (1 + 0.9 * s);
+        a /= m; b /= m; if (Math.abs(a) < 0.1) a = 0; if (Math.abs(b) < 0.1) b = 0; const l = Math.hypot(f[0], f[2]) || 1, fx = f[0] / l, fz = f[2] / l, va = c.vx * f[0] + c.vy * f[1] + c.vz * f[2], s = Math.min(1, Math.abs(va) / FF.VMAX), contra = Math.abs(va) < 100 ? a < 0 : a >= 0 !== va >= 0, A = a * (contra ? 533 * (1 + 1.5 * s) : 500), B = b * 500 * (1 + 0.9 * s);
         c.vx += fx * A - fz * B; c.vz += fz * A + fx * B; c.dx = a; c.dz = b; c.tV = 0; c.sos = false;
       }
     }
     let p = ffLim(I.pi, -1, 1), y = I.de ? 0 : ffLim(I.ya, -1, 1), o = ffLim(I.ro + (I.de ? I.ya : 0), -1, 1), wp = c.wx * r[0] + c.wy * r[1] + c.wz * r[2], wy = c.wx * u[0] + c.wy * u[1] + c.wz * u[2], wr = c.wx * f[0] + c.wy * f[1] + c.wz * f[2];
     if (c.tV < FF.TVUELTA) {                                 // girando: la palanca al revés la frena
-      const freno = c.dx * p > 0 ? 1 - Math.min(1, Math.abs(p)) : 1; wp += (-c.dx * FF.WMAX * freno - wp) * (1 - Math.exp(-dt * 40)); wr += (c.dz * FF.WMAX - wr) * (1 - Math.exp(-dt * 40)); wy *= 1 - 2 * dt;
+      const cancela = c.dx * p > 0; wp -= c.dx * 224 * (cancela ? 1 - Math.min(1, Math.abs(p)) : 1) * dt; wr += c.dz * 260 * dt; if (cancela) { wp -= wp * 2.876 * dt; wy += (-y * 9.11 - wy * 1.917 * (1 - Math.abs(y))) * dt; wr += (o * 38.35 - wr * 4.794) * dt; }
       if (c.tV > 0.15 && (c.tV < 0.21 || c.vy < 0)) c.vy *= Math.pow(0.65, dt * 120);
-    } else { wp += (p * 12.46 - wp * 2.8 * (1 - Math.abs(p))) * dt; wy += (-y * 9.11 - wy * 1.89 * (1 - Math.abs(y))) * dt; wr += (o * 38.34 - wr * 4.47) * dt; }
+    } else { if (c.tV < FF.TFIJO) p = 0; wp += (p * 12.46 - wp * 2.876 * (1 - Math.abs(p))) * dt; wy += (-y * 9.11 - wy * 1.917 * (1 - Math.abs(y))) * dt; wr += (o * 38.35 - wr * 4.794) * dt; }   // tras la voltereta el cabeceo queda fijo un momento
     c.wx = r[0] * wp + u[0] * wy + f[0] * wr; c.wy = r[1] * wp + u[1] * wy + f[1] * wr; c.wz = r[2] * wp + u[2] * wy + f[2] * wr;
     if (pide && c.volcado > 0.05) { c.vy += 260; const s = Math.sign(r[1]) || 1; c.wx += f[0] * 5 * s; c.wy += f[1] * 5 * s; c.wz += f[2] * 5 * s; c.volcado = 0; }
   }
   { const w = Math.hypot(c.wx, c.wy, c.wz); if (w > FF.WMAX) { const m = FF.WMAX / w; c.wx *= m; c.wy *= m; c.wz *= m; } }
-  { const v = Math.hypot(c.vx, c.vy, c.vz); if (v > FF.VMAX) { const m = FF.VMAX / v; c.vx *= m; c.vy *= m; c.vz *= m; } c.sup = c.sup ? v > FF.SUPER - 100 : v >= FF.SUPER; }
+  { const v = Math.hypot(c.vx, c.vy, c.vz); if (v > FF.VMAX) { const m = FF.VMAX / v; c.vx *= m; c.vy *= m; c.vz *= m; } c.sup = c.sup && c.tR < 1 ? v >= FF.SUPER - 100 : v >= FF.SUPER; c.tR = c.sup ? c.tR + dt : 0; }
   c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; ffGira(c, c.wx * dt, c.wy * dt, c.wz * dt); ffEjes(c);
   const q = ffCerca(c.x, c.y, c.z);
   if (c.suelo) { if (q.d < FF.REPOSO + 9) { const e = (FF.REPOSO - q.d) * (q.d < FF.REPOSO ? 1 : 1 - Math.exp(-dt * 12)); c.x += q.x * e; c.y += q.y * e; c.z += q.z * e; } }
@@ -9240,11 +9263,11 @@ function ffRueda(b, dt) {
   const N = ffCaja(b.x, b.y, b.z);
   for (let i = 0; i < N; i++) {
     const k = ffC[i], e = FF.R - k.d; if (e <= 0) continue; b.x += k.x * e; b.y += k.y * e; b.z += k.z * e; const n = b.vx * k.x + b.vy * k.y + b.vz * k.z; if (n >= 0) continue; b.bota = Math.max(b.bota, -n);
-    let tx = b.vx - n * k.x - (b.wy * k.z - b.wz * k.y) * FF.R, ty = b.vy - n * k.y - (b.wz * k.x - b.wx * k.z) * FF.R, tz = b.vz - n * k.z - (b.wx * k.y - b.wy * k.x) * FF.R; const t = Math.hypot(tx, ty, tz), g = t > 1e-3 ? Math.min(1, 2 * -n / t) * 0.285 : 0;
-    tx *= -g; ty *= -g; tz *= -g; const re = n < -25 ? 1.6 : 1; b.vx += tx - k.x * n * re; b.vy += ty - k.y * n * re; b.vz += tz - k.z * n * re; const I = 1 / (0.4 * FF.R);
+    let tx = b.vx - n * k.x - (b.wy * k.z - b.wz * k.y) * FF.R, ty = b.vy - n * k.y - (b.wz * k.x - b.wx * k.z) * FF.R, tz = b.vz - n * k.z - (b.wx * k.y - b.wy * k.x) * FF.R; const t = Math.hypot(tx, ty, tz), re = n < -25 ? 1.6 : 1, g = t > 1e-3 ? Math.min(0.2857, 0.35 * re * -n / t) : 0;   // rueda sin resbalar o resbala: gira 6 rad/s como mucho, así que a más de 550 se va frenando
+    tx *= -g; ty *= -g; tz *= -g; b.vx += tx - k.x * n * re; b.vy += ty - k.y * n * re; b.vz += tz - k.z * n * re; const I = 1 / (0.4 * FF.R);
     b.wx -= (k.y * tz - k.z * ty) * I; b.wy -= (k.z * tx - k.x * tz) * I; b.wz -= (k.x * ty - k.y * tx) * I;
   }
-  if (b.y < FF.R + 3 && Math.abs(b.vy) < 30) { const h = Math.hypot(b.vx, b.vz); if (h > 1) { const k = Math.max(0, h - 22 * dt) / h; b.vx *= k; b.vz *= k; } }
+  const w = Math.hypot(b.wx, b.wy, b.wz); if (w > 6) { const k = 6 / w; b.wx *= k; b.wy *= k; b.wz *= k; }
 }
 function ffPega(c, b, n) {                                  // robot contra pelota. n: número de paso. Devuelve la fuerza del golpe, 0 si no hubo
   if (c.roto > 0) return 0; const { f, u, r } = c, cx = c.x + u[0] * FF.CY, cy = c.y + u[1] * FF.CY, cz = c.z + u[2] * FF.CY, X = b.x - cx, Y = b.y - cy, Z = b.z - cz; if (X * X + Y * Y + Z * Z > 34000) return 0;
@@ -9252,11 +9275,12 @@ function ffPega(c, b, n) {                                  // robot contra pelo
   let na = a - qa, nh = h - qh, nl = l - ql, d = Math.hypot(na, nh, nl); if (d >= FF.R) return 0; if (d < 1e-3) { nh = 1; na = nl = 0; d = 1; }
   na /= d; nh /= d; nl /= d; const nx = f[0] * na + u[0] * nh + r[0] * nl, ny = f[1] * na + u[1] * nh + r[1] * nl, nz = f[2] * na + u[2] * nh + r[2] * nl, e = FF.R - d; b.x += nx * e; b.y += ny * e; b.z += nz * e;
   const px = f[0] * qa + u[0] * (qh + FF.CY) + r[0] * ql, py = f[1] * qa + u[1] * (qh + FF.CY) + r[1] * ql, pz = f[2] * qa + u[2] * (qh + FF.CY) + r[2] * ql;
-  const rx = c.vx + c.wy * pz - c.wz * py - b.vx, ry = c.vy + c.wz * px - c.wx * pz - b.vy, rz = c.vz + c.wx * py - c.wy * px - b.vz, v = rx * nx + ry * ny + rz * nz, seguido = n - c.toca <= 3; c.toca = n; if (v <= 0) return 0;
+  const rx = c.vx + c.wy * pz - c.wz * py - b.vx, ry = c.vy + c.wz * px - c.wx * pz - b.vy, rz = c.vz + c.wx * py - c.wy * px - b.vz, v = rx * nx + ry * ny + rz * nz, seguido = n - c.tg <= 1; c.toca = n; if (v <= 0) return 0;
   const j = v * FF.MASA / (1 + FF.MASA); b.vx += nx * j; b.vy += ny * j; b.vz += nz * j; const g = v / (1 + FF.MASA); c.vx -= nx * g; c.vy -= ny * g; c.vz -= nz * g;
-  const tx = rx - nx * v, ty = ry - ny * v, tz = rz - nz * v; b.vx += tx * 0.12; b.vy += ty * 0.12; b.vz += tz * 0.12; b.wx += (ny * tz - nz * ty) * -0.006; b.wy += (nz * tx - nx * tz) * -0.006; b.wz += (nx * ty - ny * tx) * -0.006;
+  let tx = rx - nx * v + (b.wy * nz - b.wz * ny) * FF.R, ty = ry - ny * v + (b.wz * nx - b.wx * nz) * FF.R, tz = rz - nz * v + (b.wx * ny - b.wy * nx) * FF.R; const t = Math.hypot(tx, ty, tz), m = t > 1e-3 ? Math.min(0.273, 2 * j / t) : 0, k = -2.5 * m / FF.R;   // el robot agarra la pelota: la arrastra y la hace girar
+  tx *= m; ty *= m; tz *= m; b.vx += tx; b.vy += ty; b.vz += tz; c.vx -= tx / FF.MASA; c.vy -= ty / FF.MASA; c.vz -= tz / FF.MASA; { const q = k / (m || 1); b.wx += (ny * tz - nz * ty) * q; b.wy += (nz * tx - nx * tz) * q; b.wz += (nx * ty - ny * tx) * q; }
   const w = Math.hypot(b.wx, b.wy, b.wz); if (w > 6) { b.wx *= 6 / w; b.wy *= 6 / w; b.wz *= 6 / w; }
-  if (seguido) return 0;                                    // el golpe fuerte es solo el primer contacto; después empuja
+  if (seguido) return 0; c.tg = n;                          // el empujón extra va un paso sí y otro no
   const R = Math.min(4600, Math.hypot(rx, ry, rz)); let ex = b.x - c.x, ey = (b.y - c.y) * 0.35, ez = b.z - c.z; const q = (ex * f[0] + ey * f[1] + ez * f[2]) * 0.35; ex -= f[0] * q; ey -= f[1] * q; ez -= f[2] * q; const L = Math.hypot(ex, ey, ez) || 1, F = R * ffTabla(FF_GOLPE, R) / L;
   b.vx += ex * F; b.vy += ey * F; b.vz += ez * F; return R;
 }
@@ -9272,8 +9296,14 @@ function ffChocan(a, b) {                                   // robot contra robo
   if (m > 1e8) return 0; const e = Math.min(-m, 40) / 2; a.x -= nx * e; a.y -= ny * e; a.z -= nz * e; b.x += nx * e; b.y += ny * e; b.z += nz * e;
   const v = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny + (a.vz - b.vz) * nz; if (v <= 0) return 0;
   if (a.eq !== b.eq) for (const [A, B, s, k] of [[a, b, 1, 3], [b, a, -1, 4]]) if (A.sup && (dx * A.f[0] + dy * A.f[1] + dz * A.f[2]) * s / D > 0.6) { B.roto = FF.REVIVE; B.quema = false; return k; }
-  const j = v * 0.62; a.vx -= nx * j; a.vy -= ny * j; a.vz -= nz * j; b.vx += nx * j; b.vy += ny * j; b.vz += nz * j;
-  if (v > 500) { const q = v * 0.16, s = Math.hypot(a.vx, a.vz) < Math.hypot(b.vx, b.vz) ? b : a; s.vy += q; s.tS = 0; return 2; } return 1;
+  const j = v * 0.55; a.vx -= nx * j; a.vy -= ny * j; a.vz -= nz * j; b.vx += nx * j; b.vy += ny * j; b.vz += nz * j;
+  let r = 1;
+  for (const [A, B, s] of [[a, b, 1], [b, a, -1]]) {         // el que llega de frente empuja y levanta al otro
+    if (A.tP > 0) continue; const V = Math.hypot(A.vx + (s > 0 ? nx * j : -nx * j), A.vy + (s > 0 ? ny * j : -ny * j), A.vz + (s > 0 ? nz * j : -nz * j)) || 1, X = (A.vx + s * nx * j) / V, Y = (A.vy + s * ny * j) / V, Z = (A.vz + s * nz * j) / V, va = (X * dx + Y * dy + Z * dz) * s / D * V;
+    if (va <= Math.max(0, (B.vx - s * nx * j) * X + (B.vy - s * ny * j) * Y + (B.vz - s * nz * j) * Z) || (dx * A.f[0] + dy * A.f[1] + dz * A.f[2]) * s / D < 0.6) continue;
+    const k = ffTabla(B.suelo ? FF_TOPE : FF_TOPEA, va), q = ffTabla(FF_TOPEY, va), U = B.suelo ? B.u : [0, 1, 0]; B.vx += X * k + U[0] * q; B.vy += Y * k + U[1] * q; B.vz += Z * k + U[2] * q; A.tP = 0.25; if (va > 400) { B.tS = 0; B.suelo = false; r = 2; }
+  }
+  return r;
 }
 // ---- el mundo: 4 robots, pelota y cargas ----
 function ffMundo(eqs) { const W = { c: eqs.map(eq => Object.assign(ffRobot(), { eq })), b: ffBola(), t: FF_CARGAS.map(() => 0), n: 0, ev: [] }; ffSaca(W, 0); return W; }
@@ -9293,7 +9323,7 @@ function ffPaso(W, I, dt, fijo) {                           // un paso. I: contr
   ffRueda(b, dt); if (b.bota > 180) W.ev.push(['bota', b.bota]);
   for (let i = 0; i < C.length; i++) { const f = ffPega(C[i], b, W.n); if (f > 0) W.ev.push(['pega', i, f]); else if (C[i].toca === W.n) W.ev.push(['roza', i]); }
   }
-  for (let i = 0; i < C.length; i++) { const c = C[i]; if (c.roto > 0 || c.turbo >= 100 || c.y > 190) continue; for (let k = 0; k < FF_CARGAS.length; k++) { const q = FF_CARGAS[k]; if (W.t[k] > 0 || Math.hypot(c.x - q.x, c.z - q.z) > (q.g ? 200 : 150)) continue; W.t[k] = q.g ? 10 : 4; c.turbo = Math.min(100, c.turbo + (q.g ? 100 : 12)); W.ev.push(['carga', i, k]); } }
+  for (let i = 0; i < C.length; i++) { const c = C[i]; if (c.roto > 0 || c.turbo >= 100 || c.y > 112) continue; for (let k = 0; k < FF_CARGAS.length; k++) { const q = FF_CARGAS[k]; if (W.t[k] > 0 || Math.hypot(c.x - q.x, c.z - q.z) > (q.g ? 208 : 144)) continue; W.t[k] = q.g ? 10 : 4; c.turbo = Math.min(100, c.turbo + (q.g ? 100 : 12)); W.ev.push(['carga', i, k]); } }
 }
 const ffDentro = b => Math.abs(b.x) > FF.X + FF.R && Math.abs(b.z) < FF.GZ ? Math.sign(b.x) : 0;   // la pelota entera pasó la línea
 function ffExplota(W, x) { for (const c of W.c) { if (c.roto > 0) continue; const dx = c.x - x, dy = c.y + 60, dz = c.z, d = Math.hypot(dx, dy, dz); if (d < 2200) { const k = 1500 * (1 - d / 2200) / d; c.vx += dx * k; c.vy += dy * k + 260 * (1 - d / 2200); c.vz += dz * k; c.tS = 0; c.suelo = false; } } }
@@ -9305,7 +9335,7 @@ function ffExplota(W, x) { for (const c of W.c) { if (c.roto > 0) continue; cons
 const FF_NIVEL = {
   basic: { cada: 0.36, err: 420, gas: 0.72, turbo: 0, salta: 0, vuela: false, vuelta: 0 },
   comp: { cada: 0.2, err: 230, gas: 0.94, turbo: 0.3, salta: 1, vuela: false, vuelta: 0.35 },
-  elite: { cada: 0.05, err: 50, gas: 1, turbo: 1, salta: 1, vuela: true, vuelta: 1, fino: 0 },
+  elite: { cada: 0.2, err: 50, gas: 1, turbo: 1, salta: 1, vuela: true, vuelta: 1, fino: 0 },
 };
 const FF_PRE = { hz: 30, n: 120 };
 function ffPredice(W) {                                     // por dónde va a pasar la pelota si nadie la toca: 4 s
@@ -9405,7 +9435,7 @@ function cuerpoBalon(e, x, y, z) { e.body = world.createRigidBody(RAPIER.RigidBo
 // ---- partido ----
 function fuPone() { makeEl('balon', 0, FU.R, 0).state = 'field'; fuEstado(); fuCopia(); }
 function fuEstado() {
-  const A = active(); A.forEach((r, i) => { r.fi = i; }); const W = ffMundo(A.map(r => FU_META[r.team])), tipo = Math.floor(Math.random() * 4); ffSaca(W, tipo); FU.q = { q: [0, 0, 0, 1] }; FU.cam = [null, null]; FU.vio = null;
+  const A = active(); A.forEach((r, i) => { r.fi = i; }); const W = ffMundo(A.map(r => FU_META[r.team])), tipo = Math.floor(Math.random() * 4); ffSaca(W, tipo); FU.q = { q: [0, 0, 0, 1] }; FU.cam = [null, null]; FU.vio = null; FU.mira = [cfg.fut.pel, cfg.fut.pel]; FU.tog = [{}, {}];
   st.fu = { W, clk: FU.DUR, extra: 0, fase: 'saque', goles: { red: 0, blue: 0 }, tiros: { red: 0, blue: 0 }, paradas: { red: 0, blue: 0 }, oro: false, toque: {}, ult: null, tiro: null, te: 0, rep: false, clip: 0, lista: [], cta: 0, n: 0, mov: [], sal: [] };
   st.endgameDone = st.ultimos20 = true; for (const r of A) fuCuerpo(r);
 }
@@ -9436,16 +9466,8 @@ function fuReloj(ph) {                                       // saque, juego, go
 }
 function fuTermina(sinSonar) { st.fu.fase = 'fin'; st.t = 0; if (!sinSonar) SFX.end(); }
 // ---- cada paso ----
-function fuLee(n, K, pad, B) {                               // lo que pide una persona con su teclado o su control
-  const h = a => isHeld(a, K), fl = c => !n && modeNow() === 'one' && !!keys[c] && !Object.values(K.kb).some(v => v.includes(c)), k = { ac: (h('fwd') || fl('ArrowUp')) - (h('back') || fl('ArrowDown')), gi: (h('right') || h('turnR')) - (h('left') || h('turnL')), ro: h('f_rodaD') - h('f_rodaI') }; k.pi = -k.ac; k.sa = h('f_salta'); k.tu = h('f_turbo'); k.de = h('f_derrapa'); if (!pad) return k;
-  const libre = a => padDown(pad, B[a]) && !padSuelta[pad.index]?.has(B[a]), lx = axis(pad, 0), ly = axis(pad, 1), gat = a => libre(a) ? Math.max(0.35, pad.buttons[B[a]]?.value || 1) : 0, g = gat('f_acel') - gat('f_freno');
-  if (g) k.ac = g; if (lx) k.gi = lx; if (ly) k.pi = ly; k.ro ||= libre('f_rodaD') - libre('f_rodaI'); k.sa ||= libre('f_salta'); k.tu ||= libre('f_turbo'); k.de ||= libre('f_derrapa'); return k;
-}
-function fuEntrada(inp, crew) {                              // lo deja en los mismos cuatro ejes que ya viajan por la red
-  const k = inp.fu || {}, t = touchState; let { ac = 0, gi = 0, pi = 0, ro = 0 } = k;
-  if (!crew && touchActive()) { const m = Math.hypot(t.lx, t.ly); if (m > 0.02) { ac = t.ly < -0.45 && Math.abs(t.lx) < 0.75 ? -1 : Math.min(1, m * 1.25); gi = clamp(t.lx * 1.15, -1, 1); pi = -t.ly; } k.sa ||= !!t.btn.f_salta; k.tu ||= !!t.btn.f_turbo; k.de ||= !!t.btn.f_derrapa; }
-  inp.x = gi; inp.y = -pi; inp.turn = ac; inp.keyX = ro; inp.f_salta = !!k.sa; inp.f_turbo = !!k.tu; inp.f_derrapa = !!k.de;
-}
+// en la computadora, el ratón también sirve; sus botones se cambian en Ajustes (futbol-aj.js)
+const fuRaton = () => JG.k === 'futbol' && !!st?.fu && !tapMode() && !splitOn();
 function fuPide(r, inp) {                                    // de los controles a lo que entiende la física
   if (r === me && tapMode() && st.tapGoal && (inp.x || inp.turn || inp.f_salta)) { st.tapGoal = null; tapMarker.visible = false; }
   if (tapMode() && r === me && st.tapGoal) { const c = fuC(r), I = { ...FF_NADA }, o = ffVe(c, I, st.tapGoal.x / FF.U, st.tapGoal.z / FF.U, 1700, FF_NIVEL.comp, false); if (o.d < 160) { st.tapGoal = null; tapMarker.visible = false; } return I; }
@@ -9492,12 +9514,12 @@ function fuCopia() {                                         // del mundo del f�
   e.body.setTranslation({ x: b.x * k, y: b.y * k, z: b.z * k }, false); e.body.setRotation({ x: q[0], y: q[1], z: q[2], w: q[3] }, false); e.body.setLinvel(W.sin ? { x: 0, y: 0, z: 0 } : { x: b.vx * k, y: b.vy * k, z: b.vz * k }, false); e.mesh.visible = !W.sin;
 }
 // ---- en línea: el invitado repite los pasos que le faltan con sus propios controles ----
-const FU_R = 44;
+const FU_R = 48;
 function fuEscribe() {
   const W = st.fu.W, C = W.c, b = new ArrayBuffer(24 + C.length * FU_R + 20 + W.t.length), d = new DataView(b); let o = 24; const i16 = v => { d.setInt16(o, q16(v), true); o += 2; }, u8 = v => d.setUint8(o++, clamp(Math.round(v), 0, 255)), i8 = v => d.setInt8(o++, Math.round(clamp(v, -1, 1) * 120));
   d.setUint8(0, 1); d.setUint8(1, PHASES.indexOf(st.phase)); d.setUint16(2, net.match, true); d.setUint32(4, net.step, true); d.setFloat32(16, st.t, true); d.setFloat32(20, st.clock, true); const R = active();
   C.forEach((c, i) => { const I = R[i].fI || FF_NADA; o = 24 + i * FU_R; i16(c.x * 8); i16(c.y * 8); i16(c.z * 8); for (const v of c.q) i16(v * 32000); i16(c.vx * 12); i16(c.vy * 12); i16(c.vz * 12); i16(c.wx * 4000); i16(c.wy * 4000); i16(c.wz * 4000);
-    u8(c.turbo * 2.5); u8((c.suelo ? 1 : 0) | (c.salto ? 2 : 0) | (c.doble ? 4 : 0) | (c.sos ? 8 : 0) | (c.antes ? 16 : 0) | (c.sup ? 32 : 0) | (R[i].human ? 64 : 0) | (c.quema ? 128 : 0)); u8(c.tS * 100); u8(c.tV * 100); u8(Math.max(0, c.roto) * 80); u8(W.n - c.toca); i8(c.dx); i8(c.dz); u8(c.volcado * 100);
+    u8(c.turbo * 2.5); u8((c.suelo ? 1 : 0) | (c.salto ? 2 : 0) | (c.doble ? 4 : 0) | (c.sos ? 8 : 0) | (c.antes ? 16 : 0) | (c.sup ? 32 : 0) | (R[i].human ? 64 : 0) | (c.quema ? 128 : 0)); u8(c.tS * 100); u8(c.tV * 100); u8(Math.max(0, c.roto) * 80); u8(W.n - c.toca); i8(c.dx); i8(c.dz); u8(c.volcado * 100); u8(c.fr * 200); u8(c.tF * 200); u8(c.tR * 100); u8(W.n - c.tg);
     i8(I.ac); i8(I.gi); i8(I.pi); i8(I.ro); u8((I.sa ? 1 : 0) | (I.tu ? 2 : 0) | (I.de ? 4 : 0)); });
   o = 24 + C.length * FU_R; const B = W.b; i16(B.x * 7); i16(B.y * 7); i16(B.z * 7); i16(B.vx * 7); i16(B.vy * 7); i16(B.vz * 7); i16(B.wx * 4000); i16(B.wy * 4000); i16(B.wz * 4000); u8(W.sin ? 1 : 0); u8(FU_FASES.indexOf(st.fu.fase)); for (const t of W.t) u8(t * 25); return b;
 }
@@ -9506,7 +9528,7 @@ function fuRecibe(buf) {
   const first = net.first, ack = d.getFloat64(8, true), ph = PHASES[d.getUint8(1)], R = active(), antes = W.c.map(fuP), qa = W.c.map(c => c.q), ba = [W.b.x, W.b.y, W.b.z], rotos = W.c.map(c => c.roto > 0), sin = W.sin; net.lastH = H; net.first = false; net.snapAt = performance.now(); if (RUNNING.includes(ph)) st.phase = ph; st.t = d.getFloat32(16, true); st.clock = d.getFloat32(20, true);
   let o = 24; const i16 = k => { const v = d.getInt16(o, true) / k; o += 2; return v; }, u8 = () => d.getUint8(o++), i8 = () => d.getInt8(o++) / 120; W.n = H;
   W.c.forEach((c, i) => { o = 24 + i * FU_R; c.x = i16(8); c.y = i16(8); c.z = i16(8); const q = [i16(32000), i16(32000), i16(32000), i16(32000)], l = Math.hypot(...q) || 1; c.q = q.map(v => v / l); c.vx = i16(12); c.vy = i16(12); c.vz = i16(12); c.wx = i16(4000); c.wy = i16(4000); c.wz = i16(4000);
-    c.turbo = u8() / 2.5; const f = u8(); c.suelo = !!(f & 1); c.salto = !!(f & 2); c.doble = !!(f & 4); c.sos = !!(f & 8); c.antes = !!(f & 16); c.sup = !!(f & 32); R[i].human = !!(f & 64); c.quema = !!(f & 128); c.tS = u8() / 100; if (c.tS > 2.5) c.tS = 9; c.tV = u8() / 100; if (c.tV > 2.5) c.tV = 9; c.roto = u8() / 80; c.toca = H - u8(); c.dx = i8(); c.dz = i8(); c.volcado = u8() / 100;
+    c.turbo = u8() / 2.5; const f = u8(); c.suelo = !!(f & 1); c.salto = !!(f & 2); c.doble = !!(f & 4); c.sos = !!(f & 8); c.antes = !!(f & 16); c.sup = !!(f & 32); R[i].human = !!(f & 64); c.quema = !!(f & 128); c.tS = u8() / 100; if (c.tS > 2.5) c.tS = 9; c.tV = u8() / 100; if (c.tV > 2.5) c.tV = 9; c.roto = u8() / 80; c.toca = H - u8(); c.dx = i8(); c.dz = i8(); c.volcado = u8() / 100; c.fr = u8() / 200; c.tF = u8() / 200; c.tR = u8() / 100; c.tg = H - u8();
     const I = { ac: i8(), gi: i8(), pi: i8(), ro: i8() }, g = u8(); I.ya = I.gi; I.sa = !!(g & 1); I.tu = !!(g & 2); I.de = !!(g & 4); R[i].fI = I; ffEjes(c); });
   o = 24 + W.c.length * FU_R; const B = W.b; B.x = i16(7); B.y = i16(7); B.z = i16(7); B.vx = i16(7); B.vy = i16(7); B.vz = i16(7); B.wx = i16(4000); B.wy = i16(4000); B.wz = i16(4000); W.sin = !!u8(); F.fase = FU_FASES[u8()] || 'juego'; for (let i = 0; i < W.t.length; i++) W.t[i] = u8() / 25; W.pn = undefined;
   const a = Math.round(ack), n = ack < 0 ? 0 : clamp(net.tick - a, 0, 42); for (let k = net.tick - n; k < net.tick; k++) fuAdelanta(k);
@@ -9531,7 +9553,7 @@ function fuAjusta(O, dx, dz, P, yT, yB, asp) {               // la cámara se qu
   const L = O[1] / Math.sin(el), c = Math.cos(el) * L; camera.fov = F; camera.updateProjectionMatrix(); controls.maxDistance = L * 1.02; camera.position.set(...O); controls.target.set(O[0] + dx * c, 0, O[2] + dz * c);
 }
 function fuVista(v) {
-  controls.enabled = false; camera.up.set(0, 1, 0); camera2.up.set(0, 1, 0); camera.fov = { driver: 68, follow: 62, onboard: 74 }[v] || 45; camera.updateProjectionMatrix(); FU.cam = [null, null]; if (['driver', 'follow', 'onboard'].includes(v) || !VIEWS[v]) { camLista = true; return; }
+  controls.enabled = false; camera.up.set(0, 1, 0); camera2.up.set(0, 1, 0); camera.fov = { driver: 68 + fuLente(cfg.fut.fov) - fuLente(100), follow: 62, onboard: 74 }[v] || 45; camera.updateProjectionMatrix(); FU.cam = [null, null]; if (['driver', 'follow', 'onboard'].includes(v) || !VIEWS[v]) { camLista = true; return; }
   const H = pant().h, asp = pant().w / H, f = v === 'audience' ? 1 : viewFlip, m = document.getElementById('marcador')?.getBoundingClientRect(), yT = 1 - 2 * Math.min(m && m.height ? m.bottom + 8 : H * 0.14, H * 0.4) / H, yB = -0.96; camLista = !!(m && m.height);
   controls.enabled = true;
   if (v === 'top') { const t = Math.tan(22.5 * Math.PI / 180), D = Math.max(2 * 103 / ((yT - yB) * t), 176 / (t * asp)), z = (yT + yB) / 2 * D * t; controls.maxDistance = Math.max(330, D + 5); camera.updateProjectionMatrix(); camera.position.set(0, D, z * f + 0.01 * f); controls.target.set(0, 0, z * f); return; }
@@ -9540,27 +9562,8 @@ function fuVista(v) {
   fuAjusta(O, dx, dz, P, yT, yB, asp);
 }
 const fuNorma = v => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); }, fuMez = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
-function fuSigue(cam, r, n, dt) {                            // detrás del robot: mirando a la pelota, o hacia donde va
-  const c = fuC(r), F = st.fu, W = F?.W; if (!c || !W) return; const M = r.fv || { p: fuP(c), q: c.q }, dem = c.roto > 0, S = FU.cam[n]; let P = M.p; if (dem && S) P = S.P;
-  const bola = FU.mira[n] && !W.sin && view !== 'onboard', b = fuE()?.mesh.position, lejos = view === 'follow', alto = Math.max(lejos ? 8.4 : 5.6, Math.min(9, (r.fTop || 0) + 1.5)), dist = lejos ? 21 : 13.2, nueva = !S;
-  let U = c.suelo && !bola ? [c.nx, c.ny, c.nz] : [0, 1, 0], D; const K = nueva ? { P, D: null, U, fov: 0 } : S;
-  if (bola && b) { const x = b.x - P[0] || 0.01, z = b.z - P[2], h = Math.hypot(x, z) || 1; D = fuNorma([x, clamp((b.y - P[1]) * 0.45, -h * 0.5, h * 0.35), z]); }
-  else { const v = Math.hypot(c.vx, c.vy, c.vz), fr = [c.f[0], c.f[1], c.f[2]]; D = c.suelo ? fr : v > 300 ? fuNorma([c.vx, c.vy * 0.6, c.vz]) : K.D || fr; if (W.sin && FU.mira[n] && K.D) D = K.D; }
-  if (dem && K.D) { D = K.D; U = K.U; }
-  const kd = 1 - Math.exp(-Math.max(0, dt) * (bola ? 14 : 9)), ku = 1 - Math.exp(-Math.max(0, dt) * 7); K.D = K.D ? fuNorma(fuMez(K.D, D, kd)) : D; K.U = nueva ? U : fuNorma(fuMez(K.U, U, ku)); K.P = P; K.fov += ((c.sup ? 7 : c.quema ? 3 : 0) - K.fov) * (1 - Math.exp(-Math.max(0, dt) * 6)); FU.cam[n] = K;
-  const fv = { follow: 62, onboard: 74 }[view] || 68, fo = (cam.aspect < 1 ? fv + 8 : fv) + K.fov; if (Math.abs(cam.fov - fo) > 0.05) { cam.fov = fo; cam.updateProjectionMatrix(); }
-  if (view === 'onboard') { const u = c.u, f = c.f; cam.up.set(...u); cam.position.set(P[0] + u[0] * 4.6 + f[0] * 1.4, P[1] + u[1] * 4.6 + f[1] * 1.4, P[2] + u[2] * 4.6 + f[2] * 1.4); cam.lookAt(cam.position.x + f[0] * 30, cam.position.y + f[1] * 30, cam.position.z + f[2] * 30); return; }
-  const d = K.D, u = K.U, X = [0, 1, 2].map(i => (P[i] + u[i] * alto - d[i] * dist) / FF.U);
-  X[1] = clamp(X[1], 34, FF.H - 40);   // contra la pared sigue a la misma distancia: sale un poco de la cancha y mira a través, que por fuera las paredes no se dibujan
-  cam.up.set(...u); cam.position.set(X[0] * FF.U, X[1] * FF.U, X[2] * FF.U);
-  if (bola && b) {                                          // mira a la pelota sin sacar a tu robot de la pantalla
-    const q = cam.position, an = (x, y, z) => Math.atan2(y - q.y, Math.hypot(x - q.x, z - q.z)), yo = an(P[0], P[1] + 2, P[2]), mx = cam.fov / 2 * Math.PI / 180, a = clamp(an(b.x, b.y, b.z), yo - 0.1, yo + mx * 0.58); K.a = K.a === undefined ? a : K.a + (a - K.a) * kd;
-    cam.lookAt(q.x + d[0] / Math.hypot(d[0], d[2]) * 50, q.y + Math.tan(clamp(K.a, -1.3, 1.3)) * 50, q.z + d[2] / Math.hypot(d[0], d[2]) * 50); return;
-  }
-  K.a = undefined; const baja = bola ? 0.05 : 0.1; cam.lookAt(cam.position.x + (d[0] - u[0] * baja) * 50, cam.position.y + (d[1] - u[1] * baja) * 50, cam.position.z + (d[2] - u[2] * baja) * 50);
-}
 function fuCamara(dt) {                                      // true: ya colocó la cámara
-  if (!fuE() || !st.fu) return false; fuDibuja(dt); if (TV.modo || overlay.style.display !== 'none') { camera.up.set(0, 1, 0); if (TV.modo) return false; }
+  if (!fuE() || !st.fu) return false; fuSuelta(); fuDibuja(dt); if (TV.modo || overlay.style.display !== 'none') { camera.up.set(0, 1, 0); if (TV.modo) return false; }
   if (['driver', 'follow', 'onboard'].includes(view)) { fuSigue(camera, me, 0, dt); if (splitOn()) fuSigue(camera2, robots[1], 1, dt); fuFlecha(); return true; }
   FU.fl.hidden = true; return false;
 }
@@ -9744,6 +9747,7 @@ function fuRobot(r, p, dt) {                                 // coloca el robot 
 }
 function fuDibuja(dt) {                                      // efectos que nacen de lo que cambió, igual para el anfitrión y el invitado
   const F = st.fu, W = F.W, V = FU.vio ||= { roto: W.c.map(c => c.roto > 0), sin: W.sin }, A = active(), t = performance.now() / 1000;
+  fuSiente(V, W);
   W.c.forEach((c, i) => { const q = c.roto > 0; if (q && !V.roto[i]) { const p = V.p?.[i] || fuP(c); fuEstalla(p[0], p[1] + 2.5, p[2], A[i].team, 1); } V.roto[i] = q; }); V.p = W.c.map(fuP);
   if (W.sin && !V.sin) { const s = Math.sign(W.b.x) || 1; fuEstalla(W.b.x * FF.U, W.b.y * FF.U, W.b.z * FF.U, s > 0 ? 'red' : 'blue', 2.2); } V.sin = W.sin;
   FU.cargas.forEach((c, i) => { const on = !(W.t[i] > 0); if (c.l.visible !== on) { c.l.visible = on; if (c.a) c.a.visible = on; } if (on && c.q.g) { c.l.rotation.y = t * 1.6; c.l.position.y = 5.2 + Math.sin(t * 2.2 + i) * 0.5; } });
@@ -9756,7 +9760,7 @@ function fuDibuja(dt) {                                      // efectos que nace
 function fuTanque(n, c) {                                    // cuánto turbo queda
   const e = $('fuT' + n), v = c ? Math.round(c.turbo) : -1; if (e.v === v) return; e.v = v; e.hidden = v < 0; if (v < 0) return; e.querySelector('b').textContent = v; e.style.setProperty('--v', v / 100); e.classList.toggle('poco', v < 12);
 }
-function fuTecla(a, n) { if (a === 'f_cam') { FU.mira[n] = !FU.mira[n]; toast(FU.mira[n] ? 'Camera: follows the ball' : 'Camera: looks ahead'); } else if (a === 'f_vista') setView(VIEW_ORDER[(VIEW_ORDER.indexOf(view) + 1) % VIEW_ORDER.length]); }
+function fuTecla(a, n) { if (a === 'f_cam') { if (cfg.fut.mCam === 'man') return; FU.mira[n] = !FU.mira[n]; toast(FU.mira[n] ? 'Camera: follows the ball' : 'Camera: looks ahead'); } else if (a === 'f_vista') setView(VIEW_ORDER[(VIEW_ORDER.indexOf(view) + 1) % VIEW_ORDER.length]); }
 function fuLugar() {                                         // la luz cubre la cancha grande; la cancha cambia y hay que repetirlo
   const g = sun.shadow.camera, L = JG.luz || 108; if (g.right !== L) { Object.assign(g, { left: -L, right: L, top: L, bottom: -L }); g.updateProjectionMatrix(); }
   lampara.shadow.focus = JG.luz ? 1 : 0.68; if (JG.luz) lampara.angle = Math.max(lampara.angle, 0.74); else lampara.angle = LU.ang;
@@ -9776,6 +9780,172 @@ JUEGOS.futbol = { gran: 1,
   pone: fuPone, estado: fuEstado, inicio: fuInicio, reloj: fuReloj, ultimo() {}, viste: fuViste, propio: fuMueve, invitado: fuInvitado, escribe: fuEscribe, recibe: fuRecibe, lee: fuLee, entrada: fuEntrada, tecla: fuTecla, parte: true,
   cuenta: () => null, puntos: fuPuntos, marcador: fuMarcador, sub: fuSub, fin: () => fuFin(), vista: fuVista, camara: fuCamara, repite: fuRepite, dibuja: fuRobot, toca() {}, meta: fuMeta,
 };
+
+// =====================================================================
+// Fútbol: ajustes propios (palancas, ratón, teclas, pantalla táctil y cámara). Se guardan en cfg.fut y no tocan BIOBUZZ.
+// Los de fábrica dejan todo como estaba. La física y la red no cambian: aquí solo se decide qué se le pide al robot
+// =====================================================================
+// número: [de fábrica, mínimo, máximo, paso]. Lista: opciones, la primera es la de fábrica
+const FU_OP = {
+  dist: [290, 150, 600, 10], alto: [120, 60, 300, 10], ang: [-6, -20, 4, 1], fov: [100, 70, 120, 1], rig: [1, 0, 1, 0.05], vel: [1, 0.3, 2, 0.05], vCam: [1, 0.3, 3, 0.1], pel: true, abre: true,
+  palanca: ['izq', 'der'], acel: ['gat', 'pal'], giro: [1, 0.5, 3, 0.05], aire: [1, 0.5, 3, 0.05], zona: [clamp(+cfg.deadzone || 0.1, 0.02, 0.35), 0.02, 0.35, 0.01], curva: [0, 0, 1, 0.05], volt: [0.5, 0.2, 0.95, 0.05], mirar: true, invAire: false, vibra: [0, 0, 1, 0.1],
+  raton: ['no', 'cam', 'aire'], ratonS: [1, 0.2, 3, 0.1], suav: [0, 0, 1, 0.05], mTurbo: ['man', 'toq'], mDerr: ['man', 'toq'], mCam: ['toq', 'man'], tBot: [1, 0.7, 1.5, 0.05], tOpa: [1, 0.3, 1, 0.05],
+};
+const fuDe = k => { const o = FU_OP[k]; return !Array.isArray(o) ? o : o[0]; };
+cfg.fut = (g => { const r = {}; for (const k in FU_OP) { const o = FU_OP[k], v = g[k]; r[k] = !Array.isArray(o) ? typeof v === 'boolean' ? v : o : typeof o[0] === 'string' ? o.includes(v) ? v : o[0] : Number.isFinite(v) ? clamp(v, o[1], o[2]) : o[0]; }
+  r.bot = {}; for (const a of ['f_salta', 'f_turbo', 'f_derrapa', 'f_cam']) { const b = g.bot?.[a]; if (b && [b.x, b.y, b.s].every(Number.isFinite)) r.bot[a] = { x: clamp(b.x, -3, 3), y: clamp(b.y, -3, 3), s: clamp(b.s, 0.6, 2) }; } return r; })(cfg.fut && typeof cfg.fut === 'object' ? cfg.fut : {});
+FU.ojo = [0, 1].map(() => ({ x: 0, y: 0, atras: false, yaw: 0, pit: 0, tm: 0 })); FU.te = [0, 1].map(() => ({ gi: 0, pi: 0, ro: 0 })); FU.tog = [{}, {}]; FU.rat = { x: 0, y: 0 };
+const fuLente = h => 360 / Math.PI * Math.atan(Math.tan(h * Math.PI / 360) * 9 / 16);   // de campo de visión horizontal (en 16:9) al vertical que usa la cámara
+// ---- ratón: sus botones son teclas más (Mouse0…4); al moverlo puede girar la cámara o dirigir el robot en el aire ----
+const fuVivo = () => !!st && RUNNING.includes(st.phase) && !paused && !menuUp() && !TV.modo, fuPreso = () => document.pointerLockElement === canvas;
+canvas.addEventListener('mousedown', e => {
+  if (!fuRaton() || e.sourceCapabilities?.firesTouchEvents) return; const c = 'Mouse' + e.button; if (e.button > 2) e.preventDefault(); keys[c] = true; if (!fuVivo()) return;
+  if (cfg.fut.raton !== 'no' && !fuPreso()) try { canvas.requestPointerLock()?.catch?.(() => {}); } catch {}
+  const K = kbSetOf(0); if (K) for (const [a] of ACTIONS) if (esF(a) && K.kb[a].includes(c)) pressOnce(a, 0);
+});
+addEventListener('mouseup', e => { const c = 'Mouse' + e.button; if (keys[c]) { keys[c] = false; if (e.button > 2) e.preventDefault(); } });
+canvas.addEventListener('contextmenu', e => { if (fuRaton()) e.preventDefault(); });
+document.addEventListener('mousemove', e => {
+  if (!fuPreso() || !fuVivo()) return; const s = cfg.fut.ratonS * 0.0024, q = FU.ojo[0];
+  if (cfg.fut.raton === 'cam') { q.yaw = clamp(q.yaw + e.movementX * s, -Math.PI, Math.PI); q.pit = clamp(q.pit - e.movementY * s * 0.7, -0.45, 0.45); q.tm = performance.now(); }
+  else if (cfg.fut.raton === 'aire') { FU.rat.x = clamp(FU.rat.x + e.movementX * s * 5, -1, 1); FU.rat.y = clamp(FU.rat.y + e.movementY * s * 5, -1, 1); }
+});
+document.addEventListener('pointerlockchange', () => { if (!fuPreso() && FU.suelta !== true && JG.k === 'futbol' && fuVivo()) togglePause(); FU.suelta = false; });   // Esc suelta el ratón y también pausa
+function fuSuelta() { if (fuPreso() && (!fuVivo() || overlay.style.display !== 'none')) { FU.suelta = true; document.exitPointerLock(); } }
+// ---- lo que pide una persona con su teclado, su ratón o su control ----
+function fuLee(n, K, pad, B, dt = 1 / 60) {
+  const O = cfg.fut, h = a => isHeld(a, K), fl = c => !n && modeNow() === 'one' && !!keys[c] && !Object.values(K.kb).some(v => v.includes(c)), q = FU.ojo[n], c = st?.fu && fuC(n && coop() ? robots[1] : me), vuela = !!c && !c.suelo, r = n ? null : FU.rat;
+  const k = { ac: (h('fwd') || fl('ArrowUp')) - (h('back') || fl('ArrowDown')), gi: (h('right') || h('turnR')) - (h('left') || h('turnL')), ro: h('f_rodaD') - h('f_rodaI') }; k.pi = h('f_narizB') - h('f_narizA') || -k.ac;
+  if (O.suav) { const s = FU.te[n], p = dt / (O.suav * 0.35); for (const e of ['gi', 'pi', 'ro']) { const t = k[e]; if (s[e] * t <= 0) s[e] = 0; k[e] = s[e] = Math.abs(t) < Math.abs(s[e]) ? t : s[e] + clamp(t - s[e], -p, p); } }
+  k.sa = h('f_salta'); k.tu = h('f_turbo'); k.de = h('f_derrapa'); k.mi = h('f_cam'); k.ai = h('f_aire'); q.atras = h('f_atras'); q.x = q.y = 0;
+  if (r && (r.x || r.y)) { const z = Math.exp(-dt * 9); r.x *= z; r.y *= z; if (Math.abs(r.x) + Math.abs(r.y) < 0.01) r.x = r.y = 0; if (vuela && O.raton === 'aire') { k.gi = clamp(k.gi + r.x, -1, 1); k.pi = clamp(k.pi + r.y * (O.invAire ? -1 : 1), -1, 1); } }
+  if (!pad) return k;
+  const libre = a => padDown(pad, B[a]) && !padSuelta[pad.index]?.has(B[a]), recta = i => { axis(pad, i); const a = axisOf(pad)[i], v = pad.axes[i] || 0, d = O.zona; if (!a || a.trigger || !a.armed || Math.abs(v) <= d || Math.abs(v - a.c) <= Math.min(d, 0.08)) return 0; const x = Math.min(1, (Math.abs(v) - d) / (0.96 - d)); return Math.sign(v) * (x + (x * x * x - x) * O.curva); };
+  const izq = O.palanca !== 'der', lx = recta(izq ? 0 : 2), ly = recta(izq ? 1 : 3), gat = a => libre(a) ? Math.max(0.35, pad.buttons[B[a]]?.value || 1) : 0, g = gat('f_acel') - gat('f_freno'), nz = libre('f_narizB') - libre('f_narizA');
+  if (g) k.ac = g; else if (O.acel === 'pal' && ly && !vuela) k.ac = clamp(-ly * 1.15, -1, 1);
+  if (lx) k.gi = clamp(lx * (vuela ? O.aire : O.giro), -1, 1); if (nz) k.pi = nz; else if (ly) k.pi = clamp(ly * O.aire, -1, 1) * (O.invAire && vuela ? k.inv = -1 : 1);
+  if (O.mirar) { q.x = recta(izq ? 2 : 0); q.y = recta(izq ? 3 : 1); }
+  k.ro ||= libre('f_rodaD') - libre('f_rodaI'); k.sa ||= libre('f_salta'); k.tu ||= libre('f_turbo'); k.de ||= libre('f_derrapa'); k.mi ||= libre('f_cam'); k.ai ||= libre('f_aire'); q.atras ||= libre('f_atras'); return k;
+}
+function fuEntrada(inp, crew) {                              // lo deja en los mismos cuatro ejes que ya viajan por la red
+  const k = inp.fu || {}, t = touchState, O = cfg.fut, n = crew ? 1 : 0, T = FU.tog[n], c = st?.fu && fuC(crew && coop() ? robots[1] : me), vuela = !!c && !c.suelo, ya = performance.now(); let { ac = 0, gi = 0, pi = 0, ro = 0, sa, tu, de, mi } = k;
+  if (!crew && touchActive()) { const m = Math.hypot(t.lx, t.ly); if (m > 0.02) { ac = t.ly < -0.45 && Math.abs(t.lx) < 0.75 ? -1 : Math.min(1, m * 1.25); gi = clamp(t.lx * 1.15, -1, 1); pi = -t.ly; } sa ||= !!t.btn.f_salta; tu ||= !!t.btn.f_turbo; de ||= !!t.btn.f_derrapa; mi ||= !!t.btn.f_cam; }
+  const toca = (e, v, m) => { if (m !== 'toq') { T[e] = T['r' + e] = false; return !!v; } if (v && !T['r' + e]) T[e] = !T[e]; T['r' + e] = !!v; return !!T[e]; };   // «un toque»: se queda encendido hasta el siguiente
+  tu = toca('imp', tu, O.mTurbo); de = toca('der', de, O.mDerr); if (O.mTurbo === 'toq' && !(c?.turbo > 0)) T.imp = false;
+  if (O.mCam === 'man' && st?.fu) FU.mira[n] = mi ? !O.pel : O.pel;
+  if (k.ai && vuela) { ro = clamp(ro + gi, -1, 1); gi = 0; }
+  if (sa && !T.sa && vuela) T.v = ya + 60; T.sa = !!sa;
+  if (ya < T.v && (O.volt !== 0.5 || k.inv)) { if (k.inv) pi = -pi; const s = Math.abs(gi) + Math.abs(pi) + Math.abs(ro); if (s < O.volt) gi = pi = ro = 0; else if (s < 0.51) { const f = 0.52 / s; gi *= f; pi *= f; ro *= f; } }   // con cuánta palanca el segundo salto es voltereta
+  inp.x = gi; inp.y = -pi; inp.turn = ac; inp.keyX = ro; inp.f_salta = !!sa; inp.f_turbo = !!tu; inp.f_derrapa = !!de;
+}
+// ---- cámara: o = { c: robot, W: mundo, p: dónde se dibuja, b: pelota, mira, top: alto del robot, v: vista, gira: hacia dónde mira, pit } ----
+const fuRodea = (d, u, a) => { const c = Math.cos(a), s = Math.sin(a), k = (d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) * (1 - c); return [d[0] * c + (d[1] * u[2] - d[2] * u[1]) * s + u[0] * k, d[1] * c + (d[2] * u[0] - d[0] * u[2]) * s + u[1] * k, d[2] * c + (d[0] * u[1] - d[1] * u[0]) * s + u[2] * k]; };
+function fuGira(n) { const q = FU.ojo[n], m = Math.hypot(q.x, q.y); return q.atras ? Math.PI : m > 0.03 ? Math.atan2(q.x, -q.y) * Math.min(1, m) : q.yaw; }   // la palanca de la cámara: miras hacia donde la empujas
+function fuOjo(cam, o, S, dt) {                              // detrás del robot: mirando a la pelota, o hacia donde va
+  const { c, W, b } = o, O = cfg.fut, U0 = FF.U, dem = c.roto > 0, P = dem && S ? S.P : o.p, bola = o.mira && !W.sin && o.v !== 'onboard', lejos = o.v === 'follow', v = Math.hypot(c.vx, c.vy, c.vz), nueva = !S; dt = Math.max(0, dt);
+  const base = O.alto * U0 * (lejos ? 1.5 : 1), alto = base + Math.max(0, Math.min(9, o.top + 1.5) - (lejos ? 8.4 : 5.6)), dist = O.dist * U0 * (lejos ? 1.6 : 1) * (1 + (1 - O.rig) * 0.5 * Math.min(1, v / 2300));
+  let U = c.suelo && !bola ? [c.nx, c.ny, c.nz] : [0, 1, 0], D; const K = nueva ? { P, D: null, U, fov: 0, g: 0, tc: 0, mira: o.mira } : S;
+  if (bola && b) { const x = b.x - P[0] || 0.01, z = b.z - P[2], h = Math.hypot(x, z) || 1; D = fuNorma([x, clamp((b.y - P[1]) * 0.45, -h * 0.5, h * 0.35), z]); }
+  else { const fr = [c.f[0], c.f[1], c.f[2]]; D = c.suelo ? fr : v > 300 ? fuNorma([c.vx, c.vy * 0.6, c.vz]) : K.D || fr; if (W.sin && o.mira && K.D) D = K.D; }
+  if (dem && K.D) { D = K.D; U = K.U; }
+  if (K.mira !== o.mira) { K.mira = o.mira; K.tc = 0.7; } K.tc = Math.max(0, K.tc - dt); const ve = O.vel * (K.tc ? O.vCam : 1);
+  const kd = 1 - Math.exp(-dt * (bola ? 14 : 9) * ve), ku = 1 - Math.exp(-dt * 7 * ve); K.D = K.D ? fuNorma(fuMez(K.D, D, kd)) : D; K.U = nueva ? U : fuNorma(fuMez(K.U, U, ku)); K.P = P;
+  K.fov += ((O.abre ? c.sup ? 7 : c.quema ? 3 : 0 : 0) - K.fov) * (1 - Math.exp(-dt * 6)); const dg = (o.gira || 0) - K.g; K.g += (Math.abs(dg) > Math.PI ? dg - Math.sign(dg) * 2 * Math.PI : dg) * (1 - Math.exp(-dt * 13 * O.vel)); if (Math.abs(K.g) > Math.PI) K.g -= Math.sign(K.g) * 2 * Math.PI; if (Math.abs(K.g) < 1e-4) K.g = 0;
+  const fv = ({ follow: 62, onboard: 74 }[o.v] || 68) + fuLente(O.fov) - fuLente(100), fo = (cam.aspect < 1 ? fv + 8 : fv) + K.fov; if (Math.abs(cam.fov - fo) > 0.05) { cam.fov = fo; cam.updateProjectionMatrix(); }
+  if (o.v === 'onboard') { const u = c.u, f = K.g ? fuRodea(c.f, u, K.g) : c.f; cam.up.set(...u); cam.position.set(P[0] + u[0] * 4.6 + f[0] * 1.4, P[1] + u[1] * 4.6 + f[1] * 1.4, P[2] + u[2] * 4.6 + f[2] * 1.4); cam.lookAt(cam.position.x + f[0] * 30, cam.position.y + f[1] * 30, cam.position.z + f[2] * 30); return K; }
+  const u = K.U, d = K.g ? fuRodea(K.D, u, K.g) : K.D, X = [0, 1, 2].map(i => (P[i] + u[i] * alto - d[i] * dist) / U0), of = (O.ang + 6) * Math.PI / 180 + (o.pit || 0);
+  X[1] = clamp(X[1], 34, FF.H - 40);   // contra la pared sigue a la misma distancia: sale un poco de la cancha y mira a través, que por fuera las paredes no se dibujan
+  cam.up.set(...u); cam.position.set(X[0] * U0, X[1] * U0, X[2] * U0);
+  if (bola && b) {                                          // mira a la pelota sin sacar a tu robot de la pantalla
+    const e = cam.position, l = Math.hypot(d[0], d[2]) || 1, an = (x, y, z) => Math.atan2(y - e.y, Math.hypot(x - e.x, z - e.z)), yo = an(P[0], P[1] + 2, P[2]), mx = cam.fov / 2 * Math.PI / 180, w = Math.min(1, Math.abs(K.g) / 0.6); let a = clamp(an(b.x, b.y, b.z) + of, yo - 0.1 + Math.max(-mx * 0.5, Math.min(0, of)), yo + mx * 0.58); if (w) a += (Math.atan2(d[1] - 0.1, l) + of - a) * w;
+    K.a = K.a === undefined ? a : K.a + (a - K.a) * kd; cam.lookAt(e.x + d[0] / l * 50, e.y + Math.tan(clamp(K.a, -1.3, 1.3)) * 50, e.z + d[2] / l * 50); return K;
+  }
+  K.a = undefined; const baja = 0.1 - Math.tan(of); cam.lookAt(cam.position.x + (d[0] - u[0] * baja) * 50, cam.position.y + (d[1] - u[1] * baja) * 50, cam.position.z + (d[2] - u[2] * baja) * 50); return K;
+}
+function fuSigue(cam, r, n, dt) {
+  const c = fuC(r), W = st.fu?.W; if (!c || !W) return; const q = FU.ojo[n]; if (q.yaw || q.pit) { if (performance.now() - q.tm > 1100) { const z = Math.exp(-dt * 5); q.yaw = Math.abs(q.yaw * z) < 0.003 ? 0 : q.yaw * z; q.pit = Math.abs(q.pit * z) < 0.003 ? 0 : q.pit * z; } }
+  FU.cam[n] = fuOjo(cam, { c, W, p: r.fv?.p || fuP(c), b: fuE()?.mesh.position, mira: FU.mira[n], top: r.fTop || 0, v: view, gira: fuGira(n), pit: q.pit }, FU.cam[n], dt);
+}
+// ---- vibración del control: golpes, goles y cuando te rompen ----
+function fuVibra(n, f, ms) { const p = padOf(n), a = p?.vibrationActuator; if (a?.playEffect && cfg.fut.vibra) a.playEffect('dual-rumble', { duration: ms, strongMagnitude: Math.min(1, f * cfg.fut.vibra), weakMagnitude: Math.min(1, f * 0.8 * cfg.fut.vibra) }).catch(() => {}); }
+function fuSiente(V, W) {
+  const b = W.b, a = V.bv, g = a && Math.hypot(b.vx - a[0], b.vy - a[1], b.vz - a[2]); V.bv = [b.vx, b.vy, b.vz]; if (!cfg.fut.vibra || !fuVivo()) return;
+  [me, coop() ? robots[1] : null].forEach((r, n) => { const c = r && (n || net.mine) && fuC(r); if (!c) return; if (W.sin && !V.sin) fuVibra(n, 1, 420); else if (c.roto > 0 && !V.roto[r.fi]) fuVibra(n, 1, 320); else if (g > 250 && !W.sin && Math.hypot(b.x - c.x, b.y - c.y, b.z - c.z) < 260) fuVibra(n, 0.25 + g / 2600, 90 + g / 20); });
+}
+// ---- vista previa de la cámara: un robot juega solo en la cancha de verdad, visto como lo verás tú ----
+function fuVtArma() {
+  if (!FU.g) { FU.g = fuCancha(); FU.g.visible = false; } const G = new THREE.Group(), b = mallaBalon(); b.scale.setScalar(FU.R); b.castShadow = !/low|min/.test(cfg.gfx); G.visible = false; G.add(b); scene.add(G);
+  return { G, b, r: new THREE.Group(), cam: new THREE.PerspectiveCamera(68, 1, 0.5, 2500), W: ffMundo([1]), q: { q: [0, 0, 0, 1] }, S: null, acc: 0, t: 0, ts: 0, vio: 0, key: '' };
+}
+function fuVitrina() {
+  const V = FU.vt ||= fuVtArma(), W = V.W, c = W.c[0], w = pant().w, h = pant().h, now = performance.now(), nueva = now - V.vio > 500, dt = nueva ? 0 : Math.min(0.05, (now - V.vio) / 1000); V.vio = now; if (nueva) { V.S = null; V.mira = cfg.fut.pel; V.t = 0; }
+  const dk = designFor(cfg.design) || DESIGNS.turret, L = cleanTeam(cfg.team), lk = dk.style || styleFor(levelOf(cfg.robot), true), key = modelKey(dk.key, lk, L, 'red') + L.n;
+  if (key !== V.key) { V.key = key; V.m?.soltar(); V.r.clear(); V.m = robotModel(dk.key, lk, L, 'red'); V.r.add(V.m.root); V.G.add(V.r); const k = FF.HX * FF.U / dk.half; V.r.scale.setScalar(k); V.r.position.set(0, 0, 0); V.r.quaternion.identity(); V.r.updateMatrixWorld(true); V.top = new THREE.Box3().setFromObject(V.r).max.y; }
+  V.acc += dt; while (V.acc >= DT) { V.acc -= DT; ffPaso(W, [V.ts > 0 ? FF_NADA : ffPiensa(W, 0, 'comp', { mano: [], saque: false })], DT, V.ts > 0); if (V.ts > 0) V.ts -= DT; ffGira(V.q, W.b.wx * DT, W.b.wy * DT, W.b.wz * DT); if (ffDentro(W.b)) { ffSaca(W, Math.floor(Math.random() * 4)); V.S = null; V.ts = 0.8; } if (c.turbo < 20) c.turbo = 60; }
+  V.t += dt; if (V.t > 6) { V.t = 0; V.mira = !V.mira; } const P = fuP(c); V.r.position.set(...P); V.r.quaternion.set(...c.q); V.b.position.set(W.b.x * FF.U, W.b.y * FF.U, W.b.z * FF.U); V.b.quaternion.set(...V.q.q);
+  // el recuadro tiene la forma de tu pantalla: lo de afuera es lo que no se alcanza a ver jugando
+  const pie = mnParada(), z = pie ? [w * 0.03, 128, w * 0.94, h * 0.38 - 136] : w > 900 ? [w * 0.485, h * 0.2, w * 0.49, h * 0.66] : [w * 0.6, h * 0.24, w * 0.38, h * 0.62], e = Math.min(z[2] / w, z[3] / h), fw = w * e, fh = h * e, x0 = z[0] + (z[2] - fw) / 2, y0 = z[1] + (z[3] - fh) / 2, M = $('fuMarco'), K = V.cam;
+  const est = `${Math.round(x0)}px,${Math.round(y0)}px,${Math.round(fw)}px,${Math.round(fh)}px`; if (V.est !== est) { V.est = est; Object.assign(M.style, { left: x0 + 'px', top: y0 + 'px', width: fw + 'px', height: fh + 'px' }); } const tx = V.mira ? 'Watching the ball' : 'Looking ahead'; if (M.firstChild.textContent !== tx) M.firstChild.textContent = tx;
+  K.aspect = w / h; K.setViewOffset(fw, fh, -x0, -y0, w, h); V.S = fuOjo(K, { c, W, p: P, b: V.b.position, mira: V.mira, top: V.top, v: 'driver', gira: 0 }, V.S, nueva ? 1 : dt);
+  const F = FU.g.visible, oc = [fieldScene, heroe.g, tapMarker, FU.aro, ...releaseMarkers, ...arcs.flatMap(a => [a.dots, a.end]), ...robots.map(r => r.mesh), ...els.map(q => q.mesh)].filter(m => m?.visible); for (const m of oc) m.visible = false; FU.g.visible = V.G.visible = true;
+  let n = 0; for (const [x, y, g, r] of [[V.b.position.x, Math.max(0, V.b.position.y - FU.R), V.b.position.z, FU.R * 2.5], [P[0], P[1], P[2], 8.5]]) { const k = r * (1 - Math.min(0.75, y / 60)); FU.som.setMatrixAt(n++, fuM.makeScale(k, 1, k).setPosition(x, 0.22, g)); } FU.som.count = n; FU.som.instanceMatrix.needsUpdate = true; FU.ped.count = 0;
+  try { pinta(K); } finally { for (const m of oc) m.visible = true; FU.g.visible = F; V.G.visible = false; }
+}
+// ---- pantalla de ajustes ----
+const FU_PCT = v => Math.round(v * 100) + '%', FU_CAMPO = {
+  dist: ['Distance', String], alto: ['Height', String], ang: ['Angle', v => v + '°'], fov: ['Field of view', v => v + '°'], rig: ['Stiffness: stays close at speed', FU_PCT], vel: ['Turning speed', FU_PCT], vCam: ['Speed switching between ball and front', FU_PCT], pel: ['Start with the ball camera on'], abre: ['Widen the view when boosting'],
+  palanca: ['Stick for driving', { izq: 'Left', der: 'Right' }], acel: ['Accelerate with', { gat: 'Triggers', pal: 'Triggers or stick' }], giro: ['Ground sensitivity', FU_PCT], aire: ['Air sensitivity', FU_PCT], zona: ['Dead zone', FU_PCT], curva: ['Smoothness near the center', FU_PCT], volt: ['How far to push for a flip', FU_PCT], mirar: ['The other stick moves the camera'], invAire: ['Invert up and down in the air'], vibra: ['Vibration', v => v ? FU_PCT(v) : 'No'],
+  raton: ['Moving the mouse', { no: 'Nothing', cam: 'Turns the camera', aire: 'Steers in the air' }], ratonS: ['Mouse sensitivity', FU_PCT], suav: ['Key smoothing', FU_PCT], mTurbo: ['Boost', { man: 'Hold', toq: 'Toggle' }], mDerr: ['Drift', { man: 'Hold', toq: 'Toggle' }], mCam: ['Ball camera', { toq: 'Toggle', man: 'Hold' }], tBot: ['Button size', FU_PCT], tOpa: ['Opacity', FU_PCT],
+};
+const FU_VISTAS = [['Default', { dist: 290, alto: 120, ang: -6, fov: 100, rig: 1, vel: 1, vCam: 1 }], ['Close', { dist: 240, alto: 120, ang: -6, fov: 100, rig: 1, vel: 1, vCam: 1 }], ['Wide', { dist: 360, alto: 150, ang: -8, fov: 110, rig: 0.8, vel: 0.9, vCam: 1 }], ['Competitive', { dist: 270, alto: 110, ang: -4, fov: 110, rig: 0.45, vel: 1.5, vCam: 1.4 }]];
+const fuVes = []; let fuNum = 0;
+function fuVe() { for (const f of fuVes) f(); document.querySelectorAll('#fuVistas button').forEach((b, i) => { const s = Object.entries(FU_VISTAS[i][1]).every(([k, v]) => Math.abs(cfg.fut[k] - v) < 1e-6); b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); }); }
+function fuPonAj(k, v) { cfg.fut[k] = v; saveCfg(); if (k === 'pel') FU.mira = [v, v]; fuVe(); fuBotones(); if (k === 'palanca' || k === 'mirar') mnTeclas(); }
+function fuFila(k) {
+  const [t, m] = FU_CAMPO[k], o = FU_OP[k], id = 'fu' + ++fuNum + k;
+  if (typeof o === 'boolean') { const l = crEl('label', 'check'), i = crEl('input'); i.type = 'checkbox'; i.id = id; l.append(i, ' ' + t); i.onchange = () => fuPonAj(k, i.checked); fuVes.push(() => { i.checked = cfg.fut[k]; }); return l; }
+  const d = crEl('div', 'field'), l = crEl('label', '', t); l.htmlFor = id; d.append(l);
+  if (typeof o[0] === 'string') { const s = crEl('select'); s.id = id; for (const v of o) { const q = crEl('option', '', m[v]); q.value = v; s.append(q); } s.onchange = () => fuPonAj(k, s.value); fuVes.push(() => { s.value = cfg.fut[k]; }); d.append(s); return d; }
+  const i = crEl('input'), u = crEl('output'); Object.assign(i, { type: 'range', id, min: o[1], max: o[2], step: o[3] }); i.oninput = () => fuPonAj(k, +(+i.value).toFixed(3)); fuVes.push(() => { i.value = cfg.fut[k]; u.textContent = m(cfg.fut[k]); }); d.append(i, u); return d;
+}
+function fuGrupo(L, extra = []) { const b = crEl('button', 'fuDeFab', 'Reset to defaults'); b.onclick = () => { for (const k of L) cfg.fut[k] = fuDe(k); if (L.includes('tBot')) cfg.fut.bot = {}; if (L.includes('pel')) FU.mira = [true, true]; saveCfg(); fuVe(); fuBotones(); mnTeclas(); }; const g = crEl('div', 'soloFut'); g.append(...L.map(fuFila), ...extra, b); return g; }
+function fuAjustes(kb, pad, tac) {                           // se llama una vez, cuando menus.js acomoda la página
+  const C = $('fuCamG'), v = crEl('div', 'seg'); v.id = 'fuVistas'; v.append(...FU_VISTAS.map(([t, o]) => { const b = crEl('button', '', t); b.onclick = () => { Object.assign(cfg.fut, o); saveCfg(); fuVe(); }; return b; })); const g = fuGrupo(['dist', 'alto', 'ang', 'fov', 'rig', 'vel', 'vCam', 'pel', 'abre']); g.classList.remove('soloFut'); g.lastChild.remove(); C.append(v, g);
+  const M = crEl('div'); M.id = 'fuMarco'; M.append(crEl('span')); $('panel').before(M);
+  kb.append(fuGrupo(['raton', 'ratonS', 'mTurbo', 'mDerr', 'mCam', 'suav']));
+  for (const id of ['deadzone', 'stickCurve', 'invertY']) $(id).closest('.field, .check').classList.add('soloBio'); $('padStatus').nextElementSibling.classList.add('soloBio');
+  pad.append(fuGrupo(['palanca', 'mirar', 'acel', 'invAire', 'giro', 'aire', 'zona', 'curva', 'volt', 'vibra', 'mTurbo', 'mDerr', 'mCam']));
+  const a = crEl('button', 'mnOtro', 'Move the buttons'); a.id = 'fuAcoB'; a.onclick = fuAcomoda; a.hidden = !tel; tac.append(fuGrupo(['tBot', 'tOpa', 'mTurbo', 'mDerr'], [a])); fuVe(); fuBotones();
+}
+// restablecer las teclas de un juego sin tocar las del otro. A lo del fútbol se le quita lo que choque con las teclas compartidas
+function fuSolo(antes, nuevo, soloFut) {
+  if (!antes) return nuevo; for (const [a] of ACTIONS) if (esF(a) !== soloFut) { nuevo.kb[a] = [...antes.kb[a]]; nuevo.pad[a] = antes.pad[a]; }
+  for (const [a] of ACTIONS) if (esF(a)) for (const [b] of ACTIONS) if (!esF(b)) { if (chocaT(a, b, true)) nuevo.kb[a] = nuevo.kb[a].map(c => c && nuevo.kb[b].includes(c) ? null : c); if (nuevo.pad[a] !== null && chocaT(a, b) && nuevo.pad[a] === nuevo.pad[b]) nuevo.pad[a] = null; } return nuevo;
+}
+// asignar un botón del ratón: con el derecho, el central o los laterales en cualquier parte; con el izquierdo, sobre la misma casilla
+let fuTraga = false;
+addEventListener('pointerdown', e => {
+  fuTraga = false; if (!capture || capture.dev !== 'kb' || !esF(capture.action) || editN || e.pointerType !== 'mouse') return; const mia = e.target === capture.el || e.target.closest?.('.tfila')?.dataset.f === 'kb' + capture.slot; if (e.button === 0 && !mia) return;
+  e.preventDefault(); e.stopImmediatePropagation(); fuTraga = true; finishCapture('Mouse' + e.button);
+}, true);
+for (const t of ['click', 'contextmenu', 'auxclick', 'mouseup']) addEventListener(t, e => { if (!fuTraga) return; e.preventDefault(); if (t !== 'mouseup') e.stopImmediatePropagation(); }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (fuTraga) setTimeout(() => { fuTraga = false; }, 40); }, true);   // solo se come el clic con que se asignó
+// ---- teléfono: cada botón se arrastra a donde quieras ----
+function fuBotones() {                                       // aplica tamaño, opacidad y lugar
+  const O = cfg.fut, m = Math.min(innerWidth, innerHeight), T = $('touch'), z = cfg.touchSwap ? -1 : 1; T.style.setProperty('--fo', O.tOpa);
+  for (const b of document.querySelectorAll('#tbtns [data-b^=f_]')) { const q = O.bot[b.dataset.b] || { x: 0, y: 0, s: 1 }; b.style.translate = q.x || q.y ? `${q.x * z * m}px ${q.y * m}px` : ''; b.style.scale = q.s * O.tBot === 1 ? '' : q.s * O.tBot; }
+}
+addEventListener('resize', fuBotones);
+function fuAcomoda() {
+  const B = document.body, cl = ['acom', ...(B.classList.contains('fut') ? [] : ['fut'])], pel = B.classList.contains('pel'), caja = crEl('div'); caja.id = 'fuAco'; let el = null, d = null; B.classList.add(...cl); B.classList.remove('pel'); $('touch').style.setProperty('--ts', cfg.touchSize); $('touch').classList.toggle('swap', cfg.touchSwap);
+  const men = crEl('button', '', '−'), mas = crEl('button', '', '+'), fab = crEl('button', '', 'Reset'), ok = crEl('button', 'prim', 'Done'), t = crEl('b', '', 'Drag each button'); men.setAttribute('aria-label', 'Smaller'); mas.setAttribute('aria-label', 'Bigger');
+  const barra = crEl('div', 'aco'); barra.append(t, men, mas, fab, ok); caja.append(barra); B.append(caja); const elige = b => { el = b; for (const q of $('tbtns').children) q.classList.toggle('eleg', q === b); men.disabled = mas.disabled = !b; }; elige(null);
+  const de = b => cfg.fut.bot[b.dataset.b] ||= { x: 0, y: 0, s: 1 }, cabe = b => { const r = b.getBoundingClientRect(), m = Math.min(innerWidth, innerHeight), q = de(b), z = cfg.touchSwap ? -1 : 1, x = Math.max(4 - r.left, Math.min(0, innerWidth - 4 - r.right)), y = Math.max(4 - r.top, Math.min(0, innerHeight - 4 - r.bottom)); if (x || y) { q.x += x * z / m; q.y += y / m; fuBotones(); } };
+  const baja = e => { const b = e.target.closest?.('#tbtns button'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); elige(b); d = { id: e.pointerId, x: e.clientX, y: e.clientY, q: { ...de(b) } }; }, mueve = e => { if (!d || e.pointerId !== d.id) return; const m = Math.min(innerWidth, innerHeight), q = de(el); q.x = d.q.x + (e.clientX - d.x) / m * (cfg.touchSwap ? -1 : 1); q.y = d.q.y + (e.clientY - d.y) / m; fuBotones(); }, sube = e => { if (d && e.pointerId === d.id) { d = null; cabe(el); saveCfg(); } };
+  const tam = f => () => { if (!el) return; const q = de(el); q.s = clamp(+(q.s + f).toFixed(2), 0.6, 2); fuBotones(); cabe(el); saveCfg(); }; men.onclick = tam(-0.1); mas.onclick = tam(0.1); fab.onclick = () => { cfg.fut.bot = {}; fuBotones(); saveCfg(); };
+  addEventListener('pointerdown', baja, true); addEventListener('pointermove', mueve, true); addEventListener('pointerup', sube, true); addEventListener('pointercancel', sube, true);
+  ok.onclick = () => { removeEventListener('pointerdown', baja, true); removeEventListener('pointermove', mueve, true); removeEventListener('pointerup', sube, true); removeEventListener('pointercancel', sube, true); elige(null); caja.remove(); B.classList.remove(...cl); B.classList.toggle('pel', pel); saveCfg(); fuBotones(); $('fuAcoB').focus({ preventScroll: true }); };
+}
 
 // =====================================================================
 // Sumo (1.8): dos robots en un círculo. Pierde la ronda quien queda con el centro afuera; gana quien se lleve dos.
@@ -12931,7 +13101,7 @@ function tbArma(S, rp) {                                     // al terminar: qu�
   const modo = net.on ? 'linea' : st.players === 'one' ? 'solo' : st.players, eq = [cfg.team ? cleanTeam(cfg.team).n : ''];
   if (net.on && con && tbGente(con)) eq.push(cleanTeam(net.guest ? con.look : con.np.team).n);
   TB.d = { modo, rivales: otros.some(tbGente) ? 'gente' : tbMenor(otros.map(nv)), equipos: [...new Set(eq)], robot: /^c\d/.test(me.designKey) ? 'creado' : me.designKey, nivel: nv(me), companero: !con ? 'nadie' : tbGente(con) ? 'gente' : nv(con),
-    rival: S[OTHER[mio]].total, rp, version: '1.8.0', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
+    rival: S[OTHER[mio]].total, rp, version: '1.8.1', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
   TB.p = s.total; TB.id = tbHex(crypto.getRandomValues(new Uint8Array(16)));
   // en línea, los dos de la alianza mandan el mismo partido: con el mismo número entra una sola vez
   const d = TB.d; if (net.on && net.room && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode([net.room, net.match, mio, TB.p, d.rival, ...Object.values(d.partes)].join('|'))).then(b => { if (TB.d === d) TB.id = tbHex(new Uint8Array(b)); });
@@ -13002,7 +13172,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.8.0a', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.8.1', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
@@ -13182,6 +13352,7 @@ function heroeModelo() {                                      // el mismo robot 
 }
 let heroeT = 0;
 function heroeDraw() {                                        // devuelve true si dibujó la escena del menú
+  if (overlay.dataset.v === 'screen' && ajSub === 'cam' && overlay.style.display !== 'none') { fuVitrina(); return true; }   // también con el partido en pausa
   if (st?.demo && heroeListo()) { const now = performance.now(); if (heroe.g) heroe.g.visible = false; heroe.t = 0; document.body.classList.add('vitrina'); demoDraw(Math.min(0.05, (now - heroeT) / 1000)); heroeT = now; return true; }
   const ver = heroeListo() || mnFuera(); if (heroe.g) heroe.g.visible = ver; document.body.classList.toggle('vitrina', !!ver); if (!ver) { heroe.t = 0; return false; }
   if (overlay.dataset.v === 'screen' || overlay.dataset.mn === 'color' && OR.sin) { mnVista(); heroe.t = 0; return true; } if (overlay.dataset.mn === 'color') { heroe.t = 0; return true; }   // tapado por el menú: no se dibuja
@@ -13290,8 +13461,9 @@ function padMover(dir) {
   }
   mover(dir);
 }
-function padSeccion(d) { if ($('pe').open) return;
-  if (encima()) return; { const S = [$('mnSub'), $('mnTabs')].find(b => seVe(b) && b.children.length > 1); if (S && overlay.dataset.mn) { const L = [...S.children], i = L.findIndex(b => b.classList.contains('on')); L[(i + d + L.length) % L.length].click(); focoInicial(); return; } }
+function padSeccion(d, sub) {                              // LB y RB: pestañas. LT y RT (sub): las de adentro
+  if ($('pe').open) return;
+  if (encima()) return; { const S = [$(sub ? 'mnSub' : 'mnTabs')].find(b => seVe(b) && b.children.length > 1); if (sub && !S) return; if (S && overlay.dataset.mn) { const L = [...S.children], i = L.findIndex(b => b.classList.contains('on')); L[(i + d + L.length) % L.length].click(); focoInicial(); return; } }
   const T = [...overlay.querySelectorAll(overlay.dataset.v === 'cup' ? '.cuptabs button' : '.tabs.nav button')].filter(e => overlay.dataset.v === 'cup' ? seVe(e) : getComputedStyle(e).display !== 'none' && !['end'].includes(overlay.dataset.v)); if (!T.length) return;
   const i = T.findIndex(e => e.classList.contains('on')); T[i < 0 ? (d > 0 ? 0 : T.length - 1) : (i + d + T.length) % T.length].click(); focoInicial();
 }
@@ -13309,7 +13481,7 @@ function padRepite(k, p, now) {                              // el mismo control
   const u = padUlt[k]; if (u && u.p !== p.index && now - u.t < 60) return true; padUlt[k] = { p: p.index, t: now }; return false;
 }
 function padLee(p) {
-  const b = i => padDown(p, i), o = { up: b(12), down: b(13), left: b(14), right: b(15), ok: b(0), no: b(1), lb: b(4), rb: b(5) };
+  const b = i => padDown(p, i), o = { up: b(12), down: b(13), left: b(14), right: b(15), ok: b(0), no: b(1), lb: b(4), rb: b(5), lt: b(6), rt: b(7) };
   const h = p.mapping !== 'standard' && p.axes.length > 9 ? p.axes[9] : 9;      // algunos controles mandan la cruceta como un eje
   if (Math.abs(h) <= 1.01) { const k = Math.round((h + 1) * 3.5); o.up ||= k < 2 || k === 7; o.right ||= k > 0 && k < 4; o.down ||= k > 2 && k < 6; o.left ||= k > 4 && k < 8; }
   if (o.up || o.down || o.left || o.right) return o;
@@ -13317,6 +13489,7 @@ function padLee(p) {
   if (Math.max(Math.abs(x), Math.abs(y)) > u) { o[Math.abs(x) > Math.abs(y) ? (x < 0 ? 'left' : 'right') : y < 0 ? 'up' : 'down'] = true; o.palanca = true; }
   return o;
 }
+let padTraga = 0;                                            // el botón que acabas de asignar no hace nada en el menú hasta que lo sueltas
 function menuPad() {
   const now = performance.now(), P = allPads(), ver = menuVisible();
   for (const p of P) {
@@ -13325,14 +13498,17 @@ function menuPad() {
   }
   if (!ver) { menuDesde = now; vistaAntes = ''; for (const k in padMenu) delete padMenu[k]; return; }
   if (cal) return;
+  if (padTraga && (now - padTraga > 3000 || !P.some(p => p.buttons.some((_, i) => padDown(p, i))))) padTraga = 0;
   for (const p of P) {
-    const o = padLee(p), old = padMenu[p.index], m = padMenu[p.index] = { o, dir: old?.dir, t: old?.t ?? 0, n: (old?.n || 0) + 1 }; if (!old) continue;
+    const o = padLee(p), B = p.buttons.map((_, i) => padDown(p, i)), old = padMenu[p.index], m = padMenu[p.index] = { o, b: B, dir: old?.dir, t: old?.t ?? 0, n: (old?.n || 0) + 1 };
+    if (capture?.dev === 'pad') { const i = B.findIndex((d, k) => d && !old?.b[k]); m.t = now + 400; if (i >= 0) { usaMando(true, p); padTraga = now; finishCapture(i); const l = MN.deLet && document.querySelector(`#mnLets [data-i="${i}"]`); if (l && seVe(l)) foco(l); } continue; }
+    if (!old || padTraga) continue;
     const F = ['up', 'down', 'left', 'right'], nuevo = k => o[k] && !old.o[k], dir = F.find(nuevo) || (o[old.dir] ? old.dir : F.find(k => o[k])) || null;
     if (dir || Object.values(o).some(Boolean)) usaMando(true, p);
-    if (capture) { if (capture.dev === 'kb' && nuevo('no')) padVolver(); m.dir = dir; m.t = now + 400; continue; }
+    if (capture) { if (nuevo('no')) padVolver(); m.dir = dir; m.t = now + 400; continue; }
     if (dir !== m.dir) { m.dir = dir; m.n = 0; m.t = now + 380; if (dir && nuevo(dir) && !padRepite('dir', p, now)) padMover(dir); } else if (dir && now > m.t && m.n > 6) {   // si el juego se traba, un toque corto no cuenta como dejarlo presionado
       m.t = now + 95; if (!padRepite('dir', p, now)) padMover(dir); }
-    if (now - menuDesde > 700 && ['ok', 'no', 'lb', 'rb'].some(nuevo) && !padRepite('boton', p, now)) { if (nuevo('ok')) padElegir(); else if (nuevo('no')) padVolver(); else if (nuevo('lb')) padSeccion(-1); else if (nuevo('rb')) padSeccion(1); }   // espera: lo que presionabas al acabar el partido no elige nada
+    if (now - menuDesde > 700 && ['ok', 'no', 'lb', 'rb', 'lt', 'rt'].some(nuevo) && !padRepite('boton', p, now)) { if (nuevo('ok')) padElegir(); else if (nuevo('no')) padVolver(); else if (nuevo('lb')) padSeccion(-1); else if (nuevo('rb')) padSeccion(1); else if (nuevo('lt')) padSeccion(-1, true); else if (nuevo('rt')) padSeccion(1, true); }   // espera: lo que presionabas al acabar el partido no elige nada
     if (p.mapping === 'standard' && Math.abs(p.axes[3]) > 0.25 && overlay.dataset.v !== 'controls') rueda().scrollTop += p.axes[3] * 14;
     if (!menuVisible()) return;
   }
@@ -14507,7 +14683,7 @@ function frame(t, hidden = false) {
 // corre la misma física por adelantado con sus propios controles, para que manejar se sienta inmediato, y con cada foto
 // corrige el error respecto a lo que tenía en ese mismo instante (no respecto a lo que tiene ahora).
 // =====================================================================
-const NET_VER = 6, NET_MAX = 8, SNAP_STEPS = 4, PHASES = ['auto', 'trans', 'teleop', 'record', 'end', 'idle'];
+const NET_VER = 7, NET_MAX = 8, SNAP_STEPS = 4, PHASES = ['auto', 'trans', 'teleop', 'record', 'end', 'idle'];
 const NET_FLAGS = ['intake', 'outtake', 'launch', 'align', 'pollen', 'nectar', 'retrieve', 'slow', 'f_salta', 'f_turbo', 'f_derrapa'], DRIVES = ['field', 'robot', 'tank'];
 const SLOT_NAMES = ['Red 1', 'Red 2', 'Blue 1', 'Blue 2'], AI_LABELS = ['R1', 'R2', 'B1', 'B2'];
 const PEER_SRC = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', PEER_PRE = 'biobuzz3d-';
@@ -15082,8 +15258,8 @@ if (!window.FIELD_GLB_B64 || !INFO || !COLDATA) {
 document.querySelectorAll('[data-binds]').forEach(b => b.addEventListener('click', () => {
   const arrows = b.dataset.binds === 'lefty';
   const set = cfg.players === 'one' ? 'binds' : editN ? 'binds2' : sharedKb() ? 'bindsS' : 'binds';
-  cfg[set] = defaultBinds(arrows ? LEFTY : set === 'binds2' ? RIGHT_HALF : set === 'bindsS' ? LEFT_HALF : {});
-  if (cfg.players !== 'one' && sharedKb()) { cfg.bindsS.kb = defaultBinds(LEFT_HALF).kb; cfg.binds2.kb = defaultBinds(RIGHT_HALF).kb; }   // teclado compartido: las dos mitades juntas, para que no choquen
+  cfg[set] = fuSolo(cfg[set], defaultBinds(arrows ? LEFTY : set === 'binds2' ? RIGHT_HALF : set === 'bindsS' ? LEFT_HALF : {}), !arrows && !!MN.fut);
+  if (cfg.players !== 'one' && sharedKb()) { cfg.bindsS.kb = fuSolo(cfg.bindsS, defaultBinds(LEFT_HALF), !!MN.fut).kb; cfg.binds2.kb = fuSolo(cfg.binds2, defaultBinds(RIGHT_HALF), !!MN.fut).kb; }   // teclado compartido: las dos mitades juntas, para que no choquen
   saveCfg(); buildBinds();
   bindMsg(arrows ? 'Arrows to move, A and D to turn.' : 'Default controls restored.');
 }));
@@ -15203,11 +15379,11 @@ function mandoSvg(t, col, sel, lin = '') {                     // col(i): color 
 }
 function mnMando() {                                          // pinta el mando y los letreros de los lados
   const M = $('mnMando'); if (!MN?.listo || overlay.dataset.v !== 'controls' || MN.kt !== 'pad') return; const E = editSet(), t = mandoTipo() || 'xbox', D = MANDO_D[t], T = MANDO_T[t], gran = mnGrande();
-  const crew = cfg.players === 'crew', A = ACTIONS.filter(a => mnDe(a) && !(crew && (editN ? a[4] === 'Moving' : a[4] === 'Balls'))), de = i => A.find(a => E.pad[a[0]] === i), col = i => { const a = de(i); return a ? MN_GR(a[4]) : 'nada'; }, sel = i => de(i)?.[0] === MN.tecla;
+  const crew = cfg.players === 'crew', A = ACTIONS.filter(a => mnDe(a) && !(crew && (editN ? a[4] === 'Moving' : a[4] === 'Balls'))), de = i => mnElegida(todas(i)), todas = i => A.filter(a => E.pad[a[0]] === i), col = i => { const a = de(i); return a ? MN_GR(a[4]) : 'nada'; }, sel = i => de(i)?.[0] === MN.tecla;
   for (const b of $('mnTipo').children) { const s = b.dataset.v === t; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); }
   const act = document.activeElement, foc = act?.closest?.('#mnStage') ? act.dataset.i : null, x0 = 280, W = 1560, H = 690;
   const filas = L => { const u = H / (L.flat().length + (L.length - 1) * 0.42); let y = 0; return L.map(g => { const a = g.map((i, k) => [i, y + u * (k + 0.5)]); y += u * (g.length + 0.42); return a; }); }, I = filas(D.lado.i), R = filas(D.lado.d); let lin = '';
-  const letrero = (i, y, l) => { const pal = typeof i === 'string', a = pal ? null : de(i), e = crEl(pal ? 'span' : 'button', `mc ${l}${pal ? editN && crew ? ' nada' : ' m' : ' ' + col(i)}${!pal && sel(i) ? ' sel' : ''}`); e.style.top = `${y / H * 100}%`; const n = pal ? i === 'L' ? MN.fut ? 'Drive' : 'Moving' : MN.fut ? 'Not used' : 'Turn' : a ? MN_HACE[a[0]] : 'Not used'; const bb = crEl('b', '', pal ? '' : T[i]); if (!pal && t === 'ps' && i < 4) bb.innerHTML = `<svg viewBox="-17 -17 34 34" width="25" height="25" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${['<path d="M-11 -11L11 11M11 -11L-11 11"/>', '<circle r="13"/>', '<path d="M-12 -12h24v24h-24Z"/>', '<path d="M0 -14L15 12H-15Z"/>'][i]}</svg>`; e.append(bb, crEl('small', '', n)); if (!pal) { e.type = 'button'; e.dataset.i = i; e.setAttribute('aria-label', `${T[i]}: ${a ? a[1] : 'Not used'}`); } else e.firstChild.className = 'pl'; return e; };
+  const letrero = (i, y, l) => { const pal = typeof i === 'string', a = pal ? null : de(i), e = crEl(pal ? 'span' : 'button', `mc ${l}${pal ? editN && crew ? ' nada' : ' m' : ' ' + col(i)}${!pal && sel(i) ? ' sel' : ''}`); e.style.top = `${y / H * 100}%`; const n = pal ? i === 'L' ? MN.fut && (cfg.fut.palanca === 'der') ? cfg.fut.mirar ? 'Camera' : 'Not used' : MN.fut ? 'Drive' : 'Moving' : !MN.fut ? 'Turn' : cfg.fut.palanca === 'der' ? 'Drive' : cfg.fut.mirar ? 'Camera' : 'Not used' : a ? mnHacen(todas(i), a) : 'Not used'; const bb = crEl('b', '', pal ? '' : T[i]); if (!pal && t === 'ps' && i < 4) bb.innerHTML = `<svg viewBox="-17 -17 34 34" width="25" height="25" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${['<path d="M-11 -11L11 11M11 -11L-11 11"/>', '<circle r="13"/>', '<path d="M-12 -12h24v24h-24Z"/>', '<path d="M0 -14L15 12H-15Z"/>'][i]}</svg>`; e.append(bb, crEl('small', '', n)); if (n.includes('\n')) e.classList.add('dos'); if (!pal) { e.type = 'button'; e.dataset.i = i; e.setAttribute('aria-label', `${T[i]}: ${a ? todas(i).map(q => q[1]).join(', ') : 'Not used'}`); } else e.firstChild.className = 'pl'; return e; };
   const L = []; for (const [G, l] of [[I, 'iz'], [R, 'de']]) for (const g of G) {
     for (const [i, y] of g) L.push(letrero(i, y, l)); const C = g.map(([i]) => mandoCaja(t, i)), izq = l === 'iz', k = izq ? 1 : -1, m = f => f(...C.map(c => izq ? c[0] : c[2]));
     const tx = m(izq ? Math.min : Math.max) + x0 + k * (g[0][0] > 5 && g[0][0] < 8 ? 16 : g[0][0] === 4 || g[0][0] === 5 ? 12 : -5), cy = (Math.min(...C.map(c => c[1])) + Math.max(...C.map(c => c[3]))) / 2 + 15 + (g[0][0] === 6 || g[0][0] === 7 ? -8 : 0);
@@ -15221,8 +15397,9 @@ function mnMando() {                                          // pinta el mando 
 }
 function mandoToca(e) {                                       // un botón del dibujo: enseña qué hace, o lo asigna si estás eligiendo
   const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i;
-  if (capture?.dev === 'pad') { finishCapture(i); return; }
-  const E = editSet(), a = ACTIONS.find(q => mnDe(q) && E.pad[q[0]] === i); if (a) { MN.tecla = a[0]; bindMsg(''); mnTeclas(); } else bindMsg('That button is free. Pick an action, tap Controller, then the button.');
+  const E = editSet(), con = allPads().length > 0, F = ACTIONS.filter(q => mnDe(q) && E.pad[q[0]] === i), a = F.length > 1 ? F[(F.findIndex(q => q[0] === MN.tecla) + 1) % F.length] : F[0], pide = () => document.querySelector('#mnTec [data-f=pad0]')?.click();
+  if (capture?.dev === 'pad' && !(con && a && a[0] !== capture.action)) { finishCapture(i); return; }   // sin control en la mano, el botón nuevo se toca en el dibujo
+  if (a) { MN.tecla = a[0]; bindMsg(''); mnTeclas(); if (con) { pide(); MN.deLet = true; } } else bindMsg('That button is free. Pick an action, tap Controller, then the button.');
 }
 let mandoRaf = 0;
 function mnVivo() { if (!mandoRaf) mandoRaf = requestAnimationFrame(mandoCuadro); }
@@ -15279,7 +15456,7 @@ function prFotos() {                                          // el mismo diseñ
 // Listo desde el inicio (1.7.1): los materiales del robot grande y las fotos se preparan mientras ves el menú.
 // Las fotos ya hechas se guardan en este dispositivo (IndexedDB) y la próxima vez solo se leen; al salir otra versión se hacen de nuevo
 // =====================================================================
-var FOTO_V = '7e3d856c5a', ALM = { db: null, hay: new Map(), va: false, listo: null };
+var FOTO_V = 'a5144b6506', ALM = { db: null, hay: new Map(), va: false, listo: null };
 const almPide = q => new Promise((ok, no) => { q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
 const almLlave = k => (cfg.gfx === 'min' ? 'm|' : '') + k, almCaja = m => ALM.db.transaction('f', m).objectStore('f');
 ALM.carga = (async () => {
@@ -15469,7 +15646,7 @@ const MN_TABS = {
   robot: () => [[['robot', 'Robot'], ['niv', 'Level'], ['bat', 'Battery'], ['ayu', 'Aids']], MN.rt, t => { MN.rt = t; }],
   crear: () => [[['arma', 'Build'], ['mis', 'My robots'], ['num', 'Numbers and parts']], MN.ct, t => { MN.ct = t; }],
 };
-const MN_AJ = [['gfx', 'Graphics'], ['can', 'Arena'], ['jug', 'Game'], ['ctl', 'Controls'], ['son', 'Sound']], MN_KT = [['kb', 'Keyboard'], ['pad', 'Controller'], ['tac', 'Touch screen']];
+const MN_AJ = [['gfx', 'Graphics'], ['can', 'Arena'], ['jug', 'Game'], ['ctl', 'Controls'], ['cam', 'Camera'], ['son', 'Sound']], MN_KT = [['kb', 'Keyboard'], ['pad', 'Controller'], ['tac', 'Touch screen']];
 function mnBotones(box, L, on, pon) {
   if (box.dataset.k !== L.map(l => l[0]).join()) { box.dataset.k = L.map(l => l[0]).join(); box.replaceChildren(...L.map(([k, t]) => { const b = crEl('button', '', t); b.dataset.t = k; b.setAttribute('role', 'tab'); return b; })); }
   for (const b of box.children) { const s = b.dataset.t === on; b.classList.toggle('on', s); b.setAttribute('aria-selected', s); b.onclick = () => { const v = overlay.dataset.v, va = () => { pon(b.dataset.t); mnPesta(); }; if (v === 'screen' || v === 'controls') mnPasa(box, b, va); else va(); box.querySelector('.on')?.focus({ preventScroll: true }); }; }
@@ -15502,13 +15679,13 @@ function mnPasa(box, b, va) {
 }
 function mnPesta() {
   const v = overlay.dataset.v, T = MN_TABS[v]?.(), aj = v === 'screen' || v === 'controls';
-  if (aj) { mnBotones($('mnTabs'), MN_AJ, v === 'controls' ? 'ctl' : ajSub, t => { const de = overlay.dataset.v; if (t === 'ctl') { if (de !== 'controls') pestana('controls'); } else { ajSub = t; if (de !== 'screen') pestana('screen'); ajMuestra(); } mnRueda().scrollTop = 0; mnQuitaAntes(); }); mnBotones($('mnSub'), v === 'controls' ? MN_KT : [], MN.kt, t => { MN.kt = t; mnRueda().scrollTop = 0; mnTeclas(); }); }
+  if (aj) { mnBotones($('mnTabs'), MN_AJ, v === 'controls' ? 'ctl' : ajSub, t => { const de = overlay.dataset.v; if (t === 'ctl') { if (de !== 'controls') pestana('controls'); } else { ajSub = t; if (de !== 'screen') pestana('screen'); ajMuestra(); } mnRueda().scrollTop = 0; mnQuitaAntes(); }); mnBotones($('mnSub'), v === 'controls' ? MN_KT : [], MN.kt, t => { MN.kt = t; mnRueda().scrollTop = 0; mnTeclas(); }); const T = MANDO_T[mandoTipo() || 'xbox']; $('mnSub').dataset.i = T[6]; $('mnSub').dataset.d = T[7]; }
   else { mnBotones($('mnTabs'), T ? T[0] : [], T?.[1], t => { T[2](t); mnRueda().scrollTop = 0; }); mnBotones($('mnSub'), [], '', () => {}); }
   overlay.dataset.s = aj ? (v === 'controls' ? MN.kt : ajSub) : T ? (v === 'robot' ? MN.rt : MN.ct) : ''; $('mnTabs').classList.toggle('gran', aj); if (v === 'crear') mnSecciones(); if (aj) mnRotulos();
 }
 const mnRueda = () => overlay.dataset.v === 'net' ? $('netBox') : menuBox;
 function mnIr(v) {                                            // al abrir una sección
-  if (!MN) return; if (v !== MN.v) MN.abre = performance.now(); overlay.scrollTop = 0; if (v !== 'screen' && v !== 'controls') mnPasaFin?.(); if (v !== 'screen' && MN.listo) { mnYa(); if (MN.pre) { ajSub = MN.pre; MN.pre = null; delete overlay.dataset.pre; } } const c = MN_COLOR[v]; overlay.dataset.mn = !c ? '' : v === 'robot' || v === 'crear' || v === 'team' ? '3d' : v === 'screen' ? 'vista' : 'color'; if (v !== MN.v) { MN.D = 0; MN.kf = ''; MN.v = v; if (v === 'robot') MN.rt = 'robot'; if (v === 'crear') MN.ct = 'arma'; if (v === 'controls') MN.kt = tel ? 'tac' : allPads().length && conMando ? 'pad' : 'kb'; if (v !== 'screen') { MN.antes = false; $('mnAntes').hidden = true; } }
+  if (!MN) return; if (v !== MN.v) MN.abre = performance.now(); overlay.scrollTop = 0; if (v !== 'screen' && v !== 'controls') mnPasaFin?.(); if (v !== 'screen' && MN.listo) { mnYa(); if (MN.pre) { ajSub = MN.pre; MN.pre = null; delete overlay.dataset.pre; } } const c = MN_COLOR[v]; overlay.dataset.mn = !c ? '' : v === 'robot' || v === 'crear' || v === 'team' ? '3d' : v === 'screen' ? 'vista' : 'color'; if (v !== MN.v) { MN.D = 0; MN.kf = ''; MN.v = v; if (v === 'robot') MN.rt = 'robot'; if (v === 'crear') MN.ct = 'arma'; if (v === 'controls' && JG.k === 'futbol') { MN.fut = true; setTimeout(buildBinds); } if (v === 'controls') MN.kt = tel ? 'tac' : allPads().length && conMando ? 'pad' : 'kb'; if (v !== 'screen') { MN.antes = false; $('mnAntes').hidden = true; } }
   if (v === 'jugar') overlay.style.setProperty('--hx', mnPanal('#eeb206')); if (c) { overlay.style.setProperty('--f', c[0]); overlay.style.setProperty('--hx', mnPanal(c[1])); MN.calidad = mnCorto($('gfx').selectedOptions[0]?.textContent || ''); } if (!mn3d()) recorte.soltar();
   menuBox.scrollTop = 0; $('netBox').scrollTop = 0; mnPesta(); mnPasos(); if (v === 'robot') requestAnimationFrame(mnCentra); if (v === 'controls') mnTeclas(); if (v === 'pre') prFotos();
 }
@@ -15566,16 +15743,32 @@ function mnCrea(p) {                                          // debajo de cada 
 }
 // ---- Controles: el teclado dibujado, con cada tecla del color de lo que hace ----
 const MN_KB = [['Escape', ...'1234567890'], ['Tab', ...'QWERTYUIOP'], ['CapsLock', ...'ASDFGHJKL', 'Enter'], ['ShiftLeft', ...'ZXCVBNM', 'Comma', 'Period', 'ShiftRight'], ['', 'Space', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight']].map(f => f.map(k => /^[A-Z]$/.test(k) ? 'Key' + k : /^\d$/.test(k) ? 'Digit' + k : k));
-const MN_HACE = { fwd: 'Forward', back: 'Back', left: 'Left', right: 'Right', turnL: 'Turn', turnR: 'Turn', slow: 'Slow', launch: 'Launch', align: 'Aim', intake: 'Intake', outtake: 'Eject', pollen: 'POLLEN', nectar: 'NECTAR', retrieve: 'Retrieve', o_auto: 'R2 alone', o_hive: 'R2 hive', o_flowers: 'R2 flowers', o_defend: 'R2 defends', o_park: 'R2 parks', timer: 'Clock', view: 'Camera', mute: 'Sound', menu: 'Pause', f_salta: 'Jump', f_turbo: 'Boost', f_derrapa: 'Drift', f_acel: 'Accelerate', f_freno: 'Brake', f_rodaI: 'Roll', f_rodaD: 'Roll', f_cam: 'Ball cam', f_vista: 'Camera' }, MN_GR = g => g === 'Moving' ? 'm' : g === 'Balls' || g === 'Soccer' ? 'r' : 'o';
+const MN_HACE = { fwd: 'Forward', back: 'Back', left: 'Left', right: 'Right', turnL: 'Turn', turnR: 'Turn', slow: 'Slow', launch: 'Launch', align: 'Aim', intake: 'Intake', outtake: 'Eject', pollen: 'POLLEN', nectar: 'NECTAR', retrieve: 'Retrieve', o_auto: 'R2 alone', o_hive: 'R2 hive', o_flowers: 'R2 flowers', o_defend: 'R2 defends', o_park: 'R2 parks', timer: 'Clock', view: 'Camera', mute: 'Sound', menu: 'Pause', f_salta: 'Jump', f_turbo: 'Boost', f_derrapa: 'Drift', f_acel: 'Accelerate', f_freno: 'Brake', f_rodaI: 'Roll', f_rodaD: 'Roll', f_cam: 'Ball cam', f_vista: 'Camera', f_aire: 'Roll', f_narizA: 'Nose down', f_narizB: 'Nose up', f_atras: 'Look back' }, MN_GR = g => g === 'Moving' ? 'm' : g === 'Balls' || g === 'Soccer' ? 'r' : 'o';
 const mnDe = (a, kb) => MN.fut ? esF(a[0]) || AMBOS.includes(a[0]) || kb && a[0] === 'view' : !esF(a[0]);   // las acciones del juego que estás viendo
+const mnElegida = q => q.find(a => a[0] === MN.tecla) || q[0];   // de las funciones de un botón, la que estás viendo
+const mnHacen = (q, a) => { const r = q.filter(x => x !== a).map(x => MN_HACE[x[0]]); return !r.length ? MN_HACE[a[0]] : `${MN_HACE[a[0]]}\n${r[0]}${r.length > 1 ? ` +${r.length - 1}` : ''}`; };
+function mnVarias(A, E, mando, a) {                           // todo lo que hace el botón (o las teclas) de esta acción, para pasar de una a otra o quitarla
+  const L = mando ? [[E.pad[a[0]], padName(E.pad[a[0]])]] : E.kb[a[0]].map(c => [c, keyName(c)]), sale = [];
+  for (const [v, nom] of L) {
+    if (v === null || v === undefined) continue; const q = A.filter(x => mando ? E.pad[x[0]] === v : E.kb[x[0]].includes(v)); if (!mando && q.length < 2) continue;
+    const d = crEl('div', 'tvar'); if (q.length > 1) d.append(crEl('p', '', `${nom} does ${q.length} things`));
+    for (const x of q) {
+      const f = crEl('div', 'tvarF'), n = crEl('button', x === a ? 'on' : '', x[1]), z = crEl('button', 'tq', 'Remove'); n.dataset.f = 'v' + x[0]; z.dataset.f = 'q' + x[0]; n.onclick = () => { if (capture) cancelCapture(); MN.tecla = x[0]; bindMsg(''); mnTeclas(); };
+      z.setAttribute('aria-label', `Remove ${x[1]} from ${nom}`); z.onclick = () => { if (capture) cancelCapture(); const B = editSet(); if (mando) B.pad[x[0]] = null; else B.kb[x[0]] = B.kb[x[0]].map(c => c === v ? null : c); saveCfg(); bindMsg(''); buildBinds(); document.querySelector(`#mnTec [data-f="${mando ? 'pad0' : 'kb0'}"]`)?.focus({ preventScroll: true }); };
+      if (q.length > 1) f.append(n); if (x[0] !== 'menu') f.append(z); d.append(f);   // Pausar no se quita: sin él no se puede salir del partido con el control
+    }
+    sale.push(d);
+  }
+  if (mando) sale.push(crEl('p', 'tnota', 'One button can do several things: pick another action and give it the same button.')); return sale;
+}
 function mnTeclas() {
-  if (!MN?.listo) return; const mando = overlay.dataset.v === 'controls' && MN.kt === 'pad', E = editSet(), crew = cfg.players === 'crew', A = ACTIONS.filter(a => mnDe(a, !mando) && !(crew && (editN ? a[4] === 'Moving' : a[4] === 'Balls')) && !(mando && STICK_ONLY.includes(a[0]))), de = c => A.find(a => E.kb[a[0]].includes(c)); if (!A.some(a => a[0] === MN.tecla)) MN.tecla = A[0][0];
-  { const K = $(mando ? 'mnMando' : 'mnTecla'), D = $('mnTec').parentElement; if (D.parentElement !== K) { K.append(D); (mando ? $('mnMando') : $('mnTecla')).before($('mnJuego'), $('editSeg')); } } for (const b of $('mnJuego').children) { const s = (b.dataset.f === '1') === !!MN.fut; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); } for (const e of document.querySelectorAll('.leyP')) e.textContent = MN.fut ? 'Robot' : 'Balls'; mnMando();
+  if (!MN?.listo) return; const mando = overlay.dataset.v === 'controls' && MN.kt === 'pad', E = editSet(), crew = cfg.players === 'crew', A = ACTIONS.filter(a => mnDe(a, !mando) && !(crew && (editN ? a[4] === 'Moving' : a[4] === 'Balls')) && !(mando && STICK_ONLY.includes(a[0]))), todas = c => A.filter(a => E.kb[a[0]].includes(c)), de = c => mnElegida(todas(c)); if (!A.some(a => a[0] === MN.tecla)) MN.tecla = MN.fut ? 'f_salta' : A[0][0];
+  { const K = $(mando ? 'mnMando' : 'mnTecla'), D = $('mnTec').parentElement; if (D.parentElement !== K) { K.append(D); (mando ? $('mnMando') : $('mnTecla')).before($('editSeg')); } } overlay.dataset.j = MN.fut ? 'fut' : 'bio'; for (const b of $('mnJuego').children) { const s = (b.dataset.f === '1') === !!MN.fut; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); } for (const e of document.querySelectorAll('.leyP')) e.textContent = MN.fut ? 'Robot' : 'Balls'; mnMando();
   const act = document.activeElement, foc = act?.closest?.('#mnKb, #mnTec') ? act.dataset.f : '';
-  $('mnKb').replaceChildren(...MN_KB.map((f, i) => { const r = crEl('div', 'kf f' + i); r.append(...f.map(c => { if (!c) return crEl('i'); const a = c === 'Escape' ? null : de(c), e = crEl(a ? 'button' : 'span', `${a ? MN_GR(a[4]) : c === 'Escape' ? 'o' : ''}${a?.[0] === MN.tecla ? ' sel' : ''} k${c}`); e.append(crEl('b', '', keyName(c)), crEl('small', '', a ? MN_HACE[a[0]] : c === 'Escape' ? 'Menu' : '')); if (a) { e.dataset.f = c; e.setAttribute('aria-label', `${keyName(c)}: ${a[1]}`); e.onclick = () => { MN.tecla = a[0]; mnTeclas(); }; } return e; })); return r; }));
-  const i = A.findIndex(a => a[0] === MN.tecla), a = A[i], T = $('mnTec'), pasa = d => () => { MN.tecla = A[(i + d + A.length) % A.length][0]; mnTeclas(); }, fila = (t, d, s, x) => { const b = crEl('button', 'tfila'); b.dataset.f = d + s; b.append(crEl('span', '', t), crEl('b', '', x || '—')); b.onclick = () => { document.querySelector(`#binds [data-a="${a[0]}"][data-d="${d}"][data-s="${s}"]`)?.click(); if (capture) b.lastChild.textContent = '…'; $('mnMando').classList.toggle('pide', capture?.dev === 'pad'); }; return b; };
+  $('mnKb').replaceChildren(...[...MN_KB, ...(MN.fut && !editN ? [['Mouse0', 'Mouse1', 'Mouse2', 'Mouse3', 'Mouse4']] : [])].map((f, i) => { const r = crEl('div', 'kf f' + i); r.append(...f.map(c => { if (!c) return crEl('i'); const a = c === 'Escape' ? null : de(c), e = crEl(a ? 'button' : 'span', `${a ? MN_GR(a[4]) : c === 'Escape' ? 'o' : ''}${a?.[0] === MN.tecla ? ' sel' : ''} k${c}`); e.append(crEl('b', '', keyName(c)), crEl('small', '', a ? MN_HACE[a[0]] + (todas(c).length > 1 ? ` +${todas(c).length - 1}` : '') : c === 'Escape' ? 'Menu' : '')); if (a) { e.dataset.f = c; e.setAttribute('aria-label', `${keyName(c)}: ${todas(c).map(q => q[1]).join(', ')}`); e.onclick = () => { const q = todas(c), k = q.findIndex(x => x[0] === MN.tecla); MN.tecla = q[(k + 1) % q.length][0]; mnTeclas(); }; } return e; })); return r; }));
+  const i = A.findIndex(a => a[0] === MN.tecla), a = A[i], T = $('mnTec'), pasa = d => () => { MN.tecla = A[(i + d + A.length) % A.length][0]; mnTeclas(); }, fila = (t, d, s, x) => { const b = crEl('button', 'tfila'); b.dataset.f = d + s; b.append(crEl('span', '', t), crEl('b', '', x || '—')); b.onclick = () => { document.querySelector(`#binds [data-a="${a[0]}"][data-d="${d}"][data-s="${s}"]`)?.click(); MN.deLet = false; if (capture) b.lastChild.textContent = capture.dev === 'pad' ? 'Press…' : '…'; $('mnMando').classList.toggle('pide', capture?.dev === 'pad'); }; return b; };
   const n = crEl('div', 'tnom'), x = crEl('button', 'tpasa', '‹'), y = crEl('button', 'tpasa', '›'); x.dataset.f = 'x'; y.dataset.f = 'y'; x.setAttribute('aria-label', 'Previous action'); y.setAttribute('aria-label', 'Next action'); x.onclick = pasa(-1); y.onclick = pasa(1); n.append(x, crEl('span', '', `${i + 1} / ${A.length}`), y);
-  T.replaceChildren(n, crEl('h2', '', a[1]), ...(mando ? [] : [fila('Key', 'kb', 0, keyName(E.kb[a[0]][0])), fila('Other key', 'kb', 1, keyName(E.kb[a[0]][1]))]), ...(STICK_ONLY.includes(a[0]) ? [] : [fila('Controller', 'pad', 0, padName(E.pad[a[0]]))])); if (foc) document.querySelector(`#mnKb [data-f="${foc}"], #mnTec [data-f="${foc}"]`)?.focus({ preventScroll: true });
+  T.replaceChildren(n, crEl('h2', '', a[1]), ...(mando ? [] : [fila('Key', 'kb', 0, keyName(E.kb[a[0]][0])), fila('Other key', 'kb', 1, keyName(E.kb[a[0]][1]))]), ...(STICK_ONLY.includes(a[0]) ? [] : [fila('Controller', 'pad', 0, padName(E.pad[a[0]]))]), ...(mando && STICK_ONLY.includes(a[0]) ? [] : mnVarias(A, E, mando, a))); if (foc) document.querySelector(`#mnKb [data-f="${foc}"], #mnTec [data-f="${foc}"]`)?.focus({ preventScroll: true });
 }
 // ---- acomodo: todo conserva su id y sus eventos ----
 (() => {
@@ -15591,7 +15784,7 @@ function mnTeclas() {
   const S = pg('screen'), can = S.querySelector('.canchas').closest('.group'), ap = nuevo('canvas', 'mnAntes'), ln = nuevo('i', 'mnRaya'); can.dataset.aj = 'can'; can.querySelector('h3').replaceWith(nuevo('h2', 'mnLugar')); ap.hidden = true; ap.setAttribute('aria-hidden', 'true');
   const de = nuevo('b', 'mnDe'), ah = nuevo('b', 'mnAhora'); de.hidden = true; $('panel').before(ap, ln, de, ah); const v = nuevo('div', 'velo'); overlay.before(v); gr('cuenta').dataset.aj = 'jug';
   // Controles
-  const K = pg('controls'), kb = gr('binds'), pad = gr('usePad'), tac = gr('touchMode'); kb.dataset.kt = 'kb'; pad.dataset.kt = 'pad'; tac.dataset.kt = 'tac'; const z = nuevo('div', 'mnTecla'), ley = nuevo('p', 'mnLey'); ley.innerHTML = '<i class="m"></i>Moving<i class="r"></i><span class="leyP">Balls</span><i class="o"></i>Team and display'; const jg = nuevo('div', 'mnJuego', 'seg'); jg.innerHTML = '<button type="button" data-f="0">BIOBUZZ</button><button type="button" data-f="1">Soccer</button>'; jg.setAttribute('aria-label', 'Controls for'); for (const b of jg.children) b.onclick = () => { if (capture) cancelCapture(); MN.fut = b.dataset.f === '1'; mnTeclas(); }; const dr = crEl('div', 'mnDer'); dr.append(nuevo('div', 'mnTec'), $('bindMsg')); z.append(nuevo('div', 'mnKb'), dr); $('binds').before(jg, z, ley);
+  const K = pg('controls'), kb = gr('binds'), pad = gr('usePad'), tac = gr('touchMode'); kb.dataset.kt = 'kb'; pad.dataset.kt = 'pad'; tac.dataset.kt = 'tac'; const z = nuevo('div', 'mnTecla'), ley = nuevo('p', 'mnLey'); ley.innerHTML = '<i class="m"></i>Moving<i class="r"></i><span class="leyP">Balls</span><i class="o"></i>Team and display'; const jg = nuevo('div', 'mnJuego', 'seg'); jg.innerHTML = '<button type="button" data-f="0">BIOBUZZ</button><button type="button" data-f="1">Soccer</button>'; jg.setAttribute('aria-label', 'Controls for'); for (const b of jg.children) b.onclick = () => { if (capture) cancelCapture(); MN.fut = b.dataset.f === '1'; buildBinds(); }; const dr = crEl('div', 'mnDer'); dr.append(nuevo('div', 'mnTec'), $('bindMsg')); z.append(nuevo('div', 'mnKb'), dr); $('binds').before(z, ley); K.prepend(jg);
   const mm = nuevo('div', 'mnMando'), st0 = nuevo('div', 'mnStage'), dib = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), tip = nuevo('div', 'mnTipo', 'seg'); dib.id = 'mnDib'; dib.setAttribute('aria-hidden', 'true'); st0.append(dib, nuevo('div', 'mnLets')); for (const [v, t] of [['xbox', 'Xbox'], ['ps', 'PlayStation']]) { const b = crEl('button', '', t); b.type = 'button'; b.dataset.v = v; b.onclick = () => { cfg.mando = v; saveCfg(); buildBinds(); }; tip.append(b); }
   tip.setAttribute('role', 'group'); tip.setAttribute('aria-label', 'Controller type'); st0.addEventListener('click', mandoToca); mm.append(st0); pad.querySelector('h3').after(tip, mm); const l2 = ley.cloneNode(true); l2.id = 'mnLey2'; mm.after(l2); matchMedia('(min-width: 1101px) and (min-height: 561px)').addEventListener('change', () => { mnTeclas(); prPinta(); });
   // Nivel: a un lado los cuatro niveles; al otro, cómo tira y sus números
@@ -15600,7 +15793,7 @@ function mnTeclas() {
   const Q = pg('team'), qc = nuevo('div', 'eqCol'), qf = crEl('div', 'eqFila'); qf.append($('eqVer'), $('teamName')); const gc = gr('teamA'); $('teamNum').after(qf); qc.append(...Q.children); Q.append(qc); for (const id of ['teamA', 'teamB']) { const i = $(id), f = i.closest('.field'), r = crEl('div', 'pal'), o = crEl('label', 'otro'); f.className = 'eqC'; r.id = 'pal_' + id; r.append(...EQ_COL.map(([c, n]) => { const b = crEl('button'); b.type = 'button'; b.dataset.c = c; b.title = n; b.setAttribute('aria-label', n); b.style.setProperty('--c', c); b.onclick = () => { i.value = c; i.onchange({ target: i }); }; return b; })); o.title = 'Another color'; i.setAttribute('aria-label', f.querySelector('label').textContent); o.append(i); r.append(o); f.append(r); }
   // Partido: la cancha se elige en su propia pantalla
   const pp = document.querySelector('.prPie'), sg = crEl('button', 'big', 'Choose arena'), fl = crEl('div', 'mnFila'); sg.id = 'prSigue'; sg.type = 'button'; sg.onclick = mnElige; pp.querySelector('.canchas').remove(); pp.querySelector('h4').remove(); can.prepend(fl); fl.append($('mnLugar'), $('prJuega')); pp.append(sg);
-  MN.listo = true; MN.pestana = pestana;
+  fuAjustes(kb, pad, tac); MN.listo = true; MN.pestana = pestana;
 })();
 mnIr(overlay.dataset.v); mnRobot(); mnLugar(); mnPasos();
 // inicio: la lista se recorre en orden; a la derecha están reportar e idioma (arriba) y tu equipo (abajo). De pie, tu equipo e idioma van debajo de la lista
