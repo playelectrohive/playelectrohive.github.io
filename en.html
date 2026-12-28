@@ -1312,12 +1312,17 @@ body.acom #touch#touch#touch { display: block !important; visibility: visible !i
 </style>
 <!-- Cancha y colisiones convertidas del CAD oficial (STEP). Debe estar junto a este archivo. -->
 <script src="field-data.js"></script>
-<script type="importmap">
-{ "imports": {
+<script>
+window.LIB = function (u) { return window.AppElectroHive ? u : new URL('lib/' + u.split('/npm/')[1], document.baseURI).href; };
+(function () {
+  var m = { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
   "rapier-simd": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-simd-compat@0.21.0/dist/rapier.mjs",
-  "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs" } }
+  "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs" } }, e = document.createElement('script'), k;
+  for (k in m.imports) m.imports[k] = LIB(m.imports[k]);
+  e.type = 'importmap'; e.textContent = JSON.stringify(m); document.currentScript.after(e);
+})();
 </script>
 </head>
 <body>
@@ -1705,7 +1710,7 @@ body.acom #touch#touch#touch { display: block !important; visibility: visible !i
             <label class="check"><input type="checkbox" id="cuenta"> Count my matches</label>
             <p class="note">It helps us know how many people play ElectroHive. It only adds up numbers: it doesn't store who you are, your team or where you are.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.8.1</p>
+          <p class="note" id="version">ElectroHive 1.8.1a</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -4448,7 +4453,7 @@ applyGfx();
 // Solo al dibujar, cada pieza se cambia por una versión con menos triángulos y un material sencillo, y al terminar se devuelve la suya.
 // =====================================================================
 let simplifica = null;                                       // se descarga solo si hace falta
-const traeSimplifica = () => simplifica ? Promise.resolve() : Promise.race([import('https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js').then(async ({ MeshoptSimplifier: M }) => { await M.ready; M.useExperimentalFeatures = true; simplifica = M; ligero.geo = new WeakMap(); }), new Promise(r => setTimeout(r, 8000))]).catch(e => console.warn('No simplifier', e));
+const traeSimplifica = () => simplifica ? Promise.resolve() : Promise.race([import(LIB('https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js')).then(async ({ MeshoptSimplifier: M }) => { await M.ready; M.useExperimentalFeatures = true; simplifica = M; ligero.geo = new WeakMap(); }), new Promise(r => setTimeout(r, 8000))]).catch(e => console.warn('No simplifier', e));
 function geoLigera(g, escala, dentroDe) {                    // misma forma con menos triángulos, caras planas y los colores de la pieza
   const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, col = g.attributes.color, uv = g.attributes.uv;
   if (g.morphAttributes.position || (!simplifica && g.attributes.normal)) return g;
@@ -13172,7 +13177,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.8.1', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.8.1a', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
@@ -14686,7 +14691,7 @@ function frame(t, hidden = false) {
 const NET_VER = 7, NET_MAX = 8, SNAP_STEPS = 4, PHASES = ['auto', 'trans', 'teleop', 'record', 'end', 'idle'];
 const NET_FLAGS = ['intake', 'outtake', 'launch', 'align', 'pollen', 'nectar', 'retrieve', 'slow', 'f_salta', 'f_turbo', 'f_derrapa'], DRIVES = ['field', 'robot', 'tank'];
 const SLOT_NAMES = ['Red 1', 'Red 2', 'Blue 1', 'Blue 2'], AI_LABELS = ['R1', 'R2', 'B1', 'B2'];
-const PEER_SRC = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', PEER_PRE = 'biobuzz3d-';
+const PEER_SRC = LIB('https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'), PEER_PRE = 'biobuzz3d-';
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const cleanName = t => String(t ?? '').replace(/[^\p{L}\p{N} _.\-]/gu, '').trim().slice(0, 12) || 'Player';
 const cleanKey = k => { k = claveDe(k); return designFor(k) ? k : 'turret'; };
@@ -15456,7 +15461,7 @@ function prFotos() {                                          // el mismo diseñ
 // Listo desde el inicio (1.7.1): los materiales del robot grande y las fotos se preparan mientras ves el menú.
 // Las fotos ya hechas se guardan en este dispositivo (IndexedDB) y la próxima vez solo se leen; al salir otra versión se hacen de nuevo
 // =====================================================================
-var FOTO_V = 'a5144b6506', ALM = { db: null, hay: new Map(), va: false, listo: null };
+var FOTO_V = 'ff0b6211a6', ALM = { db: null, hay: new Map(), va: false, listo: null };
 const almPide = q => new Promise((ok, no) => { q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
 const almLlave = k => (cfg.gfx === 'min' ? 'm|' : '') + k, almCaja = m => ALM.db.transaction('f', m).objectStore('f');
 ALM.carga = (async () => {
