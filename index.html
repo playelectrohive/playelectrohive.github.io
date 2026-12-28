@@ -1686,7 +1686,7 @@ body:not(.enpausa):has(#overlay[data-v=home]:not([style*="display: none"])) #top
             <label class="check"><input type="checkbox" id="cuenta"> Contar mis partidos</label>
             <p class="note">Nos ayuda a saber cuánta gente juega ElectroHive. Solo suma números: no guarda quién eres, tu equipo ni dónde estás.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.8.0</p>
+          <p class="note" id="version">ElectroHive 1.8.0a</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -9544,14 +9544,14 @@ function fuSigue(cam, r, n, dt) {                            // detrás del robo
   const c = fuC(r), F = st.fu, W = F?.W; if (!c || !W) return; const M = r.fv || { p: fuP(c), q: c.q }, dem = c.roto > 0, S = FU.cam[n]; let P = M.p; if (dem && S) P = S.P;
   const bola = FU.mira[n] && !W.sin && view !== 'onboard', b = fuE()?.mesh.position, lejos = view === 'follow', alto = Math.max(lejos ? 8.4 : 5.6, Math.min(9, (r.fTop || 0) + 1.5)), dist = lejos ? 21 : 13.2, nueva = !S;
   let U = c.suelo && !bola ? [c.nx, c.ny, c.nz] : [0, 1, 0], D; const K = nueva ? { P, D: null, U, fov: 0 } : S;
-  if (bola && b) { const x = b.x - P[0], z = b.z - P[2], h = Math.hypot(x, z) || 1; D = fuNorma([x, clamp((b.y - P[1]) * 0.45, -h * 0.5, h * 0.35), z]); }
+  if (bola && b) { const x = b.x - P[0] || 0.01, z = b.z - P[2], h = Math.hypot(x, z) || 1; D = fuNorma([x, clamp((b.y - P[1]) * 0.45, -h * 0.5, h * 0.35), z]); }
   else { const v = Math.hypot(c.vx, c.vy, c.vz), fr = [c.f[0], c.f[1], c.f[2]]; D = c.suelo ? fr : v > 300 ? fuNorma([c.vx, c.vy * 0.6, c.vz]) : K.D || fr; if (W.sin && FU.mira[n] && K.D) D = K.D; }
   if (dem && K.D) { D = K.D; U = K.U; }
   const kd = 1 - Math.exp(-Math.max(0, dt) * (bola ? 14 : 9)), ku = 1 - Math.exp(-Math.max(0, dt) * 7); K.D = K.D ? fuNorma(fuMez(K.D, D, kd)) : D; K.U = nueva ? U : fuNorma(fuMez(K.U, U, ku)); K.P = P; K.fov += ((c.sup ? 7 : c.quema ? 3 : 0) - K.fov) * (1 - Math.exp(-Math.max(0, dt) * 6)); FU.cam[n] = K;
   const fv = { follow: 62, onboard: 74 }[view] || 68, fo = (cam.aspect < 1 ? fv + 8 : fv) + K.fov; if (Math.abs(cam.fov - fo) > 0.05) { cam.fov = fo; cam.updateProjectionMatrix(); }
   if (view === 'onboard') { const u = c.u, f = c.f; cam.up.set(...u); cam.position.set(P[0] + u[0] * 4.6 + f[0] * 1.4, P[1] + u[1] * 4.6 + f[1] * 1.4, P[2] + u[2] * 4.6 + f[2] * 1.4); cam.lookAt(cam.position.x + f[0] * 30, cam.position.y + f[1] * 30, cam.position.z + f[2] * 30); return; }
   const d = K.D, u = K.U, X = [0, 1, 2].map(i => (P[i] + u[i] * alto - d[i] * dist) / FF.U);
-  X[1] = clamp(X[1], 34, FF.H - 40); for (let i = 0; i < 3; i++) { const q = ffCerca(...X); if (q.d >= 36) break; const e = 36 - q.d; X[0] += q.x * e; X[1] += q.y * e; X[2] += q.z * e; }   // nunca sale de la cancha
+  X[1] = clamp(X[1], 34, FF.H - 40);   // contra la pared sigue a la misma distancia: sale un poco de la cancha y mira a través, que por fuera las paredes no se dibujan
   cam.up.set(...u); cam.position.set(X[0] * FF.U, X[1] * FF.U, X[2] * FF.U);
   if (bola && b) {                                          // mira a la pelota sin sacar a tu robot de la pantalla
     const q = cam.position, an = (x, y, z) => Math.atan2(y - q.y, Math.hypot(x - q.x, z - q.z)), yo = an(P[0], P[1] + 2, P[2]), mx = cam.fov / 2 * Math.PI / 180, a = clamp(an(b.x, b.y, b.z), yo - 0.1, yo + mx * 0.58); K.a = K.a === undefined ? a : K.a + (a - K.a) * kd;
@@ -13004,7 +13004,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.8.0', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.8.0a', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
@@ -15281,7 +15281,7 @@ function prFotos() {                                          // el mismo diseñ
 // Listo desde el inicio (1.7.1): los materiales del robot grande y las fotos se preparan mientras ves el menú.
 // Las fotos ya hechas se guardan en este dispositivo (IndexedDB) y la próxima vez solo se leen; al salir otra versión se hacen de nuevo
 // =====================================================================
-var FOTO_V = '32c79aed1f', ALM = { db: null, hay: new Map(), va: false, listo: null };
+var FOTO_V = '7e3d856c5a', ALM = { db: null, hay: new Map(), va: false, listo: null };
 const almPide = q => new Promise((ok, no) => { q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
 const almLlave = k => (cfg.gfx === 'min' ? 'm|' : '') + k, almCaja = m => ALM.db.transaction('f', m).objectStore('f');
 ALM.carga = (async () => {
