@@ -24,7 +24,7 @@
   // Si algo impide abrir el juego, se dice qué hacer y el detalle para poder arreglarlo
   var dicho = false;
   window.fallo = function (que, err) {
-    if (dicho) return; dicho = true;
+    if (dicho) return; if (!document.body) { addEventListener('DOMContentLoaded', function () { fallo(que, err); }); return; } dicho = true;   // muy al principio aún no hay dónde escribirlo
     var b = document.getElementById('start'), d = document.createElement('div'), p = document.createElement('p'), s = document.createElement('small');
     if (b) b.textContent = 'No se pudo abrir';
     d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:99;max-width:620px;padding:14px 18px;background:#fff;color:#16201e;font:16px/1.45 system-ui,sans-serif;border-left:6px solid #ffc81f';
@@ -45,9 +45,66 @@
 <meta name="description" content="Free 3D FTC BIOBUZZ practice, right in your browser. Drive your robot, tip the hive and play online with friends.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ElectroHive"><meta property="og:title" content="ElectroHive"><meta property="og:description" content="Free 3D FTC BIOBUZZ practice, right in your browser. Drive your robot, tip the hive and play online with friends."><meta property="og:image" content="https://playelectrohive.github.io/compartir.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Two robots on the field while the hive tips and the balls fall out"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Juego 3D de práctica de FTC BIOBUZZ con la cancha del CAD oficial, física real y reglas del manual. Manejas tu robot, recoges pelotas, las lanzas a la colmena y juegas 2 vs 2 contra robots de la IA. Simulador de robótica tipo FIRST Tech Challenge con marcador de transmisión.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600;700&family=Roboto:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-math.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-209F,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-symbols.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AE,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F8D0-1F8D8,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FAC6,U+1FAC8,U+1FACC-1FADD,U+1FADF-1FAEB,U+1FAEF-1FAFA,U+1FB00-1FBFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-math.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-209F,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-symbols.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AE,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F8D0-1F8D8,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FAC6,U+1FAC8,U+1FACC-1FADD,U+1FADF-1FAEB,U+1FAEF-1FAFA,U+1FB00-1FBFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-math.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-209F,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-symbols.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AE,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F8D0-1F8D8,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FAC6,U+1FAC8,U+1FACC-1FADD,U+1FADF-1FAEB,U+1FAEF-1FAFA,U+1FB00-1FBFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-math.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-209F,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-symbols.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AE,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F8D0-1F8D8,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FAC6,U+1FAC8,U+1FACC-1FADD,U+1FADF-1FAEB,U+1FAEF-1FAFA,U+1FB00-1FBFF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:900;font-stretch:100%;font-display:swap;src:url(lib/letras/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Saira';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(lib/letras/saira-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(lib/letras/saira-condensed-700-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(lib/letras/saira-condensed-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(lib/letras/saira-condensed-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(lib/letras/saira-condensed-800-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(lib/letras/saira-condensed-800-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(lib/letras/saira-condensed-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+</style>
+<script>
+if (window.AppElectroHive) document.write('<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600;700&family=Roboto:wght@500;600;700;900&display=swap" rel="stylesheet">');
+else ['saira-latin', 'saira-condensed-700-latin', 'saira-condensed-800-latin'].forEach(function (n) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = ''; l.href = 'lib/letras/' + n + '.woff2'; document.head.append(l); });
+</script>
 <style>
 /* VOICE: transmisión de un partido de FTC, enérgica pero ordenada.
    IDEA: el marcador de la transmisión + el hexágono de la colmena.
@@ -1713,7 +1770,7 @@ window.LIB = function (u) { return window.AppElectroHive ? u : new URL('lib/' + 
             <label class="check"><input type="checkbox" id="cuenta"> Contar mis partidos</label>
             <p class="note">Nos ayuda a saber cuánta gente juega ElectroHive. Solo suma números: no guarda quién eres, tu equipo ni dónde estás.</p>
           </div>
-          <p class="note" id="version">ElectroHive 1.8.3</p>
+          <p class="note" id="version">ElectroHive 1.8.4</p>
         </section></div>
     <div id="cupBox"></div>
     <div id="carBox"></div>
@@ -4457,39 +4514,43 @@ applyGfx();
 // =====================================================================
 let simplifica = null;                                       // se descarga solo si hace falta
 const traeSimplifica = () => simplifica ? Promise.resolve() : Promise.race([import(LIB('https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js')).then(async ({ MeshoptSimplifier: M }) => { await M.ready; M.useExperimentalFeatures = true; simplifica = M; ligero.geo = new WeakMap(); }), new Promise(r => setTimeout(r, 8000))]).catch(e => console.warn('Sin simplificador', e));
-function geoLigera(g, escala, dentroDe) {                    // misma forma con menos triángulos, caras planas y los colores de la pieza
-  const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, col = g.attributes.color, uv = g.attributes.uv;
-  if (g.morphAttributes.position || (!simplifica && g.attributes.normal)) return g;
-  const de = new Map(), orig = [], X = [], I = new Uint32Array(n), e = 1e3 * escala;
-  for (let k = 0; k < n; k++) {                              // une los vértices repetidos: sin eso el simplificador cree que cada cara está suelta
-    const i = ix ? ix.getX(k) : k, x = p.getX(i), y = p.getY(i), z = p.getZ(i), q = Math.round(x * e) + ',' + Math.round(y * e) + ',' + Math.round(z * e) + (col ? ',' + col.getX(i).toFixed(2) + col.getY(i).toFixed(2) + col.getZ(i).toFixed(2) : '');
-    let j = de.get(q); if (j === undefined) { de.set(q, j = orig.length); orig.push(i); X.push(x * escala, y * escala, z * escala); } I[k] = j;
-  }
-  let R = I;
-  if (simplifica && n > 300) { try { R = simplifica.simplify(I, new Float32Array(X), 3, Math.floor(n * 0.04 / 3) * 3, dentroDe, ['ErrorAbsolute', 'Prune'])[0]; } catch { R = I; } }
-  const P = [], N = [], C = [], U = [];
+function ligeraCuentas(d, simplifica) {                       // misma forma con menos triángulos, caras planas y los colores de la pieza. No usa nada de afuera: también corre en otro núcleo
+  const { n, nv, ix, escala } = d, lee = a => a && (a.div ? (i, q) => Math.max(a.arr[i * a.z + q] / a.div, -1) : (i, q) => a.arr[i * a.z + q]), p = lee(d.p), col = lee(d.otros[d.k.indexOf('color')]);
+  const e = 1e3 * escala, W = col ? 6 : 3, K = new Int32Array(nv * W), de = new Int32Array(nv), orig = new Uint32Array(nv); let M = 16; while (M < nv * 2) M *= 2; const T = new Int32Array(M); let c = 0;
+  const une = i => {                                          // une los vértices repetidos: sin eso el simplificador cree que cada cara está suelta
+    const b = c * W; for (let q = 0; q < 3; q++) { K[b + q] = Math.round(p(i, q) * e); if (col) K[b + 3 + q] = Math.round(col(i, q) * 100); }
+    let h = 0; for (let q = 0; q < W; q++) h = Math.imul(h ^ K[b + q], 0x9E3779B1) ^ h >>> 15; h = (h ^ h >>> 13) & M - 1;
+    for (; ; h = h + 1 & M - 1) { const j = T[h] - 1; if (j < 0) { T[h] = c + 1; orig[c] = i; return c++; } const o = j * W; let q = 0; while (q < W && K[o + q] === K[b + q]) q++; if (q === W) return j; }
+  };
+  const I = new Uint32Array(n); for (let k = 0; k < n; k++) { const i = ix ? ix[k] : k; I[k] = (de[i] ||= une(i) + 1) - 1; }
+  let R = I; if (simplifica && n > 300) { const X = new Float32Array(c * 3); for (let j = 0; j < c; j++) for (let q = 0; q < 3; q++) X[j * 3 + q] = p(orig[j], q) * escala; try { R = simplifica.simplify(I, X, 3, Math.floor(n * 0.04 / 3) * 3, d.min, ['ErrorAbsolute', 'Prune'])[0]; } catch { R = I; } }
+  const G = [], N = new Float32Array(R.length * 3); let m = 0;
   for (let k = 0; k < R.length; k += 3) {
-    const t = [orig[R[k]], orig[R[k + 1]], orig[R[k + 2]]], q = t.map(i => [p.getX(i), p.getY(i), p.getZ(i)]), u = q[1].map((v, h) => v - q[0][h]), w = q[2].map((v, h) => v - q[0][h]);
-    const nx = u[1] * w[2] - u[2] * w[1], ny = u[2] * w[0] - u[0] * w[2], nz = u[0] * w[1] - u[1] * w[0], l = Math.hypot(nx, ny, nz); if (!(l > 0)) continue;
-    t.forEach((i, h) => { P.push(...q[h]); N.push(nx / l, ny / l, nz / l); if (col) C.push(col.getX(i), col.getY(i), col.getZ(i)); if (uv) U.push(uv.getX(i), uv.getY(i)); });
+    const a = orig[R[k]], b = orig[R[k + 1]], f = orig[R[k + 2]], x = p(a, 0), y = p(a, 1), z = p(a, 2), u0 = p(b, 0) - x, u1 = p(b, 1) - y, u2 = p(b, 2) - z, w0 = p(f, 0) - x, w1 = p(f, 1) - y, w2 = p(f, 2) - z;
+    const nx = u1 * w2 - u2 * w1, ny = u2 * w0 - u0 * w2, nz = u0 * w1 - u1 * w0, l = Math.hypot(nx, ny, nz); if (!(l > 0)) continue; G.push(a, b, f); for (let h = 0; h < 3; h++, m += 3) { N[m] = nx / l; N[m + 1] = ny / l; N[m + 2] = nz / l; }
   }
-  const o = new THREE.BufferGeometry(); if (!P.length) { P.push(0, 0, 0, 0, 0, 0, 0, 0, 0); N.push(0, 1, 0, 0, 1, 0, 0, 1, 0); if (col) C.push(0, 0, 0, 0, 0, 0, 0, 0, 0); if (uv) U.push(0, 0, 0, 0, 0, 0); }
-  const pon = (k, a, d) => o.setAttribute(k, new THREE.Float32BufferAttribute(a, d)); pon('position', P, 3); pon('normal', N, 3); if (col) pon('color', C, 3); if (uv) pon('uv', U, 2);
-  if (!g.boundingSphere) g.computeBoundingSphere(); o.boundingSphere = g.boundingSphere; g.addEventListener('dispose', () => o.dispose());
-  return o;
+  if (!G.length) return { P: new Float32Array(9), N: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]), B: d.otros.map(a => new Float32Array(3 * a.z)) };
+  const saca = (f, z) => { const o = new Float32Array(G.length * z); for (let i = 0; i < G.length; i++) for (let q = 0; q < z; q++) o[i * z + q] = f(G[i], q); return o; }; return { P: saca(p, 3), N: N.slice(0, m), B: d.otros.map(a => saca(lee(a), a.z)) };
 }
-let flLigera = () => true;
-function geoMedia(g, escala) {
-  const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, otros = Object.keys(g.attributes).filter(k => k !== 'position' && k !== 'normal'); if (!simplifica || n < 600 || g.morphAttributes.position) return g;
+function geoLigera(g, escala, dentroDe) { if (g.morphAttributes.position || (!simplifica && g.attributes.normal)) return g; const d = mediaDatos(g, escala, dentroDe); return mediaArma(g, d, ligeraCuentas(d, simplifica)); }
+// Las cuentas de una pieza con menos triángulos. No usa nada de afuera: así también corre en otro núcleo del equipo (ver flObreros)
+function mediaCuentas(d, simplifica) {
+  const { n, nv, ix, enteras, escala } = d, lee = a => a.div ? (i, q) => Math.max(a.arr[i * a.z + q] / a.div, -1) : (i, q) => a.arr[i * a.z + q], p = lee(d.p), A = d.otros.map(a => [a.z, lee(a)]);
   // une los vértices iguales: misma posición (a una milésima) y mismos color y textura (a una centésima)
-  const nv = p.count, e = 1e3 * escala, A = otros.map(k => g.attributes[k]), W = 3 + A.reduce((s, a) => s + a.itemSize, 0), K = new Int32Array(nv * W), de = new Int32Array(nv), orig = new Uint32Array(nv); let M = 16; while (M < nv * 2) M *= 2; const T = new Int32Array(M); let c = 0;
+  const e = 1e3 * escala, W = 3 + A.reduce((s, a) => s + a[0], 0), K = new Int32Array(nv * W), de = new Int32Array(nv), orig = new Uint32Array(nv); let M = 16; while (M < nv * 2) M *= 2; const T = new Int32Array(M); let c = 0;
   for (let i = 0; i < nv; i++) {
-    const b = c * W; K[b] = Math.round(p.getX(i) * e); K[b + 1] = Math.round(p.getY(i) * e); K[b + 2] = Math.round(p.getZ(i) * e); let w = b + 3; for (const a of A) for (let q = 0; q < a.itemSize; q++) K[w++] = Math.round(a.getComponent(i, q) * 100);
+    const b = c * W; K[b] = Math.round(p(i, 0) * e); K[b + 1] = Math.round(p(i, 1) * e); K[b + 2] = Math.round(p(i, 2) * e); let w = b + 3; for (const a of A) for (let q = 0; q < a[0]; q++) K[w++] = Math.round(a[1](i, q) * 100);
     let h = 0; for (let q = 0; q < W; q++) h = Math.imul(h ^ K[b + q], 0x9E3779B1) ^ h >>> 15; h = (h ^ h >>> 13) & M - 1;
     for (; ; h = h + 1 & M - 1) { const j = T[h] - 1; if (j < 0) { T[h] = c + 1; orig[c] = i; de[i] = c++; break; } const o = j * W; let q = 0; while (q < W && K[o + q] === K[b + q]) q++; if (q === W) { de[i] = j; break; } }
   }
-  const I = new Uint32Array(n), X = new Float32Array(c * 3); for (let k = 0; k < n; k++) I[k] = de[ix ? ix.getX(k) : k]; for (let j = 0; j < c; j++) { const i = orig[j]; X[j * 3] = p.getX(i) * escala; X[j * 3 + 1] = p.getY(i) * escala; X[j * 3 + 2] = p.getZ(i) * escala; }
-  let R; try { R = simplifica.simplify(I, X, 3, Math.floor(n * 0.1 / 3) * 3, 0.07, ['ErrorAbsolute', 'Prune'])[0]; } catch { return g; } if (!R.length || R.length > n * 0.8) return g;
+  const I = new Uint32Array(n), X = new Float32Array(c * 3); for (let k = 0; k < n; k++) I[k] = de[ix ? ix[k] : k]; for (let j = 0; j < c; j++) { const i = orig[j]; X[j * 3] = p(i, 0) * escala; X[j * 3 + 1] = p(i, 1) * escala; X[j * 3 + 2] = p(i, 2) * escala; }
+  let J = I, E = null;
+  if (enteras) {                                             // motores y ruedas gecko pasan completos
+    let t = 0; for (let i = 0; i < enteras.length; i += 2) t += enteras[i + 1] - enteras[i]; J = new Uint32Array(n - t); E = new Uint32Array(t); let a = 0, u = 0, v = 0;
+    for (let i = 0; i <= enteras.length; i += 2) { const b = i < enteras.length ? enteras[i] : n; J.set(I.subarray(a, b), u); u += b - a; a = b; if (i < enteras.length) { const f = enteras[i + 1]; E.set(I.subarray(a, f), v); v += f - a; a = f; } }
+  }
+  let R; try { R = J.length ? simplifica.simplify(J, X, 3, Math.floor(J.length * 0.1 / 3) * 3, 0.07, ['ErrorAbsolute', 'Prune'])[0] : J; } catch { return null; }
+  if (E && E.length) { const u = new Uint32Array(R.length + E.length); u.set(R); u.set(E, R.length); R = u; } if (!R.length || R.length > n * 0.8) return null;
   const m = R.length, F = new Float32Array(m), U = new Float32Array(m), N = new Float32Array(m * 3), cnt = new Uint32Array(c + 1);
   for (let k = 0; k < m; k += 3) {
     const a = R[k] * 3, b = R[k + 1] * 3, d = R[k + 2] * 3, u0 = X[b] - X[a], u1 = X[b + 1] - X[a + 1], u2 = X[b + 2] - X[a + 2], w0 = X[d] - X[a], w1 = X[d + 1] - X[a + 1], w2 = X[d + 2] - X[a + 2], x = u1 * w2 - u2 * w1, y = u2 * w0 - u0 * w2, z = u0 * w1 - u1 * w0, l = Math.sqrt(x * x + y * y + z * z) || 1;
@@ -4500,11 +4561,21 @@ function geoMedia(g, escala) {
     const f = i - i % 3, v = R[i], a = U[f], b = U[f + 1], d = U[f + 2]; let x = 0, y = 0, z = 0; for (let k = cnt[v]; k < cnt[v + 1]; k++) { const q = ady[k]; if (U[q] * a + U[q + 1] * b + U[q + 2] * d > 0.8) { x += F[q]; y += F[q + 1]; z += F[q + 2]; } }
     const l = Math.sqrt(x * x + y * y + z * z) || 1; N[i * 3] = x / l; N[i * 3 + 1] = y / l; N[i * 3 + 2] = z / l;
   }
-  const o = new THREE.BufferGeometry(), P = new Float32Array(m * 3); for (let i = 0; i < m; i++) { const v = orig[R[i]]; P[i * 3] = p.getX(v); P[i * 3 + 1] = p.getY(v); P[i * 3 + 2] = p.getZ(v); }
-  o.setAttribute('position', new THREE.BufferAttribute(P, 3)); o.setAttribute('normal', new THREE.BufferAttribute(N, 3));
-  for (const k of otros) { const a = g.attributes[k], z = a.itemSize, B = new Float32Array(m * z); for (let i = 0; i < m; i++) for (let q = 0; q < z; q++) B[i * z + q] = a.getComponent(orig[R[i]], q); o.setAttribute(k, new THREE.BufferAttribute(B, z)); }
+  const P = new Float32Array(m * 3); for (let i = 0; i < m; i++) { const v = orig[R[i]]; P[i * 3] = p(v, 0); P[i * 3 + 1] = p(v, 1); P[i * 3 + 2] = p(v, 2); }
+  return { P, N, B: A.map(([z, a]) => { const B = new Float32Array(m * z); for (let i = 0; i < m; i++) for (let q = 0; q < z; q++) B[i * z + q] = a(orig[R[i]], q); return B; }) };
+}
+const mediaDiv = a => a.normalized ? { Uint16Array: 65535, Uint8Array: 255, Uint8ClampedArray: 255, Int16Array: 32767, Int8Array: 127 }[a.array.constructor.name] : 0;
+function mediaDatos(g, escala, min = 0) {                    // lo que necesitan esas cuentas; null si la pieza se queda como está. min: para calidad Mínima
+  const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count; if (!min && (!simplifica || n < 600 || g.morphAttributes.position)) return null;
+  const plano = a => { let arr = a.array, z = a.itemSize; if (a.isInterleavedBufferAttribute) { const q = a.data; arr = new q.array.constructor(a.count * z); for (let i = 0; i < a.count; i++) for (let k = 0; k < z; k++) arr[i * z + k] = q.array[i * q.stride + a.offset + k]; } return { arr, z, div: mediaDiv(a) }; };
+  const otros = Object.keys(g.attributes).filter(k => min ? k === 'color' || k === 'uv' : k !== 'position' && k !== 'normal'); return { min, n, nv: p.count, ix: ix ? ix.array : null, enteras: g.userData.enteras || null, escala, p: plano(p), otros: otros.map(k => plano(g.attributes[k])), k: otros };
+}
+function mediaArma(g, d, r) {
+  if (!r) return g; const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.BufferAttribute(r.P, 3)); o.setAttribute('normal', new THREE.BufferAttribute(r.N, 3)); d.k.forEach((k, i) => o.setAttribute(k, new THREE.BufferAttribute(r.B[i], d.otros[i].z)));
   if (!g.boundingSphere) g.computeBoundingSphere(); o.boundingSphere = g.boundingSphere; g.addEventListener('dispose', () => o.dispose()); return o;
 }
+const MINIMA = 0.22; let flLigera = () => true, flFaltan = () => [], flPon = () => {}, flPide = () => false;
+function geoMedia(g, escala) { const d = mediaDatos(g, escala); return d ? mediaArma(g, d, mediaCuentas(d, simplifica)) : g; }
 function pisoLigero(o) {                                     // el piso es una sola superficie plana con su textura
   const b = new THREE.Box3().setFromBufferAttribute(o.geometry.attributes.position).applyMatrix4(o.matrixWorld), y = b.max.y, g = new THREE.BufferGeometry(), x0 = b.min.x, x1 = b.max.x, z0 = b.min.z, z1 = b.max.z;
   const P = [x0, y, z0, x0, y, z1, x1, y, z1, x1, y, z0], U = []; for (let i = 0; i < 12; i += 3) U.push(P[i] / 144 + 0.5, 0.5 - P[i + 2] / 144);
@@ -4526,11 +4597,17 @@ function matLigero(m) {
 {
   const cielo = new THREE.AmbientLight(0xffffff, 1.5), render = renderer.render.bind(renderer), E = [], esfera = new Map(), v = new THREE.Vector3(); let dentro = false;
   const mallas = new WeakMap(), bola = new Map(), lotes = new Map();
+  const flCual = () => cfg.gfx === 'min' ? ligero.geo : tel && /low|med/.test(cfg.gfx) ? mallas : null, flSirve = (o, min) => o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.material?.isMeshStandardMaterial && (min ? o.geometry.type !== 'SphereGeometry' && !o.geometry.type.includes('Plane') && o.geometry.attributes.position.count > 3 && !o.name.startsWith('static_0216') : o.geometry.type === 'BufferGeometry');
   flLigera = ms => {                                         // trabaja hasta ms milisegundos; true cuando no queda nada
-    if (!tel || !simplifica || !/low|med/.test(cfg.gfx) || !fieldScene) return true; const t0 = performance.now(); let listo = true; scene.updateMatrixWorld();
-    scene.traverseVisible(o => { if (!listo || !o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.material?.isMeshStandardMaterial || o.geometry.type !== 'BufferGeometry' || mallas.has(o.geometry)) return; if (performance.now() - t0 > ms) { listo = false; return; } mallas.set(o.geometry, geoMedia(o.geometry, v.setFromMatrixScale(o.matrixWorld).x || 1)); });
+    const de = flCual(), min = de === ligero.geo; if (!de || !simplifica || !fieldScene) return true; const t0 = performance.now(); let listo = true; scene.updateMatrixWorld();
+    scene.traverseVisible(o => { if (!listo || !flSirve(o, min) || de.has(o.geometry)) return; if (performance.now() - t0 > ms) { listo = false; return; } const e = v.setFromMatrixScale(o.matrixWorld).x || 1; de.set(o.geometry, min ? geoLigera(o.geometry, e, MINIMA) : geoMedia(o.geometry, e)); });
     return listo;
-  };   // lotes: todas las pelotas iguales se dibujan de una vez
+  };
+  flFaltan = () => {                                         // las piezas de la cancha que aún no tienen su versión con menos triángulos
+    const L = new Map(), de = flCual(), min = de === ligero.geo; if (!de || !simplifica || !fieldScene) return []; scene.updateMatrixWorld();
+    scene.traverseVisible(o => { if (flSirve(o, min) && !de.has(o.geometry) && !L.has(o.geometry)) L.set(o.geometry, v.setFromMatrixScale(o.matrixWorld).x || 1); }); return [...L];
+  };
+  flPon = (g, G, min) => { const de = min ? ligero.geo : mallas; if (!de.has(g)) de.set(g, G); };   // lotes: todas las pelotas iguales se dibujan de una vez
   renderer.render = (esc, cam) => {
     if (tel && simplifica && !dentro && esc === scene && /low|med/.test(cfg.gfx)) {
       dentro = true; E.length = 0; const ocultas = []; for (const l of lotes.values()) l.count = 0;
@@ -4543,7 +4620,7 @@ function matLigero(m) {
       esc.traverseVisible(o => {
         if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.material?.isMeshStandardMaterial) return; const g = o.geometry; let G = g;
         if (g.type === 'SphereGeometry' && g.parameters.widthSegments > 16 && g.parameters.phiLength > 6.2 && g.parameters.thetaLength > 3.1) { const r = g.parameters.radius; G = bola.get(r); if (!G) bola.set(r, G = new THREE.SphereGeometry(r, 16, 11)); }
-        else if (g.type === 'BufferGeometry') { G = mallas.get(g); if (!G) mallas.set(g, G = geoMedia(g, v.setFromMatrixScale(o.matrixWorld).x || 1)); }
+        else if (g.type === 'BufferGeometry') { G = mallas.get(g); if (!G) { const e = v.setFromMatrixScale(o.matrixWorld).x || 1; if (flPide(g, e)) G = g; else mallas.set(g, G = geoMedia(g, e)); } }
         if (G !== g) { E.push(o, g); o.geometry = G; }
       });
       try { render(esc, cam); } finally { for (let i = 0; i < E.length; i += 2) E[i].geometry = E[i + 1]; for (const o of ocultas) o.visible = true; for (const l of lotes.values()) l.visible = false; dentro = false; } return;
@@ -4555,7 +4632,7 @@ function matLigero(m) {
       const g = o.geometry, m = o.material; let G = g;
       if (m.isMeshStandardMaterial) {
         if (g.type === 'SphereGeometry' && g.parameters.phiLength > 6.2 && g.parameters.thetaLength > 3.1) { const r = g.parameters.radius; G = esfera.get(r); if (!G) esfera.set(r, G = new THREE.SphereGeometry(r, 10, 7)); }
-        else if (!o.isSkinnedMesh && g.attributes.position.count > 3 && !g.type.includes('Plane')) { G = ligero.geo.get(g); if (!G) ligero.geo.set(g, G = o.name.startsWith('static_0216') && m.map ? pisoLigero(o) : geoLigera(g, v.setFromMatrixScale(o.matrixWorld).x || 1, 0.22)); }
+        else if (!o.isSkinnedMesh && g.attributes.position.count > 3 && !g.type.includes('Plane')) { G = ligero.geo.get(g); if (!G) { const e = v.setFromMatrixScale(o.matrixWorld).x || 1, piso = o.name.startsWith('static_0216') && m.map; if (!piso && flPide(g, e, MINIMA)) G = mallas.get(g) || g; else ligero.geo.set(g, G = piso ? pisoLigero(o) : geoLigera(g, e, MINIMA)); } }
       }
       const M = matLigero(m); if (M !== m || G !== g) { E.push(o, g, m); o.geometry = G; o.material = M; }
     });
@@ -11694,7 +11771,7 @@ function deSilexCuerpo(r, body, part) {
   const D = RAPIER.ColliderDesc, Y = y => (y - ROBOT_Y) * IN, hull = P => part(D.convexHull(new Float32Array(P.flatMap(([x, y, z]) => [x * IN, Y(y), z * IN])))), caja = (x0, x1, y0, y1, z0, z1) => hull([x0, x1].flatMap(x => [y0, y1].flatMap(y => [z0, z1].map(z => [x, y, z]))));
   caja(-9, 1.8, 0.5, 11, -8.95, 8.95); hull([[1.8, 0.5], [1.8, 4.6], [5.75, 0.45]].flatMap(([x, y]) => [-5.3, 5.3].map(z => [x, y, z]))); caja(1.8, 4.7, 7.9, 11, -5.2, 5.2);
   for (const s of [-1, 1]) { hull([[1.8, 5.2], [8.1, 5.2], [9.2, 8.7], [8.1, 8.95], [1.8, 8.95]].flatMap(([x, z]) => [0.6, 3.6].map(y => [x, y, s * z]))); hull([[1.8, 3.6], [8.6, 3.6], [8.6, 9.6], [8.1, 11], [1.8, 11]].flatMap(([x, y]) => [5.25, 8.95].map(z => [x, y, s * z]))); }
-  hull([[1.7, 10.7], [-5.6, 11], [-3.2, 16.8], [3.4, 11.8]].flatMap(([x, y]) => [-3.1, 3.1].map(z => [x, y, z]))); caja(0, 8.4, 11, 13.3, -3.6, 3.6); r.dePatas = [];
+  hull([[1.7, 10.7], [-5.6, 11], [-3.2, 16.8], [3.4, 11.8]].flatMap(([x, y]) => [-3.1, 3.1].map(z => [x, y, z]))); caja(0, 8.4, 11, 13.3, -3.6, 3.6); r.dePatas = []; r.deTor = null; r.deGi = 0;   // sin torreta: la del robot que tenía antes este puesto ya se borró
 }
 // El arte de las placas del equipo: una hoja con las olas, las letras y el logo. Del lado derecho las letras y el logo cambian de lugar para que siempre se lean al derecho
 const deArte = [];
@@ -13783,7 +13860,7 @@ function tbArma(S, rp) {                                     // al terminar: qu�
   const modo = net.on ? 'linea' : st.players === 'one' ? 'solo' : st.players, eq = [cfg.team ? cleanTeam(cfg.team).n : ''];
   if (net.on && con && tbGente(con)) eq.push(cleanTeam(net.guest ? con.look : con.np.team).n);
   TB.d = { modo, rivales: otros.some(tbGente) ? 'gente' : tbMenor(otros.map(nv)), equipos: [...new Set(eq)], robot: /^c\d/.test(me.designKey) ? 'creado' : me.designKey, nivel: nv(me), companero: !con ? 'nadie' : tbGente(con) ? 'gente' : nv(con),
-    rival: S[OTHER[mio]].total, rp, version: '1.8.3', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
+    rival: S[OTHER[mio]].total, rp, version: '1.8.4', partes: { leave: s.leave, autoPark: s.autoPark, telePark: s.telePark, autoTips: st.tips[mio].auto, teleTips: st.tips[mio].tele, cell: s.cell, bottom: s.bottom, owned: s.owned, garden: s.garden, faltas: s.pen } };
   TB.p = s.total; TB.id = tbHex(crypto.getRandomValues(new Uint8Array(16)));
   // en línea, los dos de la alianza mandan el mismo partido: con el mismo número entra una sola vez
   const d = TB.d; if (net.on && net.room && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode([net.room, net.match, mio, TB.p, d.rival, ...Object.values(d.partes)].join('|'))).then(b => { if (TB.d === d) TB.id = tbHex(new Uint8Array(b)); });
@@ -13854,7 +13931,7 @@ function repNavegador() {
 }
 function repDatos() {                                        // claves cortas y valores sin traducir: el servidor les pone las etiquetas
   const jugando = resumeBtn.style.display !== 'none';
-  return { v: '1.8.3', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
+  return { v: '1.8.4', nav: repNavegador(), pant: `${innerWidth}x${innerHeight} @${devicePixelRatio}${tel ? ' touch' : ''}`, gpu: repGpu(), gfx: `${cfg.gfx} / ${cfg.resEsc || 'auto'}`,
     lang: document.documentElement.lang, donde: jugando ? `match ${st.phase} ${net.on ? 'online' : st.players}` : 'menu', robot: me?.designKey || cfg.robot, ctl: cfg.usePad ? 'pad' : tel ? 'touch' : 'keys' };
 }
 function repAbre() {
@@ -13909,9 +13986,42 @@ function flMateriales(cam) {
   let M; try { M = renderer.compile({ traverse: f => scene.traverseVisible(f), traverseVisible() {} }, cam, scene); } catch (e) { console.warn(e); return Promise.resolve(); } finally { renderer.setRenderTarget(antes); renderer.toneMappingExposure = ex; }
   return new Promise(ok => { const ve = () => { for (const m of M) { const q = renderer.properties.get(m).currentProgram; if (!q || q.isReady()) M.delete(m); } if (M.size) setTimeout(ve, 10); else ok(); }; ve(); });   // un material que ya se borró no se espera
 }
+// Las piezas con menos triángulos (teléfonos) se hacen en otros núcleos: tarda menos y el que dibuja queda libre. Si no se puede, las hace flLigera como siempre
+const MESHOPT = 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js', OB = { L: null, no: false, cierra: 0, vigia: 0, cola: [], de: [new Map(), new Map()] };   // cola: lo que falta. de: cada pieza pedida y su promesa (normal, Mínima). Una sola fila aunque dos preparaciones se crucen
+const obFaltan = () => OB.de[0].size + OB.de[1].size;
+function obAbre() {
+  clearTimeout(OB.cierra); if (OB.L || OB.no) return OB.L;
+  try {
+    const u = URL.createObjectURL(new Blob([`${mediaCuentas}\n${ligeraCuentas}\nconst S = import(${JSON.stringify(LIB(MESHOPT))}).then(async ({ MeshoptSimplifier: M }) => { await M.ready; M.useExperimentalFeatures = true; return M; });\nonmessage = async ({ data }) => { try { const r = (data.min ? ligeraCuentas : mediaCuentas)(data, await S); postMessage({ r }, r ? [r.P.buffer, r.N.buffer, ...r.B.map(b => b.buffer)] : []); } catch (e) { postMessage({ e: String(e) }); } };`], { type: 'text/javascript' }));
+    OB.L = Array.from({ length: clamp((navigator.hardwareConcurrency || 2) - 1, 1, 4) }, () => {
+      const w = new Worker(u); w.onerror = () => obCierra(true);
+      w.onmessage = ({ data }) => { if (data.e) { console.warn(data.e); obCierra(true); return; } const t = w.t; w.t = null; flPon(t.g, mediaArma(t.g, t.d, data.r), t.d.min); OB.de[t.d.min ? 1 : 0].delete(t.g); t.ok(); obReparte(); }; return w;
+    });
+  } catch (e) { console.warn(e); OB.no = true; }
+  return OB.L;
+}
+function obReparte() {                                        // si nadie contesta en 30 s, se deja de esperar
+  for (const w of OB.L || []) if (!w.t && OB.cola.length) w.postMessage((w.t = OB.cola.shift()).d);
+  clearTimeout(OB.vigia); clearTimeout(OB.cierra); if (obFaltan()) OB.vigia = setTimeout(() => obCierra(true), 30000); else OB.cierra = setTimeout(obCierra, 30000);
+}
+function obCierra(no) {                                       // no: algo falló; lo que quedaba lo hace flLigera
+  clearTimeout(OB.vigia); clearTimeout(OB.cierra); if (no) OB.no = true; const Q = [...OB.cola, ...(OB.L || []).map(w => w.t).filter(Boolean)]; for (const w of OB.L || []) w.terminate(); OB.L = null; OB.cola = []; for (const m of OB.de) m.clear(); for (const t of Q) t.ok();
+}
+function obPide(g, e, min, L) { const de = OB.de[min ? 1 : 0]; let p = de.get(g); if (!p) { const d = mediaDatos(g, e, min); if (!d) { flPon(g, g); return null; } de.set(g, p = new Promise(ok => L.push({ g, d, ok }))); } return p; }
+// Al dibujar falta una pieza: si es grande la hace otro núcleo y mientras tanto se dibuja como estaba
+flPide = (g, e, min = 0) => {
+  if (OB.de[min ? 1 : 0].has(g)) return true; if (!simplifica || g.morphAttributes.position || (g.index || g.attributes.position).count < 600 || !obAbre()) return false;
+  const L = []; if (!obPide(g, e, min, L)) return false; OB.cola.push(...L); obReparte(); return true;
+};
+async function flObreros(ms) {
+  const F = flFaltan(), min = cfg.gfx === 'min' ? MINIMA : 0, L = []; if (F.length < 2 || !obAbre()) return;
+  const P = F.filter(([g]) => !min || (g.index || g.attributes.position).count >= 600 && !g.morphAttributes.position).map(([g, e]) => obPide(g, e, min, L)).filter(Boolean);
+  OB.cola = [...L.sort((a, b) => b.d.n - a.d.n), ...OB.cola]; obReparte(); await Promise.race([Promise.all(P), flEspera(ms)]);
+}
 async function flPrepara(cam) {
+  const M = flMateriales(cam); await flObreros(8000);
   const tope = performance.now() + 5000; while (!flLigera(40) && performance.now() < tope) await flEspera(0);
-  await Promise.race([flMateriales(cam), flEspera(3000)]);
+  await Promise.race([M, flEspera(3000)]);
 }
 // Un cuadro con todo, también lo que queda fuera de la vista: así nada se sube a la tarjeta a mitad del juego
 function flCalienta(cam) {
@@ -16139,7 +16249,7 @@ function prFotos() {                                          // el mismo diseñ
 // Listo desde el inicio (1.7.1): los materiales del robot grande y las fotos se preparan mientras ves el menú.
 // Las fotos ya hechas se guardan en este dispositivo (IndexedDB) y la próxima vez solo se leen; al salir otra versión se hacen de nuevo
 // =====================================================================
-var FOTO_V = '92fa0d57d7', ALM = { db: null, hay: new Map(), va: false, listo: null };
+var FOTO_V = 'ba9d483617', ALM = { db: null, hay: new Map(), va: false, listo: null };
 const almPide = q => new Promise((ok, no) => { q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
 const almLlave = k => (cfg.gfx === 'min' ? 'm|' : '') + k, almCaja = m => ALM.db.transaction('f', m).objectStore('f');
 ALM.carga = (async () => {
